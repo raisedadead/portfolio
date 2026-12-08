@@ -39,7 +39,7 @@
     "@sentry/cloudflare": "11.21.0",
     "@sentry/replay": "11.21.0",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "clsx": "2.1.1",
     "emdash": "^1.5.0",
     "motion": "14.14.0",
