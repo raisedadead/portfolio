@@ -326,8 +326,8 @@ importers:
         specifier: 18.4.0
         version: 18.4.0
       portless:
-        specifier: 0.17.0
-        version: 0.17.0
+        specifier: 0.19.0
+        version: 0.19.0
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -4571,8 +4571,8 @@ packages:
     resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
     engines: {node: '>=14.19.0'}
 
-  portless@0.17.0:
-    resolution: {integrity: sha512-UJdy5sGmNSwi8ETvVniUTqULJht16qvBR9rvsFqsVekEyabMH2xJ5mwIEYBmSSHVCUmQvAmaYAhBcCs8PA7IBA==}
+  portless@0.19.0:
+    resolution: {integrity: sha512-jZA0QywbnspCb6oer17k1HGKUfzT35eWnSSWvBD7bpO9d4UQkJZ6rnjzHrmocFGC/pdi5rn4rdzPjXeDoT9Jig==}
     engines: {node: '>=24'}
     os: [darwin, linux, win32]
     hasBin: true
@@ -9801,7 +9801,7 @@ snapshots:
 
   pngjs@7.0.0: {}
 
-  portless@0.17.0: {}
+  portless@0.19.0: {}
 
   postcss-selector-parser@6.0.10:
     dependencies:
