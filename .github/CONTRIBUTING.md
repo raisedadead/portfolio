@@ -25,7 +25,7 @@ vp run preview
 
 #### Local configuration
 
-- Edit `cloudflare.config.ts` for Worker settings and bindings. The Cloudflare CLI and Astro adapter use pinned beta releases.
+- Edit `cloudflare.config.ts` for Worker settings and bindings. The Astro adapter uses a pinned beta release.
 - Copy `env.example` to `.env` for local values. Keep secret values out of `cloudflare.config.ts`.
 - Local D1, R2 and KV bindings use local data, not production data. Development retains `.cloudflare/state`; preview and end-to-end tests use separate state directories.
 - `vp run build` creates `.cloudflare/output`. `vp run deploy` builds and deploys it. `vp exec cf previews deploy` builds and deploys a Worker Preview for the current branch.
