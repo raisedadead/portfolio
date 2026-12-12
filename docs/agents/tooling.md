@@ -10,7 +10,8 @@ This guide tells you which tool owns each job in this project.
 - The project relaxes the preset on purpose: `no-console` allows `warn` and `error`, and is off in `src/lib/`, `scripts/`, and `.github/`.
 - pnpm is the package manager under `vp`. `vp install` runs it.
 - The Cloudflare CLI (`cf`) owns dev, build, preview deploys, and deploys. `cf` runs `astro dev` and `astro build`.
-- `astro check` owns type checks.
+- TypeScript 7 (`tsc`) owns type checks. The `check` script runs `astro sync`, then `tsc -p tsconfig.check.json --noEmit --runExternalCode`. `tsconfig.check.json` adds `@astrojs/ts-content-mapper`, which lets `tsc` read `.astro` files, and `--runExternalCode` lets that mapper run.
+- Keep `contentMappers` out of `tsconfig.json`. The type-aware lint reads `tsconfig.json`, and it cannot run a content mapper, so it would stop with a tsconfig error.
 - Playwright owns end-to-end tests.
 
 ## Rules

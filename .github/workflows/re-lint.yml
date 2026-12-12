@@ -19,7 +19,7 @@ jobs:
       - name: Setup Vite+
         uses: ./.github/actions/setup-vp
 
-      - name: Run astro check
+      - name: Run type check
         run: vp run check
         env:
           CI: true

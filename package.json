@@ -19,7 +19,7 @@
     "test:update": "vp test --update",
     "test:watch:ui": "vp test --ui",
     "test:watch": "vp test",
-    "check": "astro check",
+    "check": "astro sync && tsc -p tsconfig.check.json --noEmit --runExternalCode",
     "test:e2e": "vp run do:build && playwright test",
     "test:e2e:ui": "vp run do:build && playwright test --ui",
     "test:e2e:headed": "vp run do:build && playwright test --headed",
@@ -28,7 +28,6 @@
   },
   "dependencies": {
     "@ascorbic/feed-loader": "^2.0.1",
-    "@astrojs/check": "0.9.12",
     "@astrojs/cloudflare": "15.0.0-beta.6",
     "@astrojs/react": "7.1.10",
     "@calcom/embed-react": "1.5.3",
@@ -50,6 +49,7 @@
     "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@cloudflare/oxlint-config": "^0.2.0",
     "@cloudflare/workers-types": "5.20261209.1",
     "@playwright/test": "^1.66.0",
@@ -70,7 +70,7 @@
     "marked": "18.4.1",
     "portless": "0.19.0",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
+    "typescript": "7.1.1-rc",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
