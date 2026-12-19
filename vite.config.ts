@@ -105,6 +105,7 @@ export default defineConfig({
       '*.min.css',
       '.specify/',
       'specs/',
+      'AGENTS.md',
       'CLAUDE.md',
       '*.astro',
       'emdash-env.d.ts'
