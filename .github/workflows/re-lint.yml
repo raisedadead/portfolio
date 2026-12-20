@@ -16,6 +16,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Lint workflows
+        run: pipx run zizmor==1.33.1 --offline --no-progress --persona pedantic .github/workflows
+
       - name: Setup Vite+
         uses: $/.github/actions/setup-vp
 
