@@ -70,7 +70,7 @@
     "marked": "18.4.1",
     "portless": "0.19.0",
     "tailwindcss": "4.3.5",
-    "typescript": "7.1.1-rc",
+    "typescript": "7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
