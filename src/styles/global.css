@@ -888,18 +888,15 @@ html:not(:has(article[data-post]))::view-transition-image-pair(post-card) {
 }
 
 :root {
+  --curtain-color: var(--color-brand-orange);
+  --curtain-cover: 240ms;
+  --curtain-reveal: 320ms;
   --slant: 2.25rem;
   --tilt: 1.25rem;
   @media (width >= 64rem) {
     --slant: 3.75rem;
     --tilt: 2.25rem;
   }
-}
-
-:root {
-  --curtain-color: var(--color-brand-orange);
-  --curtain-cover: 240ms;
-  --curtain-reveal: 320ms;
 }
 
 #page-curtain {
