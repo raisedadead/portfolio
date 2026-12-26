@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  caption?: string;
+  tone?: 'red' | 'blue' | 'yellow';
+}
+
+const { title, caption, tone = 'red' } = Astro.props;
+const tones = {
+  red: '[--panel:var(--color-hero-red)]',
+  blue: '[--panel:var(--color-hero-cyan)]',
+  yellow: '[--panel:var(--color-hero-yellow)] [--title:white]'
+};
+---
+
+<header class:list={['panel halftone-rise overflow-hidden', tones[tone]]}>
+  <div class='speed-lines' aria-hidden='true'></div>
+  <div class='relative flex flex-col items-start gap-5 px-5 pt-8 pb-8 sm:px-8 sm:pt-10'>
+    <h1 class='title-ink text-display-lg max-w-full wrap-break-word'>{title}</h1>
+    {caption && <p class='caption-box m-0 px-3 py-1.5 text-base sm:text-lg'>{caption}</p>}
+  </div>
+</header>

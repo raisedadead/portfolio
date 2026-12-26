@@ -1,0 +1,24 @@
+---
+import CalButton from '@/components/cal-embed';
+import { Social } from '@/components/social';
+---
+
+<section aria-labelledby='next-issue' class='panel halftone-flat overflow-hidden [--panel:var(--color-hero-blue)] lg:col-span-12'>
+  <div class='speed-lines [--focus:85%_50%] [--ray:rgb(255_255_255/0.12)]' aria-hidden='true'></div>
+  <div class='relative grid items-center gap-8 px-5 py-9 sm:px-8 lg:grid-cols-[1fr_auto]'>
+    <div>
+      <h2 id='next-issue' class='title-ink text-display-lg mb-4'>To be continued…</h2>
+      <p class='caption-box inline-block px-3 py-1.5 text-lg'>Got a problem worth teaming up on? Pick a time.</p>
+    </div>
+    <div class='flex flex-col items-center gap-5'>
+      <CalButton
+        aria-label='Book a meeting'
+        className='comic-button-primary inline-flex h-14 items-center justify-center px-8 text-2xl'
+        client:visible
+      >
+        Book a meeting
+      </CalButton>
+      <Social />
+    </div>
+  </div>
+</section>

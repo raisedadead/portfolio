@@ -100,14 +100,15 @@ const image = new URL(pageImage || defaultImage, defaultUrl).toString();
     <!--
       Astro Fonts API: each <Font> emits the @font-face rules for its
       family from `fonts: [...]` in astro.config.mjs. Only the Latin
-      files of the two text fonts are preloaded.
+      files of the three text fonts are preloaded.
     -->
-    <Font cssVariable="--font-inter" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-bangers" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-comic-neue" preload={[{ subset: "latin" }]} />
     <Font cssVariable="--font-space-grotesk" preload={[{ subset: "latin" }]} />
     <Font cssVariable="--font-jetbrains-mono" />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#32ded4" />
+    <meta name="theme-color" content="#1450b4" />
 
     <meta name="generator" content={Astro.generator} />
     <ClientRouter />

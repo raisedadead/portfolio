@@ -76,16 +76,15 @@ describe('TagCard Component', () => {
     const { container } = render(<TagCard name='Python' slug='python' count={15} />);
 
     const link = container.querySelector('a');
-    expect(link?.className).toContain('brutalist-card-hover');
-    expect(link?.className).toContain('brutalist-focus');
+    expect(link?.className).toContain('comic-card-hover');
+    expect(link?.className).toContain('comic-focus');
 
     const heading = container.querySelector('h2');
-    expect(heading?.className).toContain('text-xl');
-    expect(heading?.className).toContain('font-bold');
+    expect(heading?.className).toContain('text-2xl');
 
     const badge = container.querySelector('span[aria-label]');
     expect(badge?.className).toContain('rounded-full');
-    expect(badge?.className).toContain('bg-slate-200');
+    expect(badge?.className).toContain('bg-hero-cyan');
   });
 
   it('handles long tag names gracefully', () => {

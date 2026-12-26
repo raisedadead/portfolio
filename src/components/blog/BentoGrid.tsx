@@ -79,7 +79,7 @@ export default function BlogGridWithLoadMore({ posts, initialCount = 6, postsPer
       </p>
 
       {/* Bento Grid */}
-      <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5'>
+      <div className='grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5'>
         {visiblePosts.map((post, index) => {
           const spanConfig = getBentoGridSpan(index);
           const coverUrl = post.data.coverImage?.url;
@@ -102,50 +102,55 @@ export default function BlogGridWithLoadMore({ posts, initialCount = 6, postsPer
               data-post-slug={isExternal ? undefined : post.data.slug}
               suppressHydrationWarning
               style={{ '--card-delay': entrance.delay }}
-              className={`${entrance.className} ${spanConfig.desktop} group flex flex-col overflow-hidden border-2 border-black bg-white p-4 no-underline shadow-brutal-md transition-all duration-100 hover:bg-orange-100 hover:shadow-brutal-lg brutalist-focus sm:col-span-2`}
+              className={`${entrance.className} ${spanConfig.desktop} panel group flex flex-col overflow-hidden [--panel:white] sm:col-span-1`}
             >
-              <a href={postUrl} className='block no-underline' {...linkProps}>
+              <a
+                href={postUrl}
+                className='comic-focus-inset flex h-full flex-col no-underline transition-colors duration-100 hover:bg-hero-yellow'
+                {...linkProps}
+              >
                 {/* Cover Image */}
                 {coverUrl ? (
-                  <div className={`relative w-full overflow-hidden ${spanConfig.height}`} data-post-cover>
-                    <div className='absolute inset-0 animate-pulse bg-gray-200' />
+                  <div
+                    className={`relative w-full shrink-0 overflow-hidden border-b-3 border-ink ${spanConfig.height}`}
+                    data-post-cover
+                  >
+                    <div className='absolute inset-0 animate-pulse bg-caption' />
                     <img
                       src={coverUrl}
                       alt={post.data.coverImage?.alt || post.data.title}
                       width={post.data.coverImage?.width}
                       height={post.data.coverImage?.height}
-                      className='relative h-full w-full animate-fade-in object-cover transition-all duration-500 group-hover:scale-105'
+                      className='relative h-full w-full animate-fade-in object-cover'
                       loading={index === 0 ? 'eager' : 'lazy'}
                       fetchPriority={index === 0 ? 'high' : undefined}
                     />
                   </div>
                 ) : (
                   <div
-                    className={`flex items-center justify-center bg-linear-to-br/oklch from-blue-500 via-purple-500 to-pink-500 ${spanConfig.height}`}
+                    className={`halftone-flat flex items-center justify-center border-b-3 border-ink bg-hero-yellow ${spanConfig.height}`}
                     data-post-cover
                   >
-                    <span className='text-6xl'>📝</span>
+                    <span className='title-ink -rotate-6 text-6xl [--title:white]' aria-hidden='true'>
+                      Read!
+                    </span>
                   </div>
                 )}
 
                 {/* Card Content */}
-                <div className='flex grow flex-col'>
-                  <div className='my-4 flex items-start justify-between gap-2'>
-                    <h2 className='text-2xl font-bold text-slate-900 transition-colors group-hover:text-orange-800'>
-                      {post.data.title}
-                    </h2>
+                <div className='flex grow flex-col p-4'>
+                  <div className='mb-3 flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap'>
+                    <h2 className='text-2xl text-ink'>{post.data.title}</h2>
                     {isExternal && (
-                      <span className='flex-shrink-0 rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800'>
+                      <span className='lettering shrink-0 border-2 border-ink bg-hero-cyan px-2 py-0.5 text-xs text-ink'>
                         freeCodeCamp
                       </span>
                     )}
                   </div>
 
-                  <p className='mb-4 grow text-slate-600 transition-colors group-hover:text-slate-700'>
-                    {post.data.brief}
-                  </p>
+                  <p className='mb-4 grow text-ink-soft group-hover:text-ink'>{post.data.brief}</p>
 
-                  <div className='flex flex-wrap items-center text-sm text-slate-500 transition-colors group-hover:text-slate-600'>
+                  <div className='lettering flex flex-wrap items-center text-sm text-ink-soft group-hover:text-ink'>
                     <span>{formatDate(new Date(post.data.publishedAt))}</span>
                     {post.data.readingTime && (
                       <>

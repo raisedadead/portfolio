@@ -57,9 +57,36 @@ test.describe('Navigation', () => {
   test('home lists the latest posts with a link to all posts', async ({ page }) => {
     await page.goto('/');
     const latest = page.getByRole('region', { name: 'Latest writing' });
-    await expect(latest.getByRole('listitem')).toHaveCount(3);
+    await expect(latest.getByRole('listitem')).toHaveCount(5);
     await latest.getByRole('link', { name: /^All \d+ posts/ }).click();
     await expect(page).toHaveURL(/\/blog\/?$/);
+  });
+
+  test('home shows each part of the site and links to its page', async ({ page }) => {
+    await page.goto('/');
+    for (const [region, link, href] of [
+      ['Origin story', 'About & contact', '/about'],
+      ['Everyday carry', 'See all the gear', '/uses'],
+      ['Topics', 'Browse all topics', '/blog/tags']
+    ]) {
+      await expect(page.getByRole('region', { name: region }).getByRole('link', { name: link })).toHaveAttribute(
+        'href',
+        href
+      );
+    }
+  });
+
+  test('home gear cards point at sections that exist', async ({ page }) => {
+    await page.goto('/');
+    const gear = page.getByRole('region', { name: 'Everyday carry' }).getByRole('listitem').getByRole('link');
+    const targets = await gear.evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href')?.replace('/uses', '') ?? '')
+    );
+    expect(targets.length).toBeGreaterThan(0);
+    await page.goto('/uses');
+    for (const target of targets) {
+      await expect(page.locator(target)).toHaveCount(1);
+    }
   });
 
   test('uses section bar jumps to a section and marks it', async ({ page }) => {
@@ -120,8 +147,8 @@ test.describe('Navigation', () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
     // Check footer social links exist
-    const twitterLink = page.getByRole('link', { name: /twitter/i });
-    const githubLink = page.getByRole('link', { name: /github/i });
+    const twitterLink = page.getByRole('link', { name: 'Twitter', exact: true });
+    const githubLink = page.getByRole('link', { name: 'Github', exact: true });
 
     await expect(twitterLink).toBeVisible();
     await expect(githubLink).toBeVisible();

@@ -4,7 +4,8 @@ import { getCollection } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
 import BlogSearch from '@/components/blog/BlogSearch';
 import BentoGrid from '@/components/blog/BentoGrid';
-import { Social } from '@/components/social';
+import Elsewhere from '@/components/comic/Elsewhere.astro';
+import PageTitle from '@/components/comic/PageTitle.astro';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 
@@ -18,20 +19,12 @@ const lightweightPosts = mergeAndSortPosts(
 ---
 
 <MainLayout pageTitle='Blog' pageDescription='Read articles about web development, programming, and technology'>
-  <section class='mb-2'>
-    <div class='prose prose-lg prose-slate max-w-none'>
-      <h1 class='py-4 text-center text-display-md text-slate-800'>Blog</h1>
-    </div>
-  </section>
-  <section class='mb-12'>
-    <p class='pb-6 text-center text-base sm:text-lg text-slate-700'>
-      Thoughts on web development, technology, and more
-    </p>
-
+  <PageTitle title='Blog' caption='Thoughts on web development, technology, and more' tone='yellow' />
+  <section>
     {
       lightweightPosts.length === 0 ? (
-        <div class='mx-auto max-w-md rounded-lg border-2 border-dashed border-slate-300 p-12 text-center'>
-          <p class='text-base text-slate-700 sm:text-lg'>No blog posts yet. Check back soon!</p>
+        <div class='panel p-12 text-center'>
+          <p class='text-base text-ink-soft sm:text-lg'>No blog posts yet. Check back soon!</p>
         </div>
       ) : (
         <>
@@ -42,10 +35,5 @@ const lightweightPosts = mergeAndSortPosts(
       )
     }
   </section>
-  <section class='pt-4 pb-8'>
-    <div class='prose prose-lg prose-slate mx-auto mt-12 max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
-    </div>
-  </section>
+  <Elsewhere />
 </MainLayout>

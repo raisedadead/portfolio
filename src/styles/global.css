@@ -12,7 +12,8 @@
 
 @theme {
   /* Typography - Astro Fonts API families (hashed names) with system fallbacks */
-  --font-display: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-display: var(--font-bangers), Impact, 'Arial Narrow Bold', sans-serif;
+  --font-lettering: var(--font-comic-neue), 'Comic Sans MS', 'Comic Sans', cursive;
   --font-sans:
     var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
@@ -59,40 +60,32 @@
   --width-container-md: 56rem; /* 896px - standard content (index, about, blog posts) */
   --width-container-lg: 80rem; /* 1280px - wide layouts (blog index) */
 
-  /* Brutalist shadow tokens - hard edges, black shadows */
-  --shadow-brutal-sm: 2px 2px 0px rgba(0, 0, 0, 1);
-  --shadow-brutal-md: 4px 4px 0px rgba(0, 0, 0, 1);
-  --shadow-brutal-lg: 6px 6px 0px rgba(0, 0, 0, 1);
-  --shadow-brutal-xl: 8px 8px 0px rgba(0, 0, 0, 1);
-  --ease-press: cubic-bezier(0.2, 0, 0, 1);
-  --shadow-brick: inset 0 3px 0 rgb(255 255 255 / 0.55), inset 0 -3px 0 rgb(0 0 0 / 0.1);
+  /* Four-colour print: ink, paper, and the three hero inks */
+  --color-ink: #15110e;
+  --color-ink-soft: #4a433d;
+  --color-paper: #fffdf7;
+  --color-caption: #fff0a3;
+  --color-hero-red: #d81e29;
+  --color-hero-blue: #1450b4;
+  --color-hero-cyan: #5cc8f0;
+  --color-hero-yellow: #ffd21c;
 
-  /* Brand color semantic aliases */
-  --color-brand-primary: var(--color-orange-200);
-  --color-brand-hover: var(--color-orange-100);
-  --color-brand-light: var(--color-orange-50);
-  --color-brand-dark: var(--color-orange-900);
+  --shadow-ink-sm: 2px 2px 0 var(--color-ink);
+  --shadow-ink-md: 4px 4px 0 var(--color-ink);
+  --shadow-ink-lg: 6px 6px 0 var(--color-ink);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
 
   /* Text color semantic aliases */
-  --color-text-primary: var(--color-slate-800);
-  --color-text-secondary: var(--color-slate-600);
-  --color-text-muted: var(--color-slate-500);
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: var(--color-ink-soft);
+  --color-text-muted: var(--color-ink-soft);
   --color-text-inverse: white;
 
-  /* Border radius tokens for consistency */
-  --border-radius-brutal: 0.375rem;
-
-  /* Spacing tokens for brutalist design */
-  --spacing-brutal-sm: 0.5rem;
-  --spacing-brutal-md: 1rem;
-  --spacing-brutal-lg: 1.5rem;
-  --spacing-brutal-xl: 2rem;
-
   /* Typography Scale - Mobile First with Fluid Sizing */
-  --font-size-display-xl: clamp(2rem, 5vw, 4rem);
-  --font-size-display-lg: clamp(1.75rem, 4vw, 3rem);
-  --font-size-display-md: clamp(1.5rem, 3vw, 2.25rem);
-  --font-size-display-sm: clamp(1.25rem, 2.5vw, 1.875rem);
+  --font-size-display-xl: clamp(3.25rem, 11.5vw, 8.5rem);
+  --font-size-display-lg: clamp(2.5rem, 7vw, 5rem);
+  --font-size-display-md: clamp(2rem, 4.5vw, 3.25rem);
+  --font-size-display-sm: clamp(1.5rem, 3vw, 2.25rem);
 
   --font-size-body-lg: clamp(1.125rem, 1.5vw, 1.25rem);
   --font-size-body: 1rem;
@@ -100,13 +93,13 @@
   --font-size-body-xs: 0.75rem;
 
   /* Font Weights - Semantic */
-  --font-weight-display: 700;
+  --font-weight-display: 400;
   --font-weight-emphasis: 600;
   --font-weight-medium: 500;
   --font-weight-body: 400;
 
   /* Line Heights */
-  --line-height-tight: 1.25;
+  --line-height-tight: 1.08;
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
 
@@ -217,15 +210,6 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-
-    /* resolves per element from its --btn-bg (relative color, ±0.03 L);
-       transparent surfaces stay transparent — alpha carries over */
-    --btn-sheen: linear-gradient(
-      to bottom,
-      oklch(from var(--btn-bg) calc(l + 0.03) c h),
-      var(--btn-bg) 50%,
-      oklch(from var(--btn-bg) calc(l - 0.03) c h)
-    );
   }
 
   .dark {
@@ -261,8 +245,11 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    background: var(--color-hero-blue);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    /* Bangers has one weight, so a synthetic bold would smear it. */
+    font-synthesis-weight: none;
   }
 
   /* Apply display font to all headings */
@@ -275,7 +262,7 @@
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-tight);
-    letter-spacing: -0.02em;
+    letter-spacing: 0.025em;
   }
 
   /* Apply monospace to code elements */
@@ -300,76 +287,180 @@
   text-align: left;
 }
 
-.construction-grid::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+@layer components {
+  /* A comic page: a paper sheet, inked panels, and the paper showing through as gutters */
+  .comic-page {
+    display: grid;
+    gap: clamp(0.5rem, 1.2vw, 0.875rem);
+    padding: clamp(0.5rem, 1.2vw, 0.875rem);
+    border: 3px solid var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  .comic-page > * {
+    min-width: 0;
+  }
+
+  .panel {
+    position: relative;
+    border: 3px solid var(--color-ink);
+    background-color: var(--panel, var(--color-paper));
+  }
+
+  .speed-lines {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+      from 2deg at var(--focus, 50% 50%),
+      var(--ray, rgb(0 0 0 / 0.16)) 0 3deg,
+      transparent 3deg 9deg
+    );
+    mask-image: radial-gradient(circle at var(--focus, 50% 50%), transparent 22%, black 70%);
+  }
+
+  .balloon {
+    position: relative;
+    padding: 1.1rem 1.5rem;
+    border: 3px solid var(--color-ink);
+    border-radius: 2.25rem;
+    background: white;
+    font-family: var(--font-lettering);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .balloon::before,
+  .balloon::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 2.5rem;
+    width: 1.75rem;
+    height: 1.6rem;
+    background: var(--color-ink);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  .balloon::after {
+    top: calc(100% - 1px);
+    left: calc(2.5rem + 3px);
+    width: calc(1.75rem - 8px);
+    height: calc(1.6rem - 8px);
+    background: white;
+  }
+
+  /* Extruded title lettering */
+  .title-ink {
+    color: var(--title, var(--color-hero-yellow));
+    font-family: var(--font-display);
+    letter-spacing: 0.025em;
+    line-height: var(--line-height-tight);
+    -webkit-text-stroke: 0.075em var(--color-ink);
+    paint-order: stroke fill;
+    text-shadow:
+      0.02em 0.02em 0 var(--color-ink),
+      0.04em 0.04em 0 var(--color-ink),
+      0.06em 0.06em 0 var(--color-ink),
+      0.08em 0.08em 0 var(--color-ink);
+  }
+
+  /* Two panels that share a diagonal gutter */
+  @media (width >= 64rem) {
+    .panel-slant {
+      --slant: 4rem;
+      border: 0;
+      padding: 3px;
+      background: var(--color-ink);
+      clip-path: var(--cut);
+    }
+
+    .panel-slant > .panel-art {
+      clip-path: var(--cut);
+    }
+
+    .panel-slant-start {
+      --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+    }
+
+    .panel-slant-end {
+      --cut: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+      margin-left: -4rem;
+    }
+  }
+
+  .panel-art {
+    height: 100%;
+    background-color: var(--panel, var(--color-paper));
+  }
+}
+
+/* Rows of shrinking ink dots that rise from the lower edge */
+@utility halftone-rise {
+  --dot: rgb(0 0 0 / 0.2);
   background-image:
-    linear-gradient(rgb(15 23 42 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(15 23 42 / 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(black, transparent 80%);
+    radial-gradient(circle, var(--dot) 8px, transparent 8.6px),
+    radial-gradient(circle, var(--dot) 7.4px, transparent 8px),
+    radial-gradient(circle, var(--dot) 6.6px, transparent 7.2px),
+    radial-gradient(circle, var(--dot) 5.8px, transparent 6.4px),
+    radial-gradient(circle, var(--dot) 5px, transparent 5.6px),
+    radial-gradient(circle, var(--dot) 4.2px, transparent 4.8px),
+    radial-gradient(circle, var(--dot) 3.4px, transparent 4px),
+    radial-gradient(circle, var(--dot) 2.6px, transparent 3.2px),
+    radial-gradient(circle, var(--dot) 1.8px, transparent 2.4px),
+    radial-gradient(circle, var(--dot) 1.1px, transparent 1.7px);
+  background-repeat: repeat-x;
+  background-size: 18px 18px;
+  background-position:
+    0 calc(100% + 6px),
+    9px calc(100% - 3px),
+    0 calc(100% - 12px),
+    9px calc(100% - 21px),
+    0 calc(100% - 30px),
+    9px calc(100% - 39px),
+    0 calc(100% - 48px),
+    9px calc(100% - 57px),
+    0 calc(100% - 66px),
+    9px calc(100% - 75px);
 }
 
-.profile-plate {
-  position: relative;
-  padding: 1.25rem;
-  border: 2px solid var(--color-slate-800);
-  background: var(--color-orange-100);
-  box-shadow:
-    var(--shadow-brick),
-    8px 8px 0 var(--color-slate-800);
+/* Flat ink screen */
+@utility halftone-flat {
+  background-image: radial-gradient(circle, var(--dot, rgb(0 0 0 / 0.14)) 28%, transparent 31%);
+  background-size: 9px 9px;
 }
 
-.profile-plate::after {
-  content: '';
-  position: absolute;
-  right: -1.25rem;
-  bottom: -0.75rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 2px solid var(--color-slate-800);
-  background: var(--color-teal-200);
-  box-shadow:
-    var(--shadow-brick),
-    4px 4px 0 var(--color-slate-800);
+/* Narration box, seated in the corner of its panel */
+@utility caption-box {
+  border: 3px solid var(--color-ink);
+  background-color: var(--color-caption);
+  color: var(--color-ink);
+  font-family: var(--font-lettering);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.profile-studs {
-  position: absolute;
-  inset: -0.625rem 1rem auto;
-  display: flex;
-  justify-content: space-between;
+@utility lettering {
+  font-family: var(--font-lettering);
+  font-weight: 700;
 }
 
-.profile-studs span {
-  width: 1.25rem;
-  height: 0.625rem;
-  border: 2px solid var(--color-slate-800);
-  border-bottom: 0;
-  background: var(--color-orange-100);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.65);
+@keyframes burst-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -30deg;
+  }
 }
 
-.profile-name {
-  position: relative;
-  isolation: isolate;
-  padding-bottom: 0.25em;
-}
-
-.profile-name::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 8% 0.05em;
-  height: 0.4em;
-  background: var(--color-orange-50);
-  clip-path: polygon(0 30%, 6% 30%, 6% 0, 94% 0, 94% 30%, 100% 30%, 100% 100%, 0 100%);
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-soft-nav]) .burst-in {
+    animation: burst-in 460ms cubic-bezier(0.2, 1.4, 0.4, 1) 260ms both;
+  }
 }
 
 /* Shiki code block styles */
 .shiki-code-block {
-  border-radius: 0.375rem;
+  border: 3px solid var(--color-ink);
   overflow-x: auto;
   padding: 1rem;
   margin: 1rem 0;
@@ -409,122 +500,117 @@
 
 /* Design System Consistency - Semantic utility classes for common patterns */
 
-@utility brutalist-button-primary {
-  --btn-bg: var(--color-brand-primary);
-  border: 2px solid var(--color-black);
-  color: var(--color-text-primary);
+@utility comic-button-primary {
+  --btn-bg: var(--color-hero-yellow);
+  border: 3px solid var(--color-ink);
+  color: var(--btn-text, var(--color-ink));
   background-color: var(--btn-bg);
-  background-image: var(--btn-sheen);
-  box-shadow: var(--shadow-brick), var(--shadow-brutal-md);
+  box-shadow: var(--shadow-ink-md);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
   transition:
     translate 140ms var(--ease-press),
     box-shadow 140ms var(--ease-press),
     background-color 100ms,
     color 100ms;
-  text-decoration: none;
-  cursor: pointer;
 }
 
-@utility brutalist-button-secondary {
-  --btn-bg: var(--color-brand-light);
-  border: 2px solid var(--color-black);
-  color: var(--color-text-primary);
+@utility comic-button-secondary {
+  --btn-bg: white;
+  border: 3px solid var(--color-ink);
+  color: var(--btn-text, var(--color-ink));
   background-color: var(--btn-bg);
-  background-image: var(--btn-sheen);
-  box-shadow: var(--shadow-brick), var(--shadow-brutal-md);
+  box-shadow: var(--shadow-ink-md);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
   transition:
     translate 140ms var(--ease-press),
     box-shadow 140ms var(--ease-press),
     background-color 100ms,
     color 100ms;
-  text-decoration: none;
-  cursor: pointer;
 }
 
-@utility brutalist-button-ghost {
+@utility comic-button-ghost {
   --btn-bg: transparent;
-  border: 2px solid var(--color-black);
-  color: var(--color-text-primary);
+  border: 3px solid var(--color-ink);
+  color: var(--btn-text, var(--color-ink));
   background-color: var(--btn-bg);
-  background-image: var(--btn-sheen);
-  box-shadow: var(--shadow-brutal-md);
+  box-shadow: var(--shadow-ink-md);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
   transition:
     translate 140ms var(--ease-press),
     box-shadow 140ms var(--ease-press),
     background-color 100ms,
     color 100ms;
-  text-decoration: none;
-  cursor: pointer;
 }
 
-@utility brutalist-card {
-  border: 2px solid var(--color-black);
+@utility comic-card-hover {
+  border: 3px solid var(--color-ink);
   background-color: white;
-  box-shadow: var(--shadow-brutal-md);
-  transition: all 100ms;
+  transition: background-color 100ms;
 }
 
-@utility brutalist-card-hover {
-  border: 2px solid var(--color-black);
+@utility comic-input {
+  border: 3px solid var(--color-ink);
   background-color: white;
-  box-shadow: var(--shadow-brutal-md);
-  transition: all 100ms;
-}
-
-@utility brutalist-input {
-  border: 2px solid var(--color-black);
-  background-color: white;
-  box-shadow: var(--shadow-brutal-md);
-  transition: all 100ms;
-}
-
-@utility brutalist-transition {
-  transition: all 100ms;
+  font-family: var(--font-lettering);
+  font-weight: 700;
 }
 
 /* Additional styles for pseudo-classes */
-.brutalist-button-primary:hover:not(:disabled),
-.brutalist-button-secondary:hover:not(:disabled),
-.brutalist-button-ghost:hover:not(:disabled) {
-  --btn-bg: var(--color-orange-100);
-  box-shadow: var(--shadow-brick), var(--shadow-brutal-lg);
+.comic-button-primary:hover:not(:disabled),
+.comic-button-secondary:hover:not(:disabled),
+.comic-button-ghost:hover:not(:disabled) {
+  --btn-bg: var(--color-hero-cyan);
+  box-shadow: var(--shadow-ink-lg);
   translate: -2px -2px;
 }
 
-.brutalist-button-primary:focus-visible,
-.brutalist-button-secondary:focus-visible,
-.brutalist-button-ghost:focus-visible,
-.brutalist-input:focus-visible,
-.brutalist-focus:focus-visible {
-  outline: 3px solid var(--color-slate-800);
-  outline-offset: 4px;
+.comic-button-primary:focus-visible,
+.comic-button-secondary:focus-visible,
+.comic-button-ghost:focus-visible,
+.comic-input:focus-visible,
+.comic-focus:focus-visible {
+  outline: 3px solid var(--color-hero-blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
 }
 
-.brutalist-button-primary:disabled,
-.brutalist-button-secondary:disabled,
-.brutalist-button-ghost:disabled,
-.brutalist-input:disabled {
+.comic-focus-inset:focus-visible {
+  outline: 4px solid var(--color-hero-blue);
+  outline-offset: -4px;
+}
+
+.comic-button-primary:disabled,
+.comic-button-secondary:disabled,
+.comic-button-ghost:disabled,
+.comic-input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.brutalist-button-primary:active:not(:disabled),
-.brutalist-button-secondary:active:not(:disabled),
-.brutalist-button-ghost:active:not(:disabled) {
-  --btn-bg: var(--color-black);
+.comic-button-primary:active:not(:disabled),
+.comic-button-secondary:active:not(:disabled),
+.comic-button-ghost:active:not(:disabled) {
+  --btn-bg: var(--color-ink);
   color: white;
   box-shadow: none;
   translate: 4px 4px;
   transition-duration: 60ms;
 }
 
-.brutalist-card-hover:hover {
-  background-color: var(--color-orange-100);
-  box-shadow: var(--shadow-brutal-lg);
-}
-
-.brutalist-input:hover:not(:disabled) {
-  background-color: var(--color-orange-100);
+.comic-card-hover:hover {
+  background-color: var(--color-hero-yellow);
 }
 
 /* Typography Utility Classes */
@@ -532,7 +618,7 @@
   font-family: var(--font-display);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 @utility text-display-xl {
@@ -540,7 +626,7 @@
   font-size: var(--font-size-display-xl);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 @utility text-display-lg {
@@ -548,7 +634,7 @@
   font-size: var(--font-size-display-lg);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 @utility text-display-md {
@@ -556,7 +642,7 @@
   font-size: var(--font-size-display-md);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 @utility text-display-sm {
@@ -564,7 +650,7 @@
   font-size: var(--font-size-display-sm);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 /* Design System Consistency - Note: In Tailwind v4, @apply with custom classes in @layer components doesn't work.
@@ -613,10 +699,8 @@ html:not(:has(article[data-post]))::view-transition-old(post-cover) {
 }
 
 ::view-transition-group(post-card) {
-  background: var(--color-white, #fff);
-  box-shadow:
-    inset 0 0 0 2px #000,
-    var(--shadow-brutal-lg);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 3px var(--color-ink);
 }
 
 ::view-transition-image-pair(post-card) {
@@ -654,9 +738,9 @@ html:not(:has(article[data-post]))::view-transition-old(post-cover) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brutalist-button-primary,
-  .brutalist-button-secondary,
-  .brutalist-button-ghost {
+  .comic-button-primary,
+  .comic-button-secondary,
+  .comic-button-ghost {
     translate: none !important;
   }
 }
@@ -667,7 +751,7 @@ html[data-soft-nav] .animate-fade-in {
 }
 
 :root {
-  --curtain-color: var(--color-brand-primary);
+  --curtain-color: var(--color-hero-red);
   --curtain-cover: 240ms;
   --curtain-reveal: 320ms;
 }
@@ -702,8 +786,12 @@ html[data-soft-nav] .animate-fade-in {
 #page-curtain > span {
   flex: 1;
   margin-inline: -3px;
-  border-inline: 3px solid var(--color-black);
-  background: var(--curtain-color);
+  border: 3px solid var(--color-ink);
+  background: radial-gradient(circle, rgb(0 0 0 / 0.22) 30%, transparent 33%) 0 0 / 12px 12px var(--curtain-color);
+}
+
+#page-curtain > span:nth-child(even) {
+  --curtain-color: var(--color-hero-yellow);
 }
 
 #page-curtain[data-state='covering'] > span {
@@ -744,7 +832,7 @@ html[data-soft-nav] .animate-fade-in {
 @keyframes curtain-wait {
   0% {
     opacity: 1;
-    background: var(--color-black);
+    background: var(--color-ink);
     box-shadow:
       20px 0 rgb(0 0 0 / 0.2),
       40px 0 rgb(0 0 0 / 0.2);
@@ -753,7 +841,7 @@ html[data-soft-nav] .animate-fade-in {
     opacity: 1;
     background: rgb(0 0 0 / 0.2);
     box-shadow:
-      20px 0 var(--color-black),
+      20px 0 var(--color-ink),
       40px 0 rgb(0 0 0 / 0.2);
   }
   67% {
@@ -761,7 +849,7 @@ html[data-soft-nav] .animate-fade-in {
     background: rgb(0 0 0 / 0.2);
     box-shadow:
       20px 0 rgb(0 0 0 / 0.2),
-      40px 0 var(--color-black);
+      40px 0 var(--color-ink);
   }
 }
 

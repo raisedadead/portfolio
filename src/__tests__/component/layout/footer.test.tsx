@@ -45,7 +45,7 @@ describe('Footer', () => {
     const defaultDiv = defaultContainer.querySelector('div');
     const regularDiv = regularContainer.querySelector('div');
 
-    expect(defaultDiv).toHaveClass('text-gray-700');
-    expect(regularDiv).not.toHaveClass('text-gray-700');
+    expect(defaultDiv).toHaveClass('text-sm');
+    expect(regularDiv).not.toHaveClass('text-sm');
   });
 });

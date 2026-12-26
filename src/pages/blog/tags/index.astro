@@ -4,7 +4,8 @@ export const prerender = false;
 import { getCollection } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
 import TagCard from '@/components/blog/TagCard';
-import { Social } from '@/components/social';
+import Elsewhere from '@/components/comic/Elsewhere.astro';
+import PageTitle from '@/components/comic/PageTitle.astro';
 import { getTagsWithCount } from '@/lib/blog-utils';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
@@ -41,22 +42,15 @@ const structuredData = {
 
 <MainLayout pageTitle='Blog Tags' pageDescription='Browse all blog posts organized by tags' pageUrl={canonicalURL}>
   <script type='application/ld+json' is:inline set:html={JSON.stringify(structuredData)} />
-  <section class='mb-2'>
-    <div class='prose prose-lg prose-slate max-w-none'>
-      <h1 class='py-4 text-center text-display-md text-slate-800'>Blog Tags</h1>
-    </div>
-  </section>
-
-  <section class='mb-12'>
-    <p class='pb-6 text-center text-base sm:text-lg text-slate-700'>Browse posts by topic</p>
-
+  <PageTitle title='Blog Tags' caption='Browse posts by topic' tone='blue' />
+  <section>
     {
       tagsWithCount.length === 0 ? (
-        <div class='mx-auto max-w-md rounded-lg border-2 border-dashed border-slate-300 p-12 text-center'>
-          <p class='text-base text-slate-700 sm:text-lg'>No tags found yet. Check back soon!</p>
+        <div class='panel p-12 text-center'>
+          <p class='text-base text-ink-soft sm:text-lg'>No tags found yet. Check back soon!</p>
         </div>
       ) : (
-        <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+        <div class='grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3'>
           {tagsWithCount.map((tag) => (
             <TagCard name={tag.name} slug={tag.slug} count={tag.count} />
           ))}
@@ -66,7 +60,7 @@ const structuredData = {
     <div class='flex justify-center py-8'>
       <a
         href='/blog'
-        class='brutalist-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-sm font-bold sm:text-base md:text-lg'
+        class='comic-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-xl'
         aria-label='Back to blog'
       >
         <span aria-hidden='true'>←</span>
@@ -74,10 +68,5 @@ const structuredData = {
       </a>
     </div>
   </section>
-  <section class='pt-4 pb-8'>
-    <div class='prose prose-lg prose-slate mx-auto mt-12 max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
-    </div>
-  </section>
+  <Elsewhere />
 </MainLayout>

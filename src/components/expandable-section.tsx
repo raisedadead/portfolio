@@ -15,18 +15,17 @@ type ExpandableSectionProps = {
 };
 
 const Label: React.FC<{ children: React.ReactNode; labelColor: string }> = ({ children, labelColor }) => {
-  const preClasses =
-    'mx-1 inline-flex items-center rounded-full shadow-brutal-md border-2 px-2 py-0.5 text-xs font-medium';
+  const preClasses = 'inline-flex items-center border-2 px-2 py-0.5 lettering text-xs';
 
   const colorVariants = new Map([
-    ['red', 'border-black bg-red-100 text-red-800'],
-    ['green', 'border-black bg-green-100 text-green-800'],
-    ['blue', 'border-black bg-blue-100 text-blue-800'],
-    ['orange', 'border-black bg-orange-100 text-orange-800'],
-    ['yellow', 'border-black bg-yellow-100 text-yellow-800'],
-    ['purple', 'border-black bg-purple-100 text-purple-800'],
-    ['pink', 'border-black bg-pink-100 text-pink-800'],
-    ['gray', 'border-black bg-gray-100 text-gray-800']
+    ['red', 'border-ink bg-red-300 text-ink'],
+    ['green', 'border-ink bg-green-300 text-ink'],
+    ['blue', 'border-ink bg-hero-cyan text-ink'],
+    ['orange', 'border-ink bg-orange-300 text-ink'],
+    ['yellow', 'border-ink bg-white text-ink'],
+    ['purple', 'border-ink bg-purple-300 text-ink'],
+    ['pink', 'border-ink bg-pink-300 text-ink'],
+    ['gray', 'border-ink bg-gray-100 text-ink']
   ]);
 
   return <span className={`${colorVariants.get(labelColor) ?? ''} ${preClasses}`}>{children}</span>;
@@ -36,7 +35,7 @@ const Labels: React.FC<{
   labels: ExpandableSectionProps['labels'];
 }> = ({ labels = [] }) => {
   return (
-    <div className='mx-2'>
+    <div className='flex flex-wrap gap-1.5 sm:mx-2 sm:justify-end'>
       {labels.map((label, index) => (
         <Label key={`${label.name}-${index}`} labelColor={label.color}>
           {label.name}
@@ -61,12 +60,12 @@ export const ExpandableSection: React.FC<ExpandableSectionProps> = ({
   return (
     <Disclosure as='div' className={className} defaultOpen={defaultOpen}>
       {({ open }) => (
-        <div className={`${open ? 'border-2' : 'border-t-2 border-r-2 border-l-2'} my-4 border-black shadow-brutal-lg`}>
+        <div className='border-3 border-ink'>
           <DisclosureButton
-            className={`${open ? 'bg-purple-300' : 'bg-red-200'} flex w-full flex-row justify-between border-b-2 border-black px-2 py-2 text-left font-bold text-slate-900`}
+            className={`${open ? 'border-b-3 bg-hero-yellow' : 'bg-paper hover:bg-hero-yellow'} comic-focus-inset flex w-full cursor-pointer flex-row flex-wrap items-center justify-between gap-2 border-ink sm:flex-nowrap px-4 py-2.5 text-left font-display text-xl tracking-wide text-ink`}
           >
-            <span>{title}</span>
-            <div className='flex flex-row items-center'>
+            <span className='basis-full sm:basis-auto'>{title}</span>
+            <div className='flex grow flex-row items-center justify-between sm:grow-0'>
               {labels && labels.length > 0 ? <Labels labels={labels} /> : null}
               {open ? (
                 <MinusIcon className='h-5 w-5' aria-hidden='true' />
@@ -90,7 +89,7 @@ export const ExpandableSection: React.FC<ExpandableSectionProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={reduceMotion ? { duration: 0 } : { duration: 0.2, ease: [0.2, 0, 0, 1] }}
-                    className='bg-blue-100 p-4 text-slate-700'
+                    className='bg-white p-4 text-ink sm:p-6'
                   >
                     {children}
                   </motion.div>

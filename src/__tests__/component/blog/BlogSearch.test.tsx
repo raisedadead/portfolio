@@ -312,24 +312,24 @@ describe('BlogSearch Component', () => {
       const { container } = render(<BlogSearch posts={mockPosts} />);
 
       const wrapper = container.firstChild;
-      expect(wrapper).toHaveClass('relative', 'mb-4');
+      expect(wrapper).toHaveClass('relative', 'mb-2.5');
     });
 
     it('applies base styling to input', () => {
       render(<BlogSearch posts={mockPosts} />);
 
       const input = screen.getByRole('searchbox');
-      expect(input).toHaveClass('brutalist-input');
+      expect(input).toHaveClass('comic-input');
     });
 
     it('applies focus styles to input', () => {
       render(<BlogSearch posts={mockPosts} />);
 
       const input = screen.getByRole('searchbox');
-      expect(input).toHaveClass('brutalist-input');
+      expect(input).toHaveClass('comic-input');
     });
 
-    it('applies neobrutalism styles to dropdown', async () => {
+    it('applies comic styles to dropdown', async () => {
       render(<BlogSearch posts={mockPosts} />);
 
       const input = screen.getByRole('searchbox');
@@ -337,7 +337,7 @@ describe('BlogSearch Component', () => {
 
       await waitFor(() => {
         const dropdown = screen.getByRole('listbox').parentElement;
-        expect(dropdown).toHaveClass('border-2', 'border-black', 'shadow-brutal-md');
+        expect(dropdown).toHaveClass('border-3', 'border-ink');
       });
     });
   });

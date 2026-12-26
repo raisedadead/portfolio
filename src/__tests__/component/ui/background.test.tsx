@@ -10,28 +10,10 @@ describe('Background', () => {
     // Mock canvas context
     mockContext = {
       clearRect: vi.fn(),
-      fillRect: vi.fn(),
       beginPath: vi.fn(),
-      closePath: vi.fn(),
       moveTo: vi.fn(),
-      lineTo: vi.fn(),
-      quadraticCurveTo: vi.fn(),
-      stroke: vi.fn(),
-      fill: vi.fn(),
-      getImageData: vi.fn<CanvasRenderingContext2D['getImageData']>(() => ({
-        data: new Uint8ClampedArray(100),
-        width: 10,
-        height: 10,
-        colorSpace: 'srgb'
-      })),
-      putImageData: vi.fn(),
-      drawImage: vi.fn(),
-      createLinearGradient: vi.fn<CanvasRenderingContext2D['createLinearGradient']>(() => ({
-        addColorStop: vi.fn()
-      })),
-      createRadialGradient: vi.fn<CanvasRenderingContext2D['createRadialGradient']>(() => ({
-        addColorStop: vi.fn()
-      }))
+      arc: vi.fn(),
+      fill: vi.fn()
     };
 
     mockGetContext = vi.fn(() => mockContext);
@@ -93,23 +75,33 @@ describe('Background', () => {
     expect(gradientLayer?.className).toContain('absolute');
     expect(gradientLayer?.className).toContain('z-1');
     expect(gradientLayer?.className).toContain('bg-linear-to-b');
-    expect(gradientLayer?.className).toContain('from-emerald-300');
+    expect(gradientLayer?.className).toContain('from-hero-cyan');
   });
 
-  it('renders canvas with motion wrapper', () => {
+  it('renders canvas above the ink layer', () => {
     const { container } = render(<Background />);
     const canvas = container.querySelector('canvas');
-    const motionWrapper = canvas?.parentElement;
+    const wrapper = canvas?.parentElement;
 
     expect(canvas).toBeInTheDocument();
-    expect(motionWrapper).toBeInTheDocument();
-    expect(motionWrapper?.className).toContain('absolute');
-    expect(motionWrapper?.className).toContain('z-2');
+    expect(wrapper).toBeInTheDocument();
+    expect(wrapper?.className).toContain('absolute');
+    expect(wrapper?.className).toContain('z-2');
   });
 
-  it('starts animation frame on mount', () => {
+  it('draws the halftone and animates it', () => {
     render(<Background />);
 
+    expect(mockContext.arc).toHaveBeenCalled();
     expect(window.requestAnimationFrame).toHaveBeenCalled();
+  });
+
+  it('draws one still frame when the visitor prefers reduced motion', () => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    vi.spyOn(window, 'matchMedia').mockReturnValue(Object.assign(query, { matches: true }));
+    render(<Background />);
+
+    expect(mockContext.arc).toHaveBeenCalled();
+    expect(window.requestAnimationFrame).not.toHaveBeenCalled();
   });
 });

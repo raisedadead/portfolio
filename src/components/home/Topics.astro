@@ -1,0 +1,29 @@
+---
+import type { TagWithCount } from '@/lib/blog-utils';
+
+interface Props {
+  tags: Array<TagWithCount>;
+}
+
+const { tags } = Astro.props;
+---
+
+<section aria-labelledby='topics' class='panel flex flex-col items-start px-5 py-7 [--panel:white] sm:px-8 lg:col-span-4'>
+  <h2 id='topics' class='title-ink text-display-md mb-5 [--title:var(--color-hero-cyan)]'>Topics</h2>
+  <ul class='m-0 mb-6 flex list-none flex-wrap gap-2 p-0'>
+    {
+      tags.map((tag) => (
+        <li>
+          <a
+            href={`/blog/tags/${tag.slug}`}
+            class='lettering comic-focus inline-flex items-center gap-1.5 border-2 border-ink bg-caption px-2.5 py-1 text-sm text-ink no-underline transition-colors duration-100 hover:bg-hero-yellow'
+          >
+            {`#${tag.slug}`}
+            <span class='text-ink-soft'>{tag.count}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <a href='/blog/tags' class='comic-button-primary mt-auto inline-flex h-11 items-center px-4 text-lg'>Browse all topics</a>
+</section>

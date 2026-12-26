@@ -1,36 +1,19 @@
 ---
-import { Image } from 'astro:assets';
+import { Burst } from '@/components/comic/burst';
 import MainLayout from '@/layouts/main-layout.astro';
-import { cn } from '@/lib/utils';
 ---
 
 <MainLayout pageTitle='Page Not Found' variant='main'>
-  <section class='mb-8 flex flex-col items-center justify-center'>
-    <div class='prose prose-lg prose-slate max-w-none text-center'>
-      <h1 class='py-4 text-display-lg tracking-tight text-slate-900'>Page Not Found</h1>
-      <p class='text-lg sm:text-xl font-medium text-slate-700'>
-        Oops! It seems you've wandered into uncharted territory.
-      </p>
+  <section class='panel halftone-rise flex flex-col items-center overflow-hidden px-5 py-12 text-center [--panel:var(--color-hero-red)]'>
+    <div class='speed-lines' aria-hidden='true'></div>
+    <div class='relative mb-8 aspect-square w-full max-w-sm' aria-hidden='true'>
+      <Burst className='burst-in absolute inset-0 h-full w-full text-hero-yellow' spikes={16} depth={66} />
+      <span class='title-ink absolute inset-0 flex -rotate-6 items-center justify-center text-8xl [--title:white] sm:text-9xl'>404!</span>
     </div>
-    <div class='my-8 flex w-full flex-col items-center justify-center'>
-      <Image src='/images/404.svg' alt='404' width={640} height={640} format='svg' />
-      <p class='mt-2 text-xs text-slate-700'>Image by storyset on Freepik</p>
-    </div>
-    <p class='mb-6 text-base sm:text-lg font-medium text-slate-700'>
-      Don't worry, even the best explorers get lost sometimes!
+    <h1 class='title-ink text-display-lg relative mb-5'>Page Not Found</h1>
+    <p class='caption-box relative mb-8 max-w-md px-4 py-2 text-lg'>
+      This page is missing from the issue. It moved, or it never got drawn.
     </p>
-    <a
-      href='/'
-      class={cn(
-        'inline-flex items-center border-2 border-black bg-orange-200 px-6 py-3 text-sm font-bold sm:text-base md:text-lg',
-        'text-black shadow-brutal-md',
-        'transition-all duration-100',
-        'hover:bg-orange-100 hover:shadow-brutal-lg',
-        'brutalist-focus',
-        'active:bg-black active:text-white active:shadow-none'
-      )}
-    >
-      Go home, explorer!
-    </a>
+    <a href='/' class='comic-button-secondary relative inline-flex h-14 items-center px-7 text-2xl'>Go to the home page</a>
   </section>
 </MainLayout>

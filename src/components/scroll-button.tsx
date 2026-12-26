@@ -33,7 +33,7 @@ const ScrollButton = ({ className }: { className: string }) => {
     };
   }, []);
 
-  const arrowClassName = `cursor-pointer rounded-full border-2 border-black bg-white text-black shadow-brutal-md hover:bg-orange-100 hover:shadow-brutal-lg brutalist-focus ${
+  const arrowClassName = `flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-3 border-ink bg-hero-yellow text-ink hover:bg-white comic-focus ${
     bounceButton ? 'animate-bounce' : ''
   }`;
 

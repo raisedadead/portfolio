@@ -37,6 +37,6 @@ describe('Profile Component', () => {
     render(<Profile />);
 
     const calButton = screen.getByRole('button', { name: 'Schedule a meeting with me' });
-    expect(calButton).toHaveClass('h-14', 'brutalist-button-secondary');
+    expect(calButton).toHaveClass('h-14', 'comic-button-secondary');
   });
 });

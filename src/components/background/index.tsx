@@ -6,9 +6,9 @@ import type { BackgroundProps } from './types';
 const Background: React.FC<BackgroundProps> = ({ children }) => {
   return (
     <div className={'relative h-screen w-screen overflow-hidden'}>
-      {/* Layer 1: Gradient background (z-1) */}
+      {/* Layer 1: Flat ink (z-1) */}
       <GradientLayer />
-      {/* Layer 2: Canvas with waves, birds, and grain (z-2) */}
+      {/* Layer 2: Halftone screen (z-2) */}
       <CanvasLayer />
       {/* Layer 3: Page content (default z-index, above canvas) */}
       {children}

@@ -33,8 +33,8 @@ export default function TagFilter({ tags, tagTotal, activeTag, onToggle }: Props
   }
 
   return (
-    <section aria-label='Filter posts by topic' className='mb-6 flex items-center gap-3'>
-      <span id='blog-topics-label' className='mb-1 hidden shrink-0 text-sm font-bold text-slate-700 sm:inline'>
+    <section aria-label='Filter posts by topic' className='panel mb-2.5 flex px-3 py-1 items-center gap-3'>
+      <span id='blog-topics-label' className='hidden shrink-0 font-display text-lg text-ink sm:inline'>
         Topics
       </span>
       <div
@@ -49,7 +49,7 @@ export default function TagFilter({ tags, tagTotal, activeTag, onToggle }: Props
             type='button'
             aria-pressed={activeTag === tag.slug}
             onClick={() => onToggle(tag.slug)}
-            className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full whitespace-nowrap border-2 border-black bg-white px-3 py-1 text-xs font-semibold text-black shadow-brutal-sm transition-all duration-100 hover:bg-orange-100 hover:shadow-brutal-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 aria-pressed:translate-x-0.5 aria-pressed:translate-y-0.5 aria-pressed:bg-black aria-pressed:text-white aria-pressed:shadow-none sm:text-sm ${index < firstRowCount ? '' : 'invisible'}`}
+            className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 lettering whitespace-nowrap border-2 border-ink bg-caption px-3 py-1 text-xs text-ink transition-colors duration-100 hover:bg-hero-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-blue aria-pressed:bg-ink aria-pressed:text-hero-yellow sm:text-sm ${index < firstRowCount ? '' : 'invisible'}`}
           >
             {`#${tag.slug}`}
             <span className='font-normal opacity-70'>{tag.count}</span>
@@ -59,7 +59,7 @@ export default function TagFilter({ tags, tagTotal, activeTag, onToggle }: Props
       </div>
       <a
         href='/blog/tags'
-        className='mb-1 shrink-0 border-b-2 border-slate-800 text-sm font-bold text-slate-800 no-underline hover:bg-orange-50'
+        className='comic-focus shrink-0 font-display text-lg text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'
       >
         All {tagTotal} tags <span aria-hidden='true'>→</span>
       </a>

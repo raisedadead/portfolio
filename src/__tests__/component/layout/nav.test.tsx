@@ -12,6 +12,7 @@ describe('Nav', () => {
     const blog = screen.getByRole('menuitem', { name: 'Blog' });
     expect(blog).toHaveAttribute('href', '/blog');
     expect(screen.getByRole('menuitem', { name: 'Uses' })).toHaveAttribute('href', '/uses');
+    expect(screen.getByRole('menuitem', { name: 'About' })).toHaveAttribute('href', '/about');
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     await waitFor(() => expect(menu).toHaveAttribute('aria-activedescendant', blog.id));
     expect(blog.id).not.toBe('');

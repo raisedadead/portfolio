@@ -1,24 +1,33 @@
 ---
 import { getCollection } from 'astro:content';
 import LatestPosts from '@/components/blog/LatestPosts.astro';
+import Arsenal from '@/components/home/Arsenal.astro';
+import NextIssue from '@/components/home/NextIssue.astro';
+import Origin from '@/components/home/Origin.astro';
+import TeamUps from '@/components/home/TeamUps.astro';
+import Topics from '@/components/home/Topics.astro';
 import { Profile } from '@/components/layout/profile';
-import { Social } from '@/components/social';
 import MainLayout from '@/layouts/main-layout.astro';
+import { getSharedTags } from '@/lib/blog-utils';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { mergeAndSortPosts, normalizeFreeCodeCampPosts } from '@/lib/freecodecamp-utils';
 
 const localPosts = await getPublishedPosts();
 const freecodecampPosts = await getCollection('freecodecamp');
 const posts = mergeAndSortPosts(localPosts, normalizeFreeCodeCampPosts(freecodecampPosts));
+const topics = getSharedTags(posts).slice(0, 12);
 ---
 
 <MainLayout variant='main' showHomeButton={false}>
-  <section class='mb-12'>
-    <Profile client:visible />
-    {posts.length > 0 && <LatestPosts posts={posts.slice(0, 3)} total={posts.length} />}
-    <div class='prose prose-lg prose-slate mx-auto max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
+  <div class='grid grid-cols-1 gap-[inherit] lg:grid-cols-12'>
+    <div class='min-w-0 lg:col-span-12'>
+      <Profile client:visible />
     </div>
-  </section>
+    {posts.length > 0 && <LatestPosts posts={posts.slice(0, 5)} total={posts.length} />}
+    <Origin />
+    <TeamUps />
+    <Arsenal />
+    <Topics tags={topics} />
+    <NextIssue />
+  </div>
 </MainLayout>

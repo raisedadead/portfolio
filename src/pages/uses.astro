@@ -2,7 +2,8 @@
 export const prerender = true;
 import { CustomLink as Link } from '@/components/custom-link';
 import { ExpandableSection as ES } from '@/components/expandable-section';
-import { Social } from '@/components/social';
+import Elsewhere from '@/components/comic/Elsewhere.astro';
+import PageTitle from '@/components/comic/PageTitle.astro';
 import MainLayout from '@/layouts/main-layout.astro';
 
 const sections = [
@@ -13,23 +14,16 @@ const sections = [
 ---
 
 <MainLayout pageTitle='Uses' variant='main'>
-  <section class='mb-2'>
-    <div class='prose prose-lg prose-slate max-w-none'>
-      <h1 class='py-4 text-center text-display-md text-slate-800'>Everyday Carry</h1>
-    </div>
-  </section>
-  <section class='mb-12'>
-    <p class='pb-6 text-center text-base sm:text-lg text-slate-700'>
-      A non-exhaustive list of stuff that I use on a daily basis.
-    </p>
+  <PageTitle title='Everyday Carry' caption='A non-exhaustive list of stuff that I use on a daily basis.' tone='red' />
+  <section class='panel px-4 py-6 sm:px-8'>
     <nav aria-label='On this page' class='sticky top-3 z-10 mb-8 flex justify-center' data-uses-sections>
-      <ul class='m-0 flex list-none border-2 border-black bg-orange-200 p-0 shadow-brutal-md'>
+      <ul class='m-0 flex list-none border-3 border-ink bg-paper p-0'>
         {
           sections.map((section) => (
-            <li class='border-l-2 border-black first:border-l-0'>
+            <li class='border-l-3 border-ink first:border-l-0'>
               <a
                 href={`#${section.id}`}
-                class='brutalist-focus flex h-10 items-center px-3 text-sm font-bold text-slate-800 no-underline transition-colors duration-100 hover:bg-orange-100 sm:px-4 sm:text-base [&[aria-current]]:bg-black [&[aria-current]]:text-white'
+                class='comic-focus-inset flex h-11 items-center px-3 font-display text-lg tracking-wide text-ink no-underline transition-colors duration-100 hover:bg-hero-yellow sm:px-5 sm:text-xl [&[aria-current]]:bg-ink [&[aria-current]]:text-hero-yellow'
               >
                 {section.label}
               </a>
@@ -38,9 +32,9 @@ const sections = [
         }
       </ul>
     </nav>
-    <h2 id='hardware' class='mb-6 scroll-mt-20 text-center text-display-sm text-slate-700'>Hardware</h2>
-    <ul class='list-none space-y-6'>
-      <li>
+    <h2 id='hardware' class='mb-6 scroll-mt-20 title-ink text-display-md'>Hardware</h2>
+    <ul class='list-none space-y-4'>
+      <li id='apple-macbook-pro-14-inch-2021' class='scroll-mt-20'>
         <ES
           title='Apple MacBook Pro (14-inch, 2021)'
           labels={[
@@ -53,7 +47,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             I daily drive the{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://support.apple.com/en-us/111902'
             >
               MacBook Pro (14-inch, 2021)
@@ -65,14 +59,14 @@ const sections = [
           <p class='text-lg'>
             At home, this is connected to dual{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.lg.com/us/monitors/lg-27uk650-w-4k-uhd-led-monitor'
             >
               LG 27" 4K monitors
             </Link>{' '}
             via a{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.dell.com/en-us/shop/dell-thunderbolt-dock-wd19tb/apd/210-arik'
             >
               Dell WD19TB Thunderbolt dock
@@ -81,7 +75,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='deskpi-super6c-2022' class='scroll-mt-20'>
         <ES
           title='DeskPi Super6C (2022)'
           labels={[
@@ -95,14 +89,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             The{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://deskpi.com/collections/deskpi-super6c'
             >
               DeskPi Super6C
             </Link>{' '}
             is a <strong>
               <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                 href='https://www.raspberrypi.com/products/compute-module-4/'
               >
                 Raspberry Pi Compute Module 4
@@ -111,7 +105,7 @@ const sections = [
             Cluster Mini-ITX board that supports up to 6 CM4s. I have populated it with 4 x 8GB Lite editions, 2 x 2GB Lite
             editions and 128{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.sandisk.com/'
             >
               SanDisk
@@ -121,49 +115,49 @@ const sections = [
           <p class='text-lg'>
             I use it as a home lab for learning and experimenting with
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.hashicorp.com/'
             >
               Hashicorp
             </Link>{' '}
             products like{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.nomadproject.io/'
             >
               Nomad
             </Link>
             ,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.consul.io/'
             >
               Consul
             </Link>
             ,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.vaultproject.io/'
             >
               Vault
             </Link>
             , etc.,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://kubernetes.io/'
             >
               Kubernetes
             </Link>
             ,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.docker.com/'
             >
               Docker
             </Link>
             , and other technologies. The CM4s are running Raspberry Pi OS (debian) and I manage them with{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.ansible.com/'
             >
               Ansible
@@ -172,7 +166,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='dell-xps-15-9500-2020' class='scroll-mt-20'>
         <ES
           title='Dell XPS 15 9500 (2020)'
           labels={[{ name: 'homelab', color: 'purple' }]}
@@ -182,14 +176,14 @@ const sections = [
           <p class='text-lg'>
             My secondary{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.dell.com/en-us/shop/dell-laptops/xps-15-laptop/spd/xps-15-9500-laptop'
             >
               Dell XPS 15 9500
             </Link>{' '}
             running{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.proxmox.com/en/proxmox-ve'
             >
               Proxmox VE
@@ -199,7 +193,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='keychron-q1-v2-ansi-with-knob' class='scroll-mt-20'>
         <ES
           title='Keychron Q1 V2 - ANSI with Knob'
           labels={[
@@ -212,21 +206,21 @@ const sections = [
           <p class='mb-4 text-lg'>
             I switched to this fully customizable 75% layout{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.keychron.com/products/keychron-q1'
             >
               Keychron Q1 V2 mechanical keyboard
             </Link>{' '}
             because I wanted something with{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.caniusevia.com/'
             >
               QMK/VIA support
             </Link>
             . I've equipped it with{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.gateron.com/products/gateron-ks-3-milky-yellow-switch-set'
             >
               Gateron Silent Yellow switches
@@ -241,7 +235,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='display-peripherals' class='scroll-mt-20'>
         <ES
           title='Display & Peripherals'
           labels={[
@@ -254,14 +248,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             I run dual 27"{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.lg.com/us/monitors/lg-27uk650-w-4k-uhd-led-monitor'
             >
               LG 27UK650-W 4K monitors
             </Link>{' '}
             at home, mounted on some basic monitor arms I grabbed from{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.amazon.com/'
             >
               Amazon
@@ -271,7 +265,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             For my mouse, I use the{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.logitech.com/en-us/products/mice/mx-master-2s-flow.910-005131.html'
             >
               Logitech MX Master 2S
@@ -282,7 +276,7 @@ const sections = [
           <p class='text-lg'>
             I also keep a{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.canon.com/canon-pixma'
             >
               Canon Pixma wireless printer
@@ -291,7 +285,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='audio-video-setup' class='scroll-mt-20'>
         <ES
           title='Audio & Video Setup'
           labels={[
@@ -304,14 +298,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             For audio, I switch between{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.apple.com/airpods-pro/'
             >
               Apple AirPods Pro
             </Link>{' '}
             for quick calls and meetings, and my{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.sony.com/electronics/headband-headphones/wh-1000xm4'
             >
               Sony WH-1000XM4s
@@ -322,7 +316,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             I have a{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.maono.com/products/maono-au-pm420-usb-condenser-microphone'
             >
               MAONO AU-PM420 USB condenser microphone
@@ -331,7 +325,7 @@ const sections = [
               ' '
             }
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.ultimateears.com/'
             >
               Ultimate Ears speaker
@@ -341,14 +335,14 @@ const sections = [
           <p class='text-lg'>
             One of my favorite hacks is repurposing my old{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.nikon.com/products/discontinued/dslr/d5200/'
             >
               Nikon D5200 DSLR
             </Link>{' '}
             as a webcam using an{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.elgato.com/us/en/p/cam-link-4k'
             >
               Elgato CamLink adapter
@@ -357,7 +351,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='workspace-lighting' class='scroll-mt-20'>
         <ES
           title='Workspace & Lighting'
           labels={[
@@ -375,7 +369,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             I invested in some{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.elgato.com/us/en/p/key-light-air'
             >
               Elgato Key Lights
@@ -383,7 +377,7 @@ const sections = [
             for better video call lighting - it makes a huge difference when you're on camera all day. For organization, I
             use some{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.ikea.com/us/en/cat/monitor-stands-46194/'
             >
               IKEA monitor stands
@@ -393,7 +387,7 @@ const sections = [
           <p class='text-lg'>
             The{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.elgato.com/us/en/p/stream-deck-mk2'
             >
               Elgato Stream Deck
@@ -402,7 +396,7 @@ const sections = [
               ' '
             }
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://zoom.us/'
             >
               Zoom
@@ -411,7 +405,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='mobile-wearable-devices' class='scroll-mt-20'>
         <ES
           title='Mobile & Wearable Devices'
           labels={[{ name: 'personal', color: 'yellow' }]}
@@ -421,14 +415,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             My daily driver is the{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.apple.com/iphone-16-pro/'
             >
               iPhone Pro 16
             </Link>
             , but I also keep a{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://nothing.tech/products/phone-1'
             >
               Nothing Phone (1)
@@ -439,7 +433,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             I have an{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://support.apple.com/en-in/111887'
             >
               iPad Air (5th Gen)
@@ -450,7 +444,7 @@ const sections = [
           <p class='text-lg'>
             The{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.apple.com/apple-watch-series-9/'
             >
               Apple Watch Series 9 (45mm)
@@ -460,12 +454,12 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='security-power' class='scroll-mt-20'>
         <ES title='Security & Power' labels={[{ name: 'travel', color: 'blue' }]} defaultOpen={true} client:visible>
           <p class='mb-4 text-lg'>
             Security is important to me, so I use{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.yubico.com/'
             >
               YubiKeys
@@ -476,7 +470,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             I'm a big fan of{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.anker.com/collections/chargers'
             >
               Anker's GaN chargers
@@ -487,14 +481,14 @@ const sections = [
           <p class='text-lg'>
             For travel, I always pack{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.apple.com/shop/product/MHXH3AM/A/magsafe-3-in-1-charger'
             >
               3-in-1 MagSafe chargers
             </Link>{' '}
             and a{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.gl-inet.com/products/gl-mt1300/'
             >
               GL.iNet travel router
@@ -505,9 +499,9 @@ const sections = [
       </li>
     </ul>
 
-    <h2 id='software' class='mb-6 mt-12 scroll-mt-20 text-center text-2xl font-bold text-slate-700'>Software</h2>
-    <ul class='list-none space-y-6'>
-      <li>
+    <h2 id='software' class='mb-6 mt-12 scroll-mt-20 title-ink text-display-md'>Software</h2>
+    <ul class='list-none space-y-4'>
+      <li id='operating-systems' class='scroll-mt-20'>
         <ES
           title='Operating Systems'
           labels={[
@@ -522,7 +516,7 @@ const sections = [
             <li>
               <strong>
                 <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                  className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                   href='https://www.apple.com/macos/'
                 >
                   macOS
@@ -534,21 +528,21 @@ const sections = [
             <li>
               <strong>
                 <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                  className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                   href='https://www.linux.org/'
                 >
                   Linux
                 </Link>{' '}
                 (
                 <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                  className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                   href='https://www.debian.org/'
                 >
                   Debian
                 </Link>
                 /
                 <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                  className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                   href='https://ubuntu.com/'
                 >
                   Ubuntu
@@ -560,7 +554,7 @@ const sections = [
             <li>
               <strong>
                 <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                  className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                   href='https://www.raspberrypi.org/software/'
                 >
                   Raspberry Pi OS
@@ -575,7 +569,7 @@ const sections = [
           </ul>
         </ES>
       </li>
-      <li>
+      <li id='security-privacy' class='scroll-mt-20'>
         <ES
           title='Security & Privacy'
           labels={[
@@ -588,7 +582,7 @@ const sections = [
           <p class='text-lg'>
             For VPN services, I use{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://mullvad.net'
             >
               Mullvad
@@ -596,7 +590,7 @@ const sections = [
             when I need privacy-focused browsing - their no-logging policy and privacy focus is exactly what I want. For secure
             remote access to my homelab,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://tailscale.com'
             >
               Tailscale
@@ -606,7 +600,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='development-environment' class='scroll-mt-20'>
         <ES
           title='Development Environment'
           labels={[
@@ -619,14 +613,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             My primary editor is{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://code.visualstudio.com/'
             >
               VS Code
             </Link>{' '}
             for its extensibility and robust features. I also use{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://claude.com/claude-code'
             >
               Claude Code CLI
@@ -636,14 +630,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             I keep{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://neovim.io/'
             >
               Neovim
             </Link>{' '}
             with{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.lazyvim.org/'
             >
               LazyVim
@@ -653,21 +647,21 @@ const sections = [
           <p class='text-lg'>
             I'm obsessed with visual consistency, so I use the{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://github.com/catppuccin/catppuccin'
             >
               Catppuccin theme
             </Link>{' '}
             across all my applications. Paired with{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.monolisa.dev'
             >
               MonoLisa
             </Link>{' '}
             and{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.nerdfonts.com/'
             >
               Nerd Fonts
@@ -676,7 +670,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='terminal-shell' class='scroll-mt-20'>
         <ES
           title='Terminal & Shell'
           labels={[
@@ -689,7 +683,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             I use{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://ghostty.org/'
             >
               Ghostty
@@ -700,14 +694,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             For my shell, I run{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.zsh.org/'
             >
               Zsh
             </Link>{' '}
             with{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://github.com/zdharma-continuum/zinit'
             >
               Zinit
@@ -715,7 +709,7 @@ const sections = [
             as the plugin manager. It's fast and lets me customize everything exactly how I want it. My prompt is powered
             by{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://starship.rs'
             >
               Starship
@@ -725,21 +719,21 @@ const sections = [
           <p class='text-lg'>
             Some CLI tools I can't live without:{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://brew.sh/'
             >
               Homebrew
             </Link>{' '}
             for package management,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://atuin.sh/'
             >
               Atuin
             </Link>{' '}
             for searchable shell history, and{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://developer.1password.com/docs/cli/'
             >
               1Password CLI
@@ -748,7 +742,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='development-tools' class='scroll-mt-20'>
         <ES
           title='Development Tools'
           labels={[
@@ -761,14 +755,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             For package management, I'm all about speed, so{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://pnpm.io/'
             >
               pnpm
             </Link>{' '}
             is my go-to choice. It's significantly faster than{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.npmjs.com/'
             >
               npm
@@ -777,7 +771,7 @@ const sections = [
               ' '
             }
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://github.com/nvm-sh/nvm'
             >
               nvm
@@ -787,21 +781,21 @@ const sections = [
           <p class='mb-4 text-lg'>
             I've moved away from{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.docker.com/products/docker-desktop/'
             >
               Docker Desktop
             </Link>{' '}
             to{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://orbstack.dev'
             >
               OrbStack
             </Link>{' '}
             for container management - it's much lighter weight and faster on macOS. I also use{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://podman.io/'
             >
               Podman
@@ -811,7 +805,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             When I need to work with databases,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://dbeaver.io/'
             >
               DBeaver
@@ -822,28 +816,28 @@ const sections = [
           <p class='text-lg'>
             For API testing, I love{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://httpie.io/'
             >
               HTTPie
             </Link>{' '}
             - it's so much cleaner than{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://curl.se/'
             >
               curl
             </Link>{' '}
             for quick API calls. When I'm designing system architectures or sketching out ideas, I bounce between{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.diagrams.net/'
             >
               Diagrams.net
             </Link>{' '}
             for formal diagrams and{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://excalidraw.com/'
             >
               Excalidraw
@@ -852,7 +846,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='productivity-communication' class='scroll-mt-20'>
         <ES
           title='Productivity & Communication'
           labels={[
@@ -866,7 +860,7 @@ const sections = [
             <li>
               <strong>Calendar:</strong>{' '}
               <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                 href='https://www.notion.so/product/calendar'
               >
                 Notion Calendar
@@ -876,14 +870,14 @@ const sections = [
             <li>
               <strong>Notes:</strong>{' '}
               <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                 href='https://www.notion.so/'
               >
                 Notion
               </Link>{' '}
               for structured documentation,{' '}
               <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                 href='https://www.apple.com/macos/monterey/features/'
               >
                 Apple Notes
@@ -893,7 +887,7 @@ const sections = [
             <li>
               <strong>Email:</strong>{' '}
               <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                 href='https://sparkmailapp.com/'
               >
                 Spark
@@ -903,14 +897,14 @@ const sections = [
             <li>
               <strong>Communication:</strong>{' '}
               <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                 href='https://chat.google.com/'
               >
                 Google Chat
               </Link>{' '}
               for team messaging,{' '}
               <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+                className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
                 href='https://meet.google.com/'
               >
                 Google Meet
@@ -920,7 +914,7 @@ const sections = [
           </ul>
         </ES>
       </li>
-      <li>
+      <li id='browser-extensions' class='scroll-mt-20'>
         <ES
           title='Browser & Extensions'
           labels={[
@@ -933,7 +927,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             I use{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://helium.computer'
             >
               Helium
@@ -945,21 +939,21 @@ const sections = [
           <p class='mb-4 text-lg'>
             My essential extensions include{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://ublockorigin.com/'
             >
               uBlock Origin
             </Link>{' '}
             for ad blocking (the web is unusable without it),{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://chrome.google.com/webstore/detail/dont-f-with-paste/nkgllhigpcljnhoakjkgaieabnkmgdkb'
             >
               "Don't F*** With Paste"
             </Link>{' '}
             because I hate when websites disable pasting, and{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://chrome.google.com/webstore/detail/disable-cookies/lkmjmficaoifggpfapbffkggecbleang'
             >
               Disable Cookies
@@ -969,7 +963,7 @@ const sections = [
           <p class='text-lg'>
             For password management,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://1password.com/'
             >
               1Password
@@ -979,7 +973,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='macos-system-tools' class='scroll-mt-20'>
         <ES
           title='macOS System Tools'
           labels={[
@@ -991,7 +985,7 @@ const sections = [
         >
           <p class='mb-4 text-lg'>
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://rectangleapp.com/'
             >
               Rectangle Pro
@@ -1003,7 +997,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             My menu bar was getting cluttered with all the apps I use, so{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://apps.apple.com/in/app/hidden-bar/id1452453066'
             >
               Hidden Bar
@@ -1014,14 +1008,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             {' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://raycast.com'
             >
               Raycast
             </Link>{' '}
             has completely replaced{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://support.apple.com/guide/mac-help/search-with-spotlight-mchlp1008/mac'
             >
               Spotlight
@@ -1032,7 +1026,7 @@ const sections = [
           <p class='text-lg'>
             For screenshots,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://shottr.cc/'
             >
               Shottr
@@ -1042,7 +1036,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='file-management-backup' class='scroll-mt-20'>
         <ES
           title='File Management & Backup'
           labels={[
@@ -1055,7 +1049,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             I use{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.backblaze.com/'
             >
               Backblaze
@@ -1063,7 +1057,7 @@ const sections = [
             for my primary backup strategy because it's incredibly cost-effective for long-term storage. For collaborative
             work,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://drive.google.com/'
             >
               Google Drive
@@ -1073,7 +1067,7 @@ const sections = [
           <p class='text-lg'>
             {' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://rclone.org'
             >
               rclone
@@ -1083,7 +1077,7 @@ const sections = [
           </p>
         </ES>
       </li>
-      <li>
+      <li id='entertainment-media' class='scroll-mt-20'>
         <ES
           title='Entertainment & Media'
           labels={[{ name: 'gaming', color: 'red' }]}
@@ -1093,14 +1087,14 @@ const sections = [
           <p class='mb-4 text-lg'>
             I bounce between{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.spotify.com/'
             >
               Spotify
             </Link>{' '}
             and{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://music.apple.com/'
             >
               Apple Music
@@ -1111,7 +1105,7 @@ const sections = [
           <p class='mb-4 text-lg'>
             For entertainment, I watch a lot of{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.twitch.tv/'
             >
               Twitch
@@ -1122,49 +1116,49 @@ const sections = [
           <p class='text-lg'>
             When it comes to gaming, I use{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://store.steampowered.com/'
             >
               Steam
             </Link>{' '}
             for PC gaming and my{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.playstation.com/'
             >
               PlayStation
             </Link>{' '}
             for console exclusives.{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.playstation.com/en-us/accessories/gaming-controllers/dualshock-4/'
             >
               PlayStation 4 controllers
             </Link>{' '}
             work great for both platforms. Some of my favorite games include the{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.callofduty.com/'
             >
               Call of Duty
             </Link>{' '}
             series,{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.thelastofus.playstation.com/'
             >
               The Last of Us
             </Link>
             , the{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.unchartedthegame.com/'
             >
               Uncharted
             </Link>{' '}
             series, and{' '}
             <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
+              className={'text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'}
               href='https://www.rockstargames.com/reddeadredemption2/'
             >
               Red Dead Redemption
@@ -1175,9 +1169,9 @@ const sections = [
       </li>
     </ul>
 
-    <h2 id='philosophy' class='mb-6 mt-12 scroll-mt-20 text-center text-2xl font-bold text-slate-700'>Philosophy & Principles</h2>
-    <ul class='list-none space-y-6'>
-      <li>
+    <h2 id='philosophy' class='mb-6 mt-12 scroll-mt-20 title-ink text-display-md'>Philosophy & Principles</h2>
+    <ul class='list-none space-y-4'>
+      <li id='setup-philosophy' class='scroll-mt-20'>
         <ES title='Setup Philosophy' defaultOpen={true} client:visible>
           <p class='mb-4 text-lg'>
             I'm obsessed with customization - I want my tools to work exactly how I think they should. That's why I
@@ -1213,12 +1207,7 @@ const sections = [
       </li>
     </ul>
   </section>
-  <section class='pt-4 pb-8'>
-    <div class='prose prose-lg prose-slate mx-auto mt-12 max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
-    </div>
-  </section>
+  <Elsewhere />
 </MainLayout>
 
 <script>

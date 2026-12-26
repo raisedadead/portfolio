@@ -118,7 +118,7 @@ export default function BlogSearch({ posts }: Props) {
   const showResults = isOpen && searchQuery.trim() !== '' && filteredPosts.length > 0;
 
   return (
-    <div ref={searchRef} className='relative mb-4'>
+    <div ref={searchRef} className='relative mb-2.5'>
       {/* Search Input */}
       <div className='relative'>
         <label htmlFor='blog-search-input' className='sr-only'>
@@ -137,10 +137,10 @@ export default function BlogSearch({ posts }: Props) {
           aria-autocomplete='list'
           aria-controls={showResults ? 'search-results' : undefined}
           aria-activedescendant={showResults && selectedIndex >= 0 ? `search-result-${selectedIndex}` : undefined}
-          className='w-full px-4 py-3 pl-12 text-gray-900 placeholder-gray-500'
+          className='w-full px-4 py-3 pl-12 text-ink placeholder-ink-soft'
         />
         <svg
-          className='absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-gray-600'
+          className='absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-ink-soft'
           fill='none'
           stroke='currentColor'
           viewBox='0 0 24 24'
@@ -156,7 +156,7 @@ export default function BlogSearch({ posts }: Props) {
 
       {/* Dropdown Results */}
       {isOpen && searchQuery.trim() && (
-        <div className='absolute z-50 mt-2 w-full border-2 border-black bg-white shadow-brutal-md'>
+        <div className='absolute z-50 mt-2 w-full border-3 border-ink bg-white'>
           {filteredPosts.length > 0 ? (
             <div id='search-results' role='listbox' aria-label='Search results' className='max-h-96 overflow-y-auto'>
               {filteredPosts.map((post, index) => {
@@ -169,7 +169,7 @@ export default function BlogSearch({ posts }: Props) {
                 return (
                   <div
                     key={post.id}
-                    className='border-b-2 border-gray-200 last:border-b-0'
+                    className='border-b-2 border-ink last:border-b-0'
                     onMouseEnter={() => setSelectedIndex(index)}
                   >
                     <a
@@ -178,23 +178,26 @@ export default function BlogSearch({ posts }: Props) {
                       id={`search-result-${index}`}
                       role='option'
                       aria-selected={index === selectedIndex}
-                      className={`block cursor-pointer p-4 no-underline transition-all duration-100 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-slate-800 ${
-                        index === selectedIndex ? 'bg-orange-100' : 'hover:bg-orange-50'
+                      className={`block cursor-pointer p-4 no-underline transition-all duration-100 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-hero-blue ${
+                        index === selectedIndex ? 'bg-hero-yellow' : 'hover:bg-caption'
                       }`}
                       onClick={handleResultClick}
                     >
                       <div className='mb-1 flex items-center gap-2'>
-                        <span className='font-bold text-gray-900'>{post.data.title}</span>
+                        <span className='font-bold text-ink'>{post.data.title}</span>
                         {isExternal && (
-                          <span className='flex-shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-medium text-emerald-800'>
+                          <span className='lettering shrink-0 border-2 border-ink bg-hero-cyan px-1.5 py-0.5 text-xs text-ink'>
                             freeCodeCamp
                           </span>
                         )}
                       </div>
-                      <p className='mb-2 line-clamp-2 text-sm text-gray-600'>{post.data.brief}</p>
+                      <p className='mb-2 line-clamp-2 text-sm text-ink-soft'>{post.data.brief}</p>
                       <div className='flex flex-wrap gap-2'>
                         {post.data.tags.slice(0, 3).map((tag) => (
-                          <span key={tag.slug} className='rounded bg-gray-200 px-2 py-1 text-xs text-gray-700'>
+                          <span
+                            key={tag.slug}
+                            className='lettering border-2 border-ink bg-caption px-2 py-0.5 text-xs text-ink'
+                          >
                             {tag.name}
                           </span>
                         ))}
@@ -205,7 +208,7 @@ export default function BlogSearch({ posts }: Props) {
               })}
             </div>
           ) : (
-            <div className='p-6 text-center text-gray-600'>No posts match your search</div>
+            <div className='p-6 text-center text-ink-soft'>No posts match your search</div>
           )}
         </div>
       )}

@@ -1,4 +1,5 @@
 ---
+import CoverFallback from '@/components/comic/CoverFallback.astro';
 import type { LightweightPost } from '@/types/blog';
 import { formatDate } from '@/lib/formatDate';
 
@@ -10,71 +11,64 @@ interface Props {
 const { posts, total } = Astro.props;
 ---
 
-<section aria-labelledby='latest-writing' class='mx-auto mb-10 w-full max-w-xl px-4 text-left'>
-  <h3 id='latest-writing' class='mb-4 text-center text-2xl font-bold text-slate-700'>Latest writing</h3>
-  <div class='border-2 border-black bg-white shadow-brutal-md'>
-    <ul class='m-0 list-none divide-y-2 divide-black p-0'>
-      {
-        posts.map((post) => {
-          const isExternal = post.data.source === 'freecodecamp' && post.data.externalUrl;
-          return (
-            <li>
+<section aria-labelledby='latest-writing' class='comic-page border-0 p-0 lg:col-span-12'>
+  <div class='panel flex flex-wrap items-center justify-between gap-4 px-5 py-5 [--panel:var(--color-caption)] sm:px-8'>
+    <h2 id='latest-writing' class='title-ink text-display-md [--title:var(--color-hero-red)]'>Latest writing</h2>
+    <a href='/blog' class='comic-button-primary inline-flex h-11 items-center px-4 text-lg'>All {total} posts</a>
+  </div>
+  <ul class='m-0 grid list-none grid-cols-1 gap-[inherit] p-0 sm:grid-cols-2 lg:grid-cols-4'>
+    {
+      posts.map((post, index) => {
+        const isExternal = post.data.source === 'freecodecamp' && post.data.externalUrl;
+        const cover = post.data.coverImage;
+        const isLead = index === 0;
+        return (
+          <li class:list={['min-w-0', isLead && 'sm:col-span-2 lg:row-span-2']}>
+            <article class='panel group h-full [--panel:white]' data-post-slug={isExternal ? undefined : post.data.slug}>
               <a
                 href={isExternal ? post.data.externalUrl : `/blog/${post.data.slug}`}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noopener noreferrer' : undefined}
                 data-astro-prefetch={isExternal ? undefined : 'hover'}
-                class='group brutalist-focus flex items-center justify-between gap-4 px-4 py-3 no-underline transition-colors duration-100 hover:bg-orange-100'
+                class='comic-focus-inset flex h-full flex-col no-underline transition-colors duration-100 hover:bg-hero-yellow'
               >
-                <span>
-                  <span class='block font-display font-bold text-slate-900 group-hover:text-orange-800'>
-                    {post.data.title}
-                  </span>
-                  <span class='mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500'>
+                <div
+                  class:list={['relative w-full overflow-hidden border-b-3 border-ink', isLead ? 'aspect-video lg:aspect-auto lg:min-h-64 lg:flex-1' : 'aspect-video']}
+                  data-post-cover
+                >
+                  {cover?.url ? (
+                    <img
+                      src={cover.url}
+                      alt=''
+                      width={cover.width}
+                      height={cover.height}
+                      loading='lazy'
+                      decoding='async'
+                      class:list={['h-full w-full object-cover', isLead && 'lg:absolute lg:inset-0']}
+                    />
+                  ) : (
+                    <CoverFallback />
+                  )}
+                </div>
+                <div class:list={['flex flex-col gap-2 p-4', isLead ? 'sm:p-6' : 'flex-1']}>
+                  <h3 class:list={['text-ink', isLead ? 'text-display-sm' : 'text-xl']}>{post.data.title}</h3>
+                  {isLead && <p class='line-clamp-3 text-ink-soft group-hover:text-ink'>{post.data.brief}</p>}
+                  <p class='lettering mt-auto flex flex-wrap items-center gap-x-2 text-sm text-ink-soft group-hover:text-ink'>
                     <span>{formatDate(new Date(post.data.publishedAt))}</span>
                     <span aria-hidden='true'>•</span>
                     <span>{post.data.readingTime} min read</span>
                     {isExternal && (
-                      <span class='rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800'>
-                        freeCodeCamp
+                      <span class='border-2 border-ink bg-hero-cyan px-1.5 text-xs text-ink'>
+                        freeCodeCamp<span class='sr-only'>, opens in a new tab</span>
                       </span>
                     )}
-                  </span>
-                </span>
-                {isExternal ? (
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    class='h-4 w-4 shrink-0 text-slate-600'
-                    fill='none'
-                    viewBox='0 0 24 24'
-                    stroke='currentColor'
-                    role='img'
-                    aria-label='Opens in a new tab'
-                  >
-                    <path
-                      stroke-linecap='round'
-                      stroke-linejoin='round'
-                      stroke-width='2'
-                      d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14'
-                    />
-                  </svg>
-                ) : (
-                  <span aria-hidden='true' class='shrink-0 font-bold text-slate-600'>
-                    →
-                  </span>
-                )}
+                  </p>
+                </div>
               </a>
-            </li>
-          );
-        })
-      }
-    </ul>
-    <a
-      href='/blog'
-      class='brutalist-focus flex items-center justify-between border-t-2 border-black bg-orange-50 px-4 py-2.5 font-bold text-slate-800 no-underline transition-colors duration-100 hover:bg-orange-100'
-    >
-      <span>All {total} posts</span>
-      <span aria-hidden='true'>→</span>
-    </a>
-  </div>
+            </article>
+          </li>
+        );
+      })
+    }
+  </ul>
 </section>

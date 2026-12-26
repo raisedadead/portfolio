@@ -5,7 +5,8 @@ import { getCollection } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
 import BlogSearch from '@/components/blog/BlogSearch';
 import BentoGrid from '@/components/blog/BentoGrid';
-import { Social } from '@/components/social';
+import Elsewhere from '@/components/comic/Elsewhere.astro';
+import PageTitle from '@/components/comic/PageTitle.astro';
 import { getTagBySlug, filterPostsByTag } from '@/lib/blog-utils';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
@@ -60,26 +61,16 @@ const structuredData = {
   pageImage={posts[0]?.data.coverImage?.url}
 >
   <script type='application/ld+json' is:inline set:html={JSON.stringify(structuredData)} />
-  <section class='mb-2'>
-    <div class='prose prose-lg prose-slate max-w-none'>
-      <h1 class='py-4 text-center text-display-md text-slate-800'>
-        Posts tagged with "{tag.name}"
-      </h1>
-    </div>
-  </section>
-
-  <section class='mb-12'>
-    <div class='mb-6 text-center'>
-      <p class='text-base sm:text-lg text-slate-700'>
-        {sortedPosts.length}
-        {sortedPosts.length === 1 ? 'post' : 'posts'} found
-      </p>
-    </div>
-
+  <PageTitle
+    title={`Posts tagged with "${tag.name}"`}
+    caption={`${sortedPosts.length} ${sortedPosts.length === 1 ? 'post' : 'posts'} found`}
+    tone='blue'
+  />
+  <section>
     {
       sortedPosts.length === 0 ? (
-        <div class='mx-auto max-w-md rounded-lg border-2 border-dashed border-slate-300 p-12 text-center'>
-          <p class='text-base text-slate-700 sm:text-lg'>No posts found with this tag.</p>
+        <div class='panel p-12 text-center'>
+          <p class='text-base text-ink-soft sm:text-lg'>No posts found with this tag.</p>
         </div>
       ) : (
         <>
@@ -91,7 +82,7 @@ const structuredData = {
           <div class='flex justify-center py-8'>
             <a
               href='/blog/tags'
-              class='brutalist-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-sm font-bold sm:text-base md:text-lg'
+              class='comic-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-xl'
               aria-label='View all tags'
             >
               <span aria-hidden='true'>←</span>
@@ -102,10 +93,5 @@ const structuredData = {
       )
     }
   </section>
-  <section class='pt-4 pb-8'>
-    <div class='prose prose-lg prose-slate mx-auto mt-12 max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
-    </div>
-  </section>
+  <Elsewhere />
 </MainLayout>

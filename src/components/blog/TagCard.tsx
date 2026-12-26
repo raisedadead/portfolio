@@ -11,20 +11,20 @@ const TagCard: React.FC<TagCardProps> = ({ name, slug, count }) => {
     <a
       href={`/blog/tags/${slug}`}
       className={
-        'group brutalist-card-hover brutalist-focus block p-6 no-underline active:bg-black active:text-white active:shadow-none'
+        'group comic-card-hover comic-focus block px-5 py-4 no-underline active:bg-ink active:text-white active:shadow-none'
       }
       aria-label={`View ${count} ${count === 1 ? 'post' : 'posts'} tagged with ${name}`}
     >
       <div className={'flex items-center justify-between'}>
-        <h2 className={'text-xl font-bold text-slate-800 group-hover:text-orange-800'}>{slug.toLowerCase()}</h2>
+        <h2 className={'text-2xl text-ink'}>{slug.toLowerCase()}</h2>
         <span
-          className={'rounded-full bg-slate-200 px-3 py-1 text-sm font-medium text-slate-700'}
+          className={'lettering rounded-full border-2 border-ink bg-hero-cyan px-3 py-0.5 text-sm text-ink'}
           aria-label={`${count} ${count === 1 ? 'post' : 'posts'}`}
         >
           {count}
         </span>
       </div>
-      <p className={'mt-2 text-sm text-slate-600'}>
+      <p className={'mt-2 text-sm text-ink-soft'}>
         {count} {count === 1 ? 'post' : 'posts'}
       </p>
     </a>

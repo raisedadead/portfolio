@@ -28,39 +28,27 @@ const currentYear = new Date().getFullYear();
     <div class='fixed inset-0 -z-10' aria-hidden='true' transition:persist='background'>
       <Background client:idle />
     </div>
-    <Container size='full' className='my-2 py-8'>
+    <Container size='lg' className='py-3 sm:py-5'>
       <main>
         <Nav
-          className='z-20 my-2 max-h-none pt-2'
+          className='relative z-20 mb-3 sm:mb-4'
           showHomeButton={showHomeButton}
           currentPath={Astro.url.pathname}
           client:load
         />
-        <div class='px-3 pt-20 pb-5 sm:px-5' data-page-content>
+        <div class='comic-page' data-page-content>
           {
             variant === 'legal' ? (
               <div
                 class={cn(
-                  'prose prose-sm max-w-none p-8',
-                  'bg-white',
-                  'prose-p:text-gray-700',
-                  'prose-p:my-2 prose-p:leading-relaxed',
-                  'prose-strong:text-gray-900',
-                  'prose-headings:font-display',
-                  'prose-headings:font-bold',
-                  'prose-headings:text-gray-900',
-                  'prose-ul:list-none',
-                  'prose-li:text-gray-800',
-                  'prose-a:text-blue-600',
-                  'shadow-brutal-lg',
-                  'border-2 border-black',
-                  'prose-a:no-underline prose-a:hover:underline'
+                  'panel [--panel:white]',
+                  'prose max-w-none p-5 *:mx-auto *:max-w-3xl sm:p-10',
+                  'prose-p:my-2 prose-p:leading-relaxed prose-p:text-ink',
+                  'prose-headings:text-ink prose-headings:font-normal',
+                  'prose-strong:text-ink prose-li:text-ink',
+                  'prose-a:text-hero-blue prose-a:underline'
                 )}
               >
-                <slot />
-              </div>
-            ) : variant === 'main' ? (
-              <div class='mx-auto'>
                 <slot />
               </div>
             ) : (
@@ -68,7 +56,7 @@ const currentYear = new Date().getFullYear();
             )
           }
         </div>
-        <Footer currentYear={currentYear} isDefault={true} className='p-2' />
+        <Footer currentYear={currentYear} isDefault={true} className='mt-4' />
         <ScrollButton className='fixed right-4 bottom-4 z-20' client:visible />
       </main>
     </Container>

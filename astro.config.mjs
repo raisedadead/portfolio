@@ -122,9 +122,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      weights: ['100 900'],
+      name: 'Bangers',
+      cssVariable: '--font-bangers',
+      weights: [400],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: []
@@ -136,6 +136,15 @@ export default defineConfig({
       weights: ['300 700'],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
+      fallbacks: []
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Comic Neue',
+      cssVariable: '--font-comic-neue',
+      weights: [700],
+      styles: ['normal'],
+      subsets: ['latin'],
       fallbacks: []
     },
     {
