@@ -38,6 +38,15 @@ describe('freeCodeCamp Utils', () => {
       expect(result[0].data.tags[1]).toEqual({ name: 'Web Development', slug: 'web-development' });
     });
 
+    it('prefers the optimized cover over the feed media', () => {
+      const image = { url: '/images/freecodecamp/cover.webp', width: 1280, height: 720 };
+      const media = [{ url: 'https://cdn.freecodecamp.org/image.png' }];
+
+      const [post] = normalizeFreeCodeCampPosts([{ id: 'post', data: { media, image } }]);
+
+      expect(post.data.coverImage).toEqual(image);
+    });
+
     it('handles missing fields gracefully', () => {
       const mockPosts = [
         {

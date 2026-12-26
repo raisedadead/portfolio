@@ -9,7 +9,7 @@ interface FreeCodeCampPostData {
     content?: string | null;
     published?: Date | null;
     media?: Array<{ url?: string | null }> | null;
-    image?: { url?: string | null } | null;
+    image?: { url?: string | null; width?: number | null; height?: number | null } | null;
     categories?: Array<{ label: string; term: string }> | null;
   };
 }
@@ -25,10 +25,9 @@ export function normalizeFreeCodeCampPosts(posts: Array<FreeCodeCampPostData>): 
     const urlPath = post.data.url || '';
     const slug = urlPath.split('/').filter(Boolean).pop() || post.id;
 
-    // Get cover image from media array (freeCodeCamp uses media:content)
-    const mediaImage = post.data.media?.[0]?.url;
-    const imageData = post.data.image;
-    const coverImageUrl = mediaImage || imageData?.url;
+    // `withLocalCovers` puts the optimized copy in `image`. The feed itself uses media:content.
+    const { image } = post.data;
+    const coverImageUrl = image?.url || post.data.media?.[0]?.url;
 
     // Convert categories to tags format
     const tags =
@@ -48,7 +47,9 @@ export function normalizeFreeCodeCampPosts(posts: Array<FreeCodeCampPostData>): 
         slug,
         title: post.data.title || 'Untitled',
         brief: post.data.description || '',
-        coverImage: coverImageUrl ? { url: coverImageUrl } : undefined,
+        coverImage: coverImageUrl
+          ? { url: coverImageUrl, width: image?.width ?? undefined, height: image?.height ?? undefined }
+          : undefined,
         tags,
         publishedAt: post.data.published || new Date(),
         readingTime,
