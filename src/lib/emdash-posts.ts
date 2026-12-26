@@ -1,3 +1,4 @@
+import { curlQuotes } from '@/lib/quotes';
 import type { LightweightPost, Tag } from '@/types/blog';
 
 export interface EmdashMediaValue {
@@ -109,8 +110,8 @@ export function normalizeEmdashPosts(entries: Array<EmdashPostEntry>): Array<Lig
       id: entry.id,
       data: {
         slug: entry.id,
-        title: data.title,
-        brief: extractBrief(data.brief, data.content),
+        title: curlQuotes(data.title),
+        brief: curlQuotes(extractBrief(data.brief, data.content)),
         coverImage: coverUrl
           ? { url: coverUrl, alt: data.cover?.alt, width: data.cover?.width, height: data.cover?.height }
           : undefined,

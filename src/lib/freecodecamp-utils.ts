@@ -1,3 +1,4 @@
+import { curlQuotes } from '@/lib/quotes';
 import type { LightweightPost } from '@/types/blog';
 
 interface FreeCodeCampPostData {
@@ -8,14 +9,13 @@ interface FreeCodeCampPostData {
     description?: string | null;
     content?: string | null;
     published?: Date | null;
-    media?: Array<{ url?: string | null }> | null;
-    image?: { url?: string | null; width?: number | null; height?: number | null } | null;
     categories?: Array<{ label: string; term: string }> | null;
   };
 }
 
 /**
- * Normalizes freeCodeCamp RSS feed posts to LightweightPost format
+ * Normalizes freeCodeCamp RSS feed posts to LightweightPost format. Their covers stay on freeCodeCamp:
+ * the card draws its own.
  * @param posts - Raw freeCodeCamp posts from the content collection
  * @returns Array of normalized LightweightPost objects
  */
@@ -24,10 +24,6 @@ export function normalizeFreeCodeCampPosts(posts: Array<FreeCodeCampPostData>): 
     // Extract slug from URL (last part of the path)
     const urlPath = post.data.url || '';
     const slug = urlPath.split('/').filter(Boolean).pop() || post.id;
-
-    // `withLocalCovers` puts the optimized copy in `image`. The feed itself uses media:content.
-    const { image } = post.data;
-    const coverImageUrl = image?.url || post.data.media?.[0]?.url;
 
     // Convert categories to tags format
     const tags =
@@ -45,11 +41,8 @@ export function normalizeFreeCodeCampPosts(posts: Array<FreeCodeCampPostData>): 
       id: `fcc-${post.id}`,
       data: {
         slug,
-        title: post.data.title || 'Untitled',
-        brief: post.data.description || '',
-        coverImage: coverImageUrl
-          ? { url: coverImageUrl, width: image?.width ?? undefined, height: image?.height ?? undefined }
-          : undefined,
+        title: curlQuotes(post.data.title || 'Untitled'),
+        brief: curlQuotes(post.data.description || ''),
         tags,
         publishedAt: post.data.published || new Date(),
         readingTime,

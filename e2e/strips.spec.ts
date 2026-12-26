@@ -26,21 +26,29 @@ test.describe('Slanted strips', () => {
     });
   }
 
-  test('no separator cuts into the caption of a page title', async ({ page }) => {
-    for (const route of ['/blog', '/uses', '/about']) {
-      for (const width of [640, 1024, 1280]) {
+  for (const route of ['/', '/uses', '/about', '/blog']) {
+    test(`no separator cuts into the words on ${route}`, async ({ page }) => {
+      for (const width of [320, 640, 768, 1024, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(route);
-        const gap = await page.locator('main header .caption-box').evaluate((caption) => {
-          const panel = caption.closest('.slant')!;
-          const slant =
-            Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * (innerWidth >= 1024 ? 3.75 : 2.25);
-          return panel.getBoundingClientRect().right - slant - caption.getBoundingClientRect().right;
-        });
-        expect(gap, `${route} at ${width}px`).toBeGreaterThan(0);
+        const cut = await page.locator('.slant :is(h1, h2, h3, p):not(.sr-only)').evaluateAll((blocks) =>
+          blocks.flatMap((block) => {
+            block.scrollIntoView({ block: 'center', behavior: 'instant' });
+            const words = document.createRange();
+            words.selectNodeContents(block);
+            const panel = block.closest('.slant')!;
+            const isWhole = [...words.getClientRects()].every((line) =>
+              [line.left + 1, line.right - 1].every((x) =>
+                panel.contains(document.elementFromPoint(x, line.top + line.height / 2))
+              )
+            );
+            return isWhole ? [] : [block.textContent.trim().slice(0, 40)];
+          })
+        );
+        expect(cut, `words cut at ${width}px`).toEqual([]);
       }
-    }
-  });
+    });
+  }
 
   test('the visitor in the writing band never covers its title or button', async ({ page }) => {
     for (const width of [320, 375, 400, 416, 480, 600, 639, 640, 768, 1024, 1280]) {

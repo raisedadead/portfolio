@@ -1,8 +1,6 @@
 ---
 export const prerender = true;
-import GearPanel from '@/components/comic/GearPanel.astro';
 import LittleServer from '@/components/comic/LittleServer.astro';
-import PageTitle from '@/components/comic/PageTitle.astro';
 import StoryArt from '@/components/comic/StoryArt.astro';
 import { Email } from '@/components/email';
 import MainLayout from '@/layouts/main-layout.astro';
@@ -10,47 +8,93 @@ import MainLayout from '@/layouts/main-layout.astro';
 
 <MainLayout
   pageTitle='About & Contact'
-  pageDescription='Mrugesh Mohapatra is a software and cloud infrastructure consultant in Bengaluru, India. Business, billing, tax, and contact details.'
+  pageDescription='Mrugesh Mohapatra looks after engineering and infrastructure at freeCodeCamp.org, and works with the open-source community in India.'
   pageImage='/images/og/about.jpg'
-  pageImageAlt='The superhero of mrugesh.dev holds up an arch of servers while students walk through'
+  pageImageAlt='The superhero of mrugesh.dev sits on a rooftop at sunset with a cup of tea and watches a small plane'
   variant='main'
+  nextIssue='about'
 >
-  <PageTitle title='About & Contact' caption='Legal information you should be aware of.' tone='mint'>
-    <StoryArt name='maintainer' class='mx-auto w-64 self-end sm:mr-6 lg:w-88' />
-  </PageTitle>
-  <div class='grid gap-(--gutter) lg:grid-cols-2'>
-    <GearPanel heading='h2' title='About'>
-      <p>
-        Mrugesh Mohapatra is a software & cloud infrastructure consultant, operating as a sole proprietor of{' '}
-        <strong>Mrugesh Mohapatra Co.</strong> ("the business") based in Bhubaneswar & Bengaluru, India, registered with
-        Ministry of Micro Small and Medium Enterprises, Government of India under the "Udyam" scheme.
-      </p>
-      <p><strong>Udyam Registration Number: UDYAM-OD-19-0026052</strong></p>
-    </GearPanel>
-    <GearPanel heading='h2' title='Contact'>
-      <p><strong>Registered Office</strong></p>
-      <p>
-        Mrugesh Mohapatra Co. - 2nd Floor (Proworks),
-        <br />
-        235, 13th Cross Rd, Indira Nagar II Stage,
-        <br />
-        Bengaluru, Karnataka, India - 560038
-      </p>
-      <p><strong><Email /></strong></p>
-    </GearPanel>
-    <div class='grid lg:col-span-2'>
-      <GearPanel heading='h2' title='Business, Billing & Tax'>
-        <p>
-          GSTIN, HSN Codes for services, PAN, and other business-related information is available in the documents, such as
-          the pro-forma invoice, billing invoice, etc., sent automatically on completion of a transaction. Please get in
-          touch if you are still waiting to receive them.
+  <header class='slant cut-bottom-fall'>
+    <div class='slant-art relative flex flex-col overflow-clip [--panel:var(--color-brand-peach)] lg:min-h-128'>
+      <picture>
+        <source media='(min-width: 40rem)' srcset='/images/story/rooftop.avif' width='2400' height='1033' />
+        <img
+          src='/images/story/rooftop-close.avif'
+          alt='The hero off duty: tea in hand on a rooftop at sunset, watching a small plane over a green city'
+          width='1100'
+          height='877'
+          fetchpriority='high'
+          class='block w-full border-ink max-lg:border-b-3 lg:absolute lg:inset-0 lg:h-full lg:object-cover lg:object-right'
+        />
+      </picture>
+      <div class='relative flex max-w-140 flex-col items-start gap-6 px-5 pt-5 pb-14 sm:px-8 lg:w-[45%] lg:pt-10'>
+        <h1 class='title-ink text-display-lg [--title:var(--color-paper)]'>About me</h1>
+        <p class='balloon tail-right max-lg:tail-up max-w-full text-lg'>
+          I look after engineering and infrastructure at freeCodeCamp.org. On a good day, nobody notices.
         </p>
-        <p>
-          <strong>Tax details for Transactions made outside India:</strong> Please get in touch, we will accommodate
-          documents where feasible as per your needs.
-        </p>
-      </GearPanel>
+      </div>
     </div>
+  </header>
+  <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-12'>
+    <section aria-labelledby='so-far' class='slant cut-top-fall lg:col-span-8 lg:cut-end-fwd'>
+      <div class='slant-art px-5 pt-12 pb-8 [--panel:white] sm:px-8 lg:pt-16 lg:pr-24'>
+        <h2 id='so-far' class='title-ink text-display-md mb-5'>The story so far</h2>
+        <div class='comic-copy max-w-[62ch] text-lg text-ink'>
+          <p>
+            I started out writing C++ for Windows, then moved to 3D apps in the browser. In 2015 I began to volunteer at
+            freeCodeCamp. In 2018 it became my job.
+          </p>
+          <p>
+            Today I lead the architecture there, keep the servers up, and mentor the engineers who keep them up with me.
+          </p>
+          <p>
+            I also co-maintain <a href='https://rupeefund.org'>The Rupee Fund</a>, which passes small monthly
+            contributions on to indie open-source maintainers in India, and co-organize the{' '}
+            <a href='https://aaif.io'>Agentic AI Foundation</a> community in Bengaluru.
+          </p>
+          <p>
+            Away from the terminal I am a dad who still looks up when a plane goes by. What breaks, and how I fix it,
+            ends up on <a href='/blog'>the blog</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby='contact' class='slant lg:col-span-4 lg:cut-start-fwd'>
+      <div class='slant-art halftone-rise relative flex flex-col items-start gap-5 overflow-clip px-5 pt-8 pb-32 [--panel:var(--color-brand-mint)] sm:px-8 lg:pt-20 lg:pl-20'>
+        <h2 id='contact' class='title-ink text-display-md [--title:var(--color-paper)]'>Say hello</h2>
+        <p class='text-[min(1.25rem,max(20px,5vw))] text-ink'><Email /></p>
+        <StoryArt name='mail' class='lurk absolute right-6 -bottom-2 h-32 w-auto lg:right-10 lg:h-44' />
+      </div>
+    </section>
   </div>
   <LittleServer />
+  <details class='group border-3 border-ink bg-caption'>
+    <summary
+      class='comic-focus-inset flex cursor-pointer list-none items-center justify-between px-5 py-3 font-display text-xl tracking-wide text-ink hover:bg-brand-peach sm:px-8 [&::-webkit-details-marker]:hidden'
+    >
+      <h2 class='text-xl'>Business and legal details</h2>
+      <span aria-hidden='true' class='font-mono text-2xl leading-none group-open:rotate-45'>+</span>
+    </summary>
+    <div class='comic-copy max-w-[72ch] px-5 pt-2 pb-6 text-ink sm:px-8'>
+      <p>
+        Mrugesh Mohapatra is a software & cloud infrastructure consultant, operating as a sole proprietor of{' '}
+        <strong>Mrugesh Mohapatra Co.</strong> (“the business”) based in Bhubaneswar & Bengaluru, India, registered with
+        Ministry of Micro Small and Medium Enterprises, Government of India under the “Udyam” scheme.
+      </p>
+      <p><strong>Udyam Registration Number:</strong> UDYAM-OD-19-0026052</p>
+      <p>
+        <strong>Registered Office:</strong> Mrugesh Mohapatra Co. - 2nd Floor (Proworks), 235, 13th Cross Rd, Indira Nagar
+        II Stage, Bengaluru, Karnataka, India - 560038
+      </p>
+      <p>
+        <strong>Billing & Tax:</strong> GSTIN, HSN Codes for services, PAN, and other business-related information is
+        available in the documents, such as the pro-forma invoice, billing invoice, etc., sent automatically on
+        completion of a transaction. Please get in touch if you are still waiting to receive them.
+      </p>
+      <p>
+        <strong>Transactions made outside India:</strong> Please get in touch, we will accommodate documents where
+        feasible as per your needs.
+      </p>
+    </div>
+  </details>
 </MainLayout>

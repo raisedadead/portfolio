@@ -107,10 +107,8 @@ export default defineConfig({
 
   image: {
     // EmDash media streams from /_emdash/api/media/file/* under the same
-    // origin (`mrugesh.dev`). The freeCodeCamp covers render via raw
-    // <img> tags from the RSS feed, so they do not need an entry here —
-    // `image.remotePatterns` only governs Astro's <Image> component,
-    // not bare <img> elements.
+    // origin (`mrugesh.dev`). It is the only remote source for Astro's
+    // <Image> component.
     remotePatterns: [
       {
         protocol: 'https',

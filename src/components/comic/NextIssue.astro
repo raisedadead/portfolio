@@ -2,24 +2,73 @@
 import { Social } from '@/components/social';
 import BookButton from './BookButton.astro';
 import StoryArt from './StoryArt.astro';
+
+/* The bug that gets away on the home page turns up on the other pages. */
+const scenes = {
+  home: {
+    title: 'To be continued…',
+    line: 'One bug got away.',
+    art: 'escape',
+    look: '[--panel:var(--color-brand-orange)] [--title:var(--color-paper)]'
+  },
+  blog: {
+    title: 'The bug reads too',
+    line: 'It found the blog.',
+    art: 'reads',
+    look: '[--panel:var(--color-brand-aqua)] [--title:var(--color-paper)]'
+  },
+  uses: {
+    title: 'Stowaway!',
+    line: 'I did not pack that.',
+    art: 'stowaway',
+    look: '[--panel:var(--color-brand-peach)]'
+  },
+  about: {
+    title: 'Bug caught',
+    line: 'This one took a while.',
+    art: 'jar',
+    look: '[--panel:var(--color-brand-teal)] [--line:var(--color-paper)]'
+  }
+} as const;
+
+interface Props {
+  scene: keyof typeof scenes | 'asleep';
+}
+
+const { scene } = Astro.props;
+const panel = scene === 'asleep' ? undefined : scenes[scene];
 ---
 
-<section
-  aria-labelledby='next-issue'
-  class='panel reveal halftone-rise overflow-clip [--panel:var(--color-brand-orange)] [--title:var(--color-paper)]'
->
-  <div class='speed-lines [--focus:55%_60%]' aria-hidden='true'></div>
-  <div class='relative grid items-center gap-x-8 gap-y-6 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_auto_auto]'>
-    <div>
-      <h2 id='next-issue' class='title-ink text-display-md mb-4'>To be continued…</h2>
-      <p class='caption-box inline-block px-3 py-1.5 text-base sm:text-lg'>
-        One bug got away. Got a problem worth teaming up on?
-      </p>
-    </div>
-    <StoryArt name='escape' class='tiptoe order-last mx-auto -mb-8 w-52 lg:order-none lg:w-60' />
-    <div class='flex flex-col items-center gap-4'>
-      <BookButton />
-      <Social />
-    </div>
-  </div>
-</section>
+{
+  panel ? (
+    <section aria-labelledby='next-issue' class:list={['panel reveal halftone-rise overflow-clip', panel.look]}>
+      <div class='speed-lines [--focus:55%_60%]' aria-hidden='true' />
+      <div class='relative grid grid-cols-1 gap-x-8 px-5 sm:grid-cols-[auto_1fr] sm:px-8 lg:gap-x-12'>
+        <div class='caption-box -mx-[calc(1.25rem+3px)] -mt-[3px] mb-6 flex w-fit flex-wrap items-baseline gap-x-3 px-4 py-2 sm:col-span-2 sm:-mx-[calc(2rem+3px)] sm:mb-4'>
+          <h2 id='next-issue' class='text-2xl'>
+            {panel.title}
+          </h2>
+          <p>{panel.line}</p>
+        </div>
+        <StoryArt name={panel.art} class='tiptoe -mb-1 h-auto w-44 self-end max-sm:order-last max-sm:mx-auto sm:w-52 lg:w-60' />
+        <div class='flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pb-8 text-(--line,var(--color-ink))'>
+          <div>
+            <p class='title-ink text-display-lg mb-2 leading-none'>Let’s talk!</p>
+            <p class='lettering mb-5 text-xl sm:text-2xl'>Code, life, career, travel, coffee, whatever.</p>
+            <div class='flex flex-wrap items-center gap-x-6 gap-y-4'>
+              <BookButton />
+              <p class='lettering max-w-72 text-sm'>
+                Want a longer meeting? Just let me know — I will try my best to accommodate.
+              </p>
+            </div>
+          </div>
+          <div>
+            <Social />
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <StoryArt name='sleeps' class='mx-auto mt-6 -mb-2 h-auto w-40' />
+  )
+}

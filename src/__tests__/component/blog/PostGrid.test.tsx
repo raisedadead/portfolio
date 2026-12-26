@@ -61,7 +61,7 @@ describe('PostGrid', () => {
     expect(screen.getByText('5 min read')).toBeInTheDocument();
   });
 
-  it('keeps external article destinations and covers', () => {
+  it('links to an external article and does not load its cover', () => {
     const external: LightweightPost = {
       ...posts[0],
       data: {
@@ -75,7 +75,7 @@ describe('PostGrid', () => {
     expect(screen.getByRole('link')).toHaveAttribute('href', external.data.externalUrl);
     expect(screen.getByRole('link')).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link')).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(screen.getByRole('img')).toHaveAttribute('src', external.data.coverImage?.url);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
   it('loads only the first cover early and does not fetch covers that are not shown', () => {

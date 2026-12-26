@@ -1,40 +1,16 @@
 ---
-import Horizon from '@/components/comic/Horizon.astro';
 import StoryArt from '@/components/comic/StoryArt.astro';
-import { LinkCard } from '@/components/comic/link-card';
-
-interface Props {
-  visitor: 'gremlin' | 'storm' | 'slime';
-}
-
-const { visitor } = Astro.props;
-const gear = [
-  { id: 'apple-macbook-pro-14-inch-2021', title: 'MacBook Pro 14"', text: 'M1 Pro, 32GB RAM. The daily driver.' },
-  { id: 'deskpi-super6c-2022', title: 'DeskPi Super6C', text: 'Six Raspberry Pi modules, one homelab cluster.' },
-  { id: 'keychron-q1-v2-ansi-with-knob', title: 'Keychron Q1 V2', text: '75% layout, silent switches, and a knob.' },
-  { id: 'development-environment', title: 'Editors', text: 'VS Code, Claude Code, and Neovim with LazyVim.' },
-  { id: 'terminal-shell', title: 'Terminal', text: 'Ghostty, Zsh, Zinit, and Starship.' },
-  { id: 'security-privacy', title: 'Security', text: 'How I keep accounts and data locked down.' }
-];
 ---
 
-<section aria-labelledby='arsenal' class='slant reveal lg:col-span-8 lg:cut-end-back'>
-  <div class='slant-art relative overflow-clip px-5 pt-7 pb-24 [--panel:var(--color-brand-teal)] sm:px-8 lg:pr-24 lg:pb-32'>
-    <Horizon name='night' class='bottom-0 left-0 h-44 w-auto min-w-full object-cover object-bottom opacity-45 lg:h-auto lg:w-full' />
-    <div class='relative mb-5 flex flex-wrap items-end justify-between gap-4'>
+<section aria-labelledby='arsenal' class='slant reveal lg:col-span-12'>
+  <div
+    class='slant-art relative flex flex-col gap-y-3 overflow-clip px-5 pt-5 [--focus:62%_70%] [--panel:var(--color-brand-aqua)] sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:gap-x-10 lg:pt-6'
+  >
+    <div class='speed-lines -z-10' aria-hidden='true'></div>
+    <div class='flex flex-wrap items-center justify-between gap-x-3 gap-y-2 lg:mb-auto lg:flex-col lg:items-start lg:gap-y-5 lg:pt-4'>
       <h2 id='arsenal' class='title-ink text-display-md'>Everyday carry</h2>
-      <a href='/uses' class='comic-button comic-button-md'>See all the gear</a>
-      {/* Looks over the cards below, so it stands behind them */}
-      <StoryArt name={visitor} class='lurk absolute right-2 -bottom-7 -z-10 h-24 w-auto sm:right-48 max-[359px]:hidden lg:max-xl:hidden' />
+      <a href='/uses' class='comic-button comic-button-md max-sm:px-3 max-sm:text-base'>All gear</a>
     </div>
-    <ul class='m-0 grid list-none gap-(--gutter) p-0 sm:grid-cols-2'>
-      {
-        gear.map((item) => (
-          <li>
-            <LinkCard href={`/uses#${item.id}`} title={item.title} text={item.text} />
-          </li>
-        ))
-      }
-    </ul>
+    <StoryArt name='cape' class='-mx-3 h-auto w-[calc(100%+1.5rem)] max-w-none sm:mx-auto sm:w-full sm:max-w-180 lg:mx-0 lg:max-w-200 lg:min-w-0 lg:flex-1' />
   </div>
 </section>

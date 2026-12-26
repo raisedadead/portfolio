@@ -12,9 +12,9 @@ describe('BlogLoadMore', () => {
   });
 
   it.each([
-    [1, 'post'],
-    [6, 'posts']
-  ])('shows the end state when all %i %s are visible', (totalPosts, noun) => {
+    [1, "That's the only post tagged #zsh."],
+    [6, "That's all 6 posts tagged #zsh."]
+  ])('shows the end state when all %i posts are visible', (totalPosts, words) => {
     render(
       <BlogLoadMore
         totalPosts={totalPosts}
@@ -25,7 +25,7 @@ describe('BlogLoadMore', () => {
       />
     );
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
-    expect(screen.getByText(`That's all ${totalPosts} ${noun} tagged #zsh.`)).toBeInTheDocument();
+    expect(screen.getByText(words)).toBeInTheDocument();
   });
 
   it('moves focus to the end state after the last batch loads', () => {

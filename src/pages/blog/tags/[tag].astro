@@ -61,11 +61,12 @@ const structuredData = {
   pageUrl={canonicalURL}
   pageImage={cover?.url}
   pageImageAlt={cover && (cover.alt || sortedPosts[0].data.title)}
+  nextIssue='asleep'
 >
   <script type='application/ld+json' is:inline set:html={toJsonLd(structuredData)} />
   <PageTitle
-    title={`Posts tagged with "${tag.name}"`}
-    caption={`${sortedPosts.length} ${sortedPosts.length === 1 ? 'post' : 'posts'} found`}
+    title={`#${tag.slug}`}
+    caption={`${sortedPosts.length} ${sortedPosts.length === 1 ? 'post' : 'posts'}`}
     tone='mint'
   />
   <section>
@@ -78,17 +79,15 @@ const structuredData = {
         <>
           <BlogSearch posts={allPosts} client:idle />
 
-          <PostGrid posts={sortedPosts} initialCount={6} postsPerLoad={3} client:visible />
+          <PostGrid posts={sortedPosts} initialCount={6} postsPerLoad={3} hasFilter={false} client:visible />
 
-          {/* View All Tags Button */}
           <div class='flex justify-center py-6'>
             <a
               href='/blog/tags'
               class='comic-button comic-button-lg'
-              aria-label='View all tags'
             >
               <span aria-hidden='true'>←</span>
-              <span>View all tags</span>
+              <span>All topics</span>
             </a>
           </div>
         </>

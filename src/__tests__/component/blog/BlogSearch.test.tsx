@@ -90,7 +90,7 @@ describe('BlogSearch Component', () => {
     it('renders search input with placeholder text', () => {
       render(<BlogSearch posts={mockPosts} />);
 
-      const input = screen.getByPlaceholderText('Search posts by title, content, or tags...');
+      const input = screen.getByPlaceholderText('Search posts');
       expect(input).toBeInTheDocument();
     });
 

@@ -2,21 +2,14 @@
 interface Props {
   title: string;
   caption?: string;
-  tone?: 'orange' | 'teal' | 'mint' | 'peach';
+  tone?: 'orange' | 'mint' | 'peach';
 }
 
 const { title, caption, tone = 'orange' } = Astro.props;
 const tones = {
   orange: '[--panel:var(--color-brand-orange)] [--title:var(--color-paper)]',
-  teal: '[--panel:var(--color-brand-teal)]',
   mint: '[--panel:var(--color-brand-mint)] [--title:var(--color-paper)]',
   peach: '[--panel:var(--color-brand-peach)]'
-};
-const artTones = {
-  orange: '[--panel:var(--color-brand-aqua)]',
-  teal: '[--panel:var(--color-brand-orange)]',
-  mint: '[--panel:var(--color-brand-peach)]',
-  peach: '[--panel:var(--color-brand-mint)]'
 };
 const hasArt = Astro.slots.has('default');
 ---
@@ -38,7 +31,7 @@ const hasArt = Astro.slots.has('default');
   </div>
   {
     hasArt && (
-      <div class:list={['slant shrink-0 sm:cut-start-fwd', artTones[tone]]}>
+      <div class='slant shrink-0 [--panel:var(--color-brand-aqua)] sm:cut-start-fwd'>
         <div class='slant-art halftone-flat relative flex items-end justify-center overflow-clip px-5 pt-5 sm:pl-16'>
           <slot />
         </div>

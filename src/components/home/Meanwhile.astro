@@ -1,0 +1,46 @@
+---
+import StoryArt from '@/components/comic/StoryArt.astro';
+---
+
+<section
+  aria-labelledby='meanwhile'
+  class='grid grid-cols-1 gap-(--gutter) lg:col-span-12 lg:grid-cols-[1.25fr_1.05fr_1.15fr]'
+>
+  <div class='slant reveal max-lg:cut-bottom-rise lg:cut-end-fwd'>
+    <div class='slant-art halftone-rise relative flex flex-col items-start gap-4 overflow-clip px-5 sm:px-8 pb-5 [--panel:var(--color-brand-mint)] max-lg:pb-12 lg:pr-(--slant)'>
+      <p class='caption-box -mt-[3px] -ml-[calc(1.25rem+3px)] px-3 py-1.5 sm:-ml-[calc(2rem+3px)]'>Somewhere in India, 3 a.m.</p>
+      <h2 id='meanwhile' class='title-ink text-display-md [--title:var(--color-paper)]'>Meanwhile…</h2>
+      <p class='max-w-md'>
+        I am a technologist. I am passionate about aviation, open source, education for all, and site reliability
+        engineering.
+      </p>
+      <a href='/about' class='comic-button comic-button-md'>Meet the hero</a>
+      <p class='balloon tail-right mt-auto mr-[8%] ml-auto sm:max-lg:mr-[24%]'>It was fine when I went to bed.</p>
+      <StoryArt name='oncall' class='mx-auto h-auto w-full max-w-155' />
+    </div>
+  </div>
+  <div class='slant reveal max-lg:cut-top-rise max-lg:cut-bottom-fall lg:cut-start-fwd lg:cut-end-back'>
+    <div class='slant-art halftone-rise relative flex flex-col items-start gap-4 overflow-clip px-5 sm:px-8 pb-5 [--panel:var(--color-brand-orange)] max-lg:py-12 lg:pr-(--slant) lg:pl-[calc(var(--slant)+0.75rem)]'>
+      <p class='caption-box px-3 py-1.5 lg:-mt-[3px]'>Twenty minutes later…</p>
+      <h3 class='title-ink text-display-md [--title:var(--color-paper)]'>Found it!</h3>
+      <p class='max-w-md wrap-anywhere'>
+        I look after all engineering at <a href='https://www.freecodecamp.org/news/author/mrugesh/' class='comic-focus font-semibold underline decoration-2 underline-offset-4 hover:bg-paper'>freeCodeCamp.org</a>, and
+        the infrastructure under it.
+      </p>
+      <p class='balloon mt-auto [--tail:55%] sm:max-lg:ml-[24%]'>Somebody chewed the cable.</p>
+      <StoryArt name='fix' class='mx-auto h-auto w-full max-w-120' />
+    </div>
+  </div>
+  <div class='slant reveal max-lg:cut-top-fall lg:cut-start-back'>
+    <div class='slant-art relative flex flex-col items-start gap-4 overflow-clip px-5 sm:px-8 [--panel:var(--color-brand-peach)] max-lg:pt-12 lg:pl-8'>
+      <p class='caption-box px-3 py-1.5 lg:-mt-[3px]'>Saturday morning…</p>
+      <h3 class='title-ink text-display-md'>Team-up!</h3>
+      <p class='max-w-md'>
+        I co-organize the <a href='https://aaif.io' class='comic-focus font-semibold underline decoration-2 underline-offset-4 hover:bg-paper'>Agentic AI Foundation</a> community in Bengaluru, and its Agentic Saturday
+        meetups.
+      </p>
+      <p class='balloon tail-right mt-auto mr-[8%] ml-auto sm:max-lg:mr-[14%]'>Nobody noticed. Next slide!</p>
+      <StoryArt name='meetup' class='-mx-5 -mb-1 h-auto w-[calc(100%+2.5rem)] max-w-none sm:-mx-8 sm:w-[calc(100%+4rem)] lg:ml-[calc(var(--slant)-2.5rem)] lg:w-[calc(100%+4.5rem-var(--slant))]' />
+    </div>
+  </div>
+</section>

@@ -3,12 +3,11 @@ import type { TagWithCount } from '@/lib/blog-utils';
 
 interface Props {
   tags: Array<TagWithCount>;
-  tagTotal: number;
   activeTag: string | null;
   onToggle: (slug: string) => void;
 }
 
-export default function TagFilter({ tags, tagTotal, activeTag, onToggle }: Props) {
+export default function TagFilter({ tags, activeTag, onToggle }: Props) {
   const groupRef = useRef<HTMLDivElement>(null);
   const [firstRowCount, setFirstRowCount] = useState(tags.length);
 
@@ -34,14 +33,11 @@ export default function TagFilter({ tags, tagTotal, activeTag, onToggle }: Props
 
   return (
     <section aria-label='Filter posts by topic' className='panel mb-(--gutter) flex px-3 py-1 items-center gap-3'>
-      <span id='blog-topics-label' className='hidden shrink-0 font-display text-lg text-ink sm:inline'>
-        Topics
-      </span>
       <div
         ref={groupRef}
         role='group'
-        aria-labelledby='blog-topics-label'
-        className='flex h-12 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-12 overflow-hidden p-1.5'
+        aria-label='Topics'
+        className='flex h-12 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-12 overflow-hidden px-1.5 py-[11px]'
       >
         {tags.map((tag, index) => (
           <button
@@ -58,7 +54,7 @@ export default function TagFilter({ tags, tagTotal, activeTag, onToggle }: Props
         ))}
       </div>
       <a href='/blog/tags' className='comic-link comic-focus shrink-0 font-display text-lg'>
-        All {tagTotal} tags <span aria-hidden='true'>→</span>
+        All topics <span aria-hidden='true'>→</span>
       </a>
     </section>
   );

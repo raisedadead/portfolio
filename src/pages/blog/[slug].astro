@@ -12,6 +12,7 @@ import { getAdjacentPosts } from '@/lib/blog-utils';
 import { formatDate } from '@/lib/formatDate';
 import { mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 import { anchorHeadings } from '@/lib/post-outline';
+import { curlBlocks, curlQuotes } from '@/lib/quotes';
 import { postData, toJsonLd } from '@/lib/structured-data';
 import { cn } from '@/lib/utils';
 import {
@@ -39,7 +40,7 @@ const localPosts = await getPublishedPosts();
 const { newer, older } = getAdjacentPosts(mergeAndSortPosts(localPosts), entry.id);
 
 const isEditable = getEditMeta(data.content) !== undefined;
-const { content: anchoredContent, outline } = anchorHeadings(data.content ?? []);
+const { content: anchoredContent, outline } = anchorHeadings(curlBlocks(data.content ?? []));
 const content = isEditable ? (data.content ?? []) : anchoredContent;
 const showOutline = !isEditable && outline.length >= 3;
 
@@ -62,6 +63,7 @@ const pageImage = coverImageUrl;
   pageImageAlt={pageImage && (data.cover?.alt || data.title)}
   publishedAt={publishedAt}
   variant='prose'
+  nextIssue='asleep'
 >
   <script
     type='application/ld+json'
@@ -110,7 +112,7 @@ const pageImage = coverImageUrl;
     <div class='mx-auto max-w-4xl p-5 sm:p-10'>
       <!-- Title -->
       <h1 class='text-display-md mb-6 text-ink'>
-        {data.title}
+        {curlQuotes(data.title)}
       </h1>
 
       <!-- Metadata -->
@@ -146,7 +148,6 @@ const pageImage = coverImageUrl;
             <summary class='flex cursor-pointer list-none items-center justify-between px-4 py-3 font-display text-xl tracking-wide text-ink hover:bg-brand-peach focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-teal [&::-webkit-details-marker]:hidden'>
               <span>
                 On this page
-                <span class='ml-2 font-sans text-sm font-normal text-ink-soft'>{outline.length} sections</span>
               </span>
               <span aria-hidden='true' class='font-mono text-xl leading-none [details[open]_&]:rotate-45'>
                 +
@@ -193,6 +194,7 @@ const pageImage = coverImageUrl;
           'prose-h3:mb-2 prose-h3:mt-6',
           'prose-h4:mb-2 prose-h4:mt-4',
           'prose-a:text-brand-teal prose-a:underline prose-a:decoration-2 prose-a:underline-offset-4 prose-a:hover:bg-brand-peach prose-a:hover:text-ink',
+          'prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:bg-caption [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:text-ink',
           'prose-ul:list-disc prose-li:text-ink-soft',
           'prose-img:my-4 prose-img:border-3 prose-img:border-ink',
           'prose-hr:border-t-3 prose-hr:border-ink',
@@ -223,10 +225,4 @@ const pageImage = coverImageUrl;
       )
     }
   </nav>
-  <div class='flex justify-center py-6'>
-    <a href='/blog' class='comic-button comic-button-lg' data-testid='back-to-blog-button'>
-      <span aria-hidden='true'>←</span>
-      <span>Back to blog</span>
-    </a>
-  </div>
 </MainLayout>

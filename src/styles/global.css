@@ -66,22 +66,15 @@
   --color-brand-mint: #5ee9b5;
   --color-brand-aqua: #96f7e4;
 
-  --shadow-ink-sm: 2px 2px 0 var(--color-ink);
   --shadow-ink-md: 4px 4px 0 var(--color-ink);
   --shadow-ink-lg: 6px 6px 0 var(--color-ink);
   --ease-press: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Text color semantic aliases */
-  --color-text-primary: var(--color-ink);
-  --color-text-secondary: var(--color-ink-soft);
-  --color-text-muted: var(--color-ink-soft);
-  --color-text-inverse: white;
-
   /* Typography Scale - Mobile First with Fluid Sizing */
-  --font-size-display-xl: clamp(3.25rem, 11.5vw, 8.5rem);
-  --font-size-display-lg: clamp(2.5rem, 7vw, 5rem);
-  --font-size-display-md: clamp(2rem, 4.5vw, 3.25rem);
-  --font-size-display-sm: clamp(1.5rem, 3vw, 2.25rem);
+  --font-size-display-xl: clamp(min(3.25rem, 17vw), 11.5vw, 8.5rem);
+  --font-size-display-lg: clamp(min(2.5rem, 13vw), 7vw, 5rem);
+  --font-size-display-md: clamp(min(2rem, 10vw), 4.5vw, 3.25rem);
+  --font-size-display-sm: clamp(min(1.5rem, 7.5vw), 3vw, 2.25rem);
 
   --font-size-body-lg: clamp(1.125rem, 1.5vw, 1.25rem);
   --font-size-body: 1rem;
@@ -224,12 +217,18 @@
   }
 }
 
+/* A very large text size must not push a long word out of its panel. */
+main {
+  overflow-wrap: break-word;
+}
+
 /* Anti-bot email obfuscation: render reversed address RTL while keeping
    the text visually left-aligned inside the span. See `src/components/email.tsx`. */
 .email-rtl {
   unicode-bidi: bidi-override;
   direction: rtl;
   text-align: left;
+  white-space: nowrap;
 }
 
 @layer components {
@@ -279,16 +278,16 @@
     content: '';
     position: absolute;
     top: 100%;
-    left: 2.5rem;
+    left: var(--tail, 2.5rem);
     width: 1.75rem;
     height: 1.6rem;
     background: var(--color-ink);
-    clip-path: polygon(0 0, 100% 0, 0 100%);
+    clip-path: var(--tail-shape, polygon(0 0, 100% 0, 0 100%));
   }
 
   .balloon::after {
     top: calc(100% - 1px);
-    left: calc(2.5rem + 3px);
+    left: calc(var(--tail, 2.5rem) + var(--tail-ring, 3px));
     width: calc(1.75rem - 8px);
     height: calc(1.6rem - 8px);
     background: var(--balloon, white);
@@ -307,6 +306,25 @@
       0.04em 0.04em 0 var(--color-ink),
       0.06em 0.06em 0 var(--color-ink),
       0.08em 0.08em 0 var(--color-ink);
+  }
+}
+
+/* Point the tail of a balloon at the one who speaks: to the right, or up. */
+@utility tail-right {
+  --tail: calc(100% - 4.25rem);
+  --tail-ring: 5px;
+  --tail-shape: polygon(0 0, 100% 0, 100% 100%);
+}
+
+@utility tail-up {
+  --tail-shape: polygon(100% 0, 100% 100%, 0 100%);
+  &::before {
+    top: auto;
+    bottom: 100%;
+  }
+  &::after {
+    top: auto;
+    bottom: calc(100% - 1px);
   }
 }
 
@@ -495,20 +513,6 @@
   }
 }
 
-@keyframes punch {
-  from {
-    translate: -20% 0;
-    scale: 0.8;
-    rotate: -5deg;
-  }
-}
-
-@keyframes horizon {
-  from {
-    translate: 0 14%;
-  }
-}
-
 @keyframes munch {
   50% {
     translate: 0 4px;
@@ -530,7 +534,7 @@
   }
 
   html:not([data-soft-nav]) .balloon-in {
-    transform-origin: 20% 120%;
+    transform-origin: 80% 120%;
     animation: balloon-in 320ms cubic-bezier(0.2, 1.6, 0.4, 1) 520ms both;
   }
 
@@ -558,26 +562,14 @@
     }
 
     .tiptoe,
-    .lurk,
-    .punch {
+    .lurk {
       animation: tiptoe steps(12) both;
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
 
-    .horizon {
-      animation: horizon linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 60%;
-    }
-
     .lurk {
       animation-name: lurk;
-      animation-timing-function: var(--ease-press);
-    }
-
-    .punch {
-      animation-name: punch;
       animation-timing-function: var(--ease-press);
     }
   }
@@ -586,6 +578,7 @@
 /* Shiki code block styles */
 .shiki-code-block {
   border: 3px solid var(--color-ink);
+  border-radius: 0;
   overflow-x: auto;
   padding: 1rem;
   margin: 1rem 0;
@@ -658,7 +651,7 @@
 }
 
 @utility comic-button-lg {
-  height: 3.5rem;
+  min-height: 3.5rem;
   padding-inline: 1.75rem;
   font-size: 1.375rem;
 }

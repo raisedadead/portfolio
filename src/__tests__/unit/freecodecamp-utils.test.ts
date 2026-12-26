@@ -16,9 +16,7 @@ describe('freeCodeCamp Utils', () => {
             categories: [
               { label: 'JavaScript', term: 'JavaScript' },
               { label: 'Web Development', term: 'Web Development' }
-            ],
-            media: [{ url: 'https://cdn.freecodecamp.org/image.jpg' }],
-            image: null
+            ]
           }
         }
       ];
@@ -32,19 +30,10 @@ describe('freeCodeCamp Utils', () => {
       expect(result[0].data.brief).toBe('This is a test article description');
       expect(result[0].data.source).toBe('freecodecamp');
       expect(result[0].data.externalUrl).toBe('https://www.freecodecamp.org/news/test-article/');
-      expect(result[0].data.coverImage?.url).toBe('https://cdn.freecodecamp.org/image.jpg');
+      expect(result[0].data.coverImage).toBeUndefined();
       expect(result[0].data.tags).toHaveLength(2);
       expect(result[0].data.tags[0]).toEqual({ name: 'JavaScript', slug: 'javascript' });
       expect(result[0].data.tags[1]).toEqual({ name: 'Web Development', slug: 'web-development' });
-    });
-
-    it('prefers the optimized cover over the feed media', () => {
-      const image = { url: '/images/freecodecamp/cover.webp', width: 1280, height: 720 };
-      const media = [{ url: 'https://cdn.freecodecamp.org/image.png' }];
-
-      const [post] = normalizeFreeCodeCampPosts([{ id: 'post', data: { media, image } }]);
-
-      expect(post.data.coverImage).toEqual(image);
     });
 
     it('handles missing fields gracefully', () => {
@@ -57,9 +46,7 @@ describe('freeCodeCamp Utils', () => {
             description: null,
             content: null,
             published: null,
-            categories: null,
-            media: null,
-            image: null
+            categories: null
           }
         }
       ];
@@ -88,9 +75,7 @@ describe('freeCodeCamp Utils', () => {
             description: 'Desc',
             content: null,
             published: null,
-            categories: null,
-            media: null,
-            image: null
+            categories: null
           }
         }
       ];
@@ -110,36 +95,13 @@ describe('freeCodeCamp Utils', () => {
             description: null,
             content: longContent,
             published: null,
-            categories: null,
-            media: null,
-            image: null
+            categories: null
           }
         }
       ];
 
       const result = normalizeFreeCodeCampPosts(mockPosts);
       expect(result[0].data.readingTime).toBe(2);
-    });
-
-    it('uses image.url as fallback when media is empty', () => {
-      const mockPosts = [
-        {
-          id: 'fallback-image',
-          data: {
-            url: null,
-            title: null,
-            description: null,
-            content: null,
-            published: null,
-            categories: null,
-            media: [],
-            image: { url: 'https://example.com/fallback.jpg' }
-          }
-        }
-      ];
-
-      const result = normalizeFreeCodeCampPosts(mockPosts);
-      expect(result[0].data.coverImage?.url).toBe('https://example.com/fallback.jpg');
     });
   });
 

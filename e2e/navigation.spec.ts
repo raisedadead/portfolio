@@ -38,9 +38,7 @@ test.describe('Navigation', () => {
     // Should be on post page
     await expect(page).toHaveURL(new RegExp(postHref!));
 
-    // Click back to blog link
-    const backLink = page.getByRole('link', { name: /back to blog/i });
-    await backLink.click();
+    await page.getByRole('list', { name: 'Sections' }).getByRole('link', { name: 'Blog' }).click();
 
     // Should be back on blog
     await expect(page).toHaveURL(/\/blog\/?$/);
@@ -57,7 +55,7 @@ test.describe('Navigation', () => {
   test('home lists the latest posts with a link to all posts', async ({ page }) => {
     await page.goto('/');
     const latest = page.getByRole('region', { name: 'Latest writing' });
-    await expect(latest.getByRole('listitem')).toHaveCount(6);
+    await expect(latest.getByRole('listitem')).toHaveCount(4);
     await latest.getByRole('link', { name: /^All \d+ posts/ }).click();
     await expect(page).toHaveURL(/\/blog\/?$/);
   });
@@ -65,36 +63,16 @@ test.describe('Navigation', () => {
   test('home shows each part of the site and links to its page', async ({ page }) => {
     await page.goto('/');
     for (const [region, link, href] of [
-      ['Origin story', 'About & contact', '/about'],
-      ['Everyday carry', 'See all the gear', '/uses'],
-      ['Topics', 'Browse all topics', '/blog/tags']
+      ['Meanwhile…', 'Meet the hero', '/about'],
+      ['Meanwhile…', 'freeCodeCamp.org', 'https://www.freecodecamp.org/news/author/mrugesh/'],
+      ['Meanwhile…', 'Agentic AI Foundation', 'https://aaif.io'],
+      ['Everyday carry', 'All gear', '/uses']
     ]) {
       await expect(page.getByRole('region', { name: region }).getByRole('link', { name: link })).toHaveAttribute(
         'href',
         href
       );
     }
-  });
-
-  test('home gear cards point at sections that exist', async ({ page }) => {
-    await page.goto('/');
-    const gear = page.getByRole('region', { name: 'Everyday carry' }).getByRole('listitem').getByRole('link');
-    const targets = await gear.evaluateAll((links) =>
-      links.map((link) => link.getAttribute('href')?.replace('/uses', '') ?? '')
-    );
-    expect(targets.length).toBeGreaterThan(0);
-    await page.goto('/uses');
-    for (const target of targets) {
-      await expect(page.locator(target)).toHaveCount(1);
-    }
-  });
-
-  test('uses section bar jumps to a section and marks it', async ({ page }) => {
-    await page.goto('/uses');
-    const bar = page.getByRole('navigation', { name: 'On this page' });
-    await bar.getByRole('link', { name: 'Software' }).click();
-    await expect(page).toHaveURL(/#software$/);
-    await expect(bar.getByRole('link', { name: 'Software' })).toHaveAttribute('aria-current', 'true');
   });
 
   test('logo returns to homepage', async ({ page }) => {

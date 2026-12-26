@@ -1,31 +1,49 @@
 ---
 const sizes = {
-  punch: [640, 419],
-  vulnerability: [400, 410],
+  // The hero, never twice in the same pose
+  oncall: [1240, 612],
+  fix: [960, 951],
+  meetup: [1100, 707],
+  typing: [760, 533],
+  morning: [1600, 1053],
+  camera: [832, 981],
+  back: [1400, 720],
+  sofa: [1500, 708],
+  // The bug that got away
+  reads: [480, 610],
+  stowaway: [480, 368],
+  jar: [480, 486],
+  sleeps: [400, 223],
   escape: [480, 408],
-  maintainer: [704, 462],
-  writer: [704, 496],
-  eaten: [800, 631],
+  eaten: [900, 755],
+  keys: [1600, 506],
+  // The gear
+  cape: [2000, 663],
+  belt: [2580, 835],
+  lab: [1800, 899],
   // The crew: helpers with one job each
-  mail: [214, 300],
-  guard: [135, 300],
-  sweeper: [366, 300],
-  watch: [251, 300],
-  librarian: [152, 300],
+  bouncer: [720, 930],
+  mail: [300, 421],
+  sweeper: [512, 420],
+  watch: [351, 420],
+  clerk: [440, 641],
+  librarian: [213, 421],
   // The rogues: everyday trouble
-  gremlin: [253, 300],
-  token: [181, 300],
-  storm: [271, 300],
-  slime: [301, 300],
-  snail: [355, 300]
+  gremlin: [355, 420],
+  token: [253, 420],
+  storm: [379, 419],
+  slime: [421, 420],
+  snail: [497, 420]
 };
 
 interface Props {
   name: keyof typeof sizes;
   class?: string;
+  /** For the picture that a visitor sees first. */
+  eager?: boolean;
 }
 
-const { name, class: className } = Astro.props;
+const { name, class: className, eager = false } = Astro.props;
 const [width, height] = sizes[name];
 ---
 
@@ -34,7 +52,8 @@ const [width, height] = sizes[name];
   alt=''
   width={width}
   height={height}
-  loading='lazy'
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
   decoding='async'
   class:list={['pointer-events-none select-none', className]}
 />

@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { metrics } from '@sentry/astro';
 import { Input } from '@/components/forms/input';
+import { straightenQuotes } from '@/lib/quotes';
 import type { LightweightPost } from '@/types/blog';
 
 interface Props {
@@ -20,12 +21,12 @@ export default function BlogSearch({ posts }: Props) {
       return [];
     }
 
-    const lowerQuery = searchQuery.toLowerCase();
+    const lowerQuery = straightenQuotes(searchQuery.toLowerCase());
 
     return posts
       .filter((post) => {
-        const titleMatch = post.data.title.toLowerCase().includes(lowerQuery);
-        const briefMatch = post.data.brief.toLowerCase().includes(lowerQuery);
+        const titleMatch = straightenQuotes(post.data.title.toLowerCase()).includes(lowerQuery);
+        const briefMatch = straightenQuotes(post.data.brief.toLowerCase()).includes(lowerQuery);
         const tagMatch = post.data.tags.some((tag) => tag.name.toLowerCase().includes(lowerQuery));
 
         return titleMatch || briefMatch || tagMatch;
@@ -128,7 +129,7 @@ export default function BlogSearch({ posts }: Props) {
           ref={inputRef}
           id='blog-search-input'
           type='search'
-          placeholder='Search posts by title, content, or tags...'
+          placeholder='Search posts'
           value={searchQuery}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}

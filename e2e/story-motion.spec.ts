@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Story motion', () => {
-  for (const name of ['tiptoe', 'lurk', 'punch', 'horizon']) {
+  for (const [name, route] of [
+    ['tiptoe', '/'],
+    ['lurk', '/uses']
+  ]) {
     test(`the ${name} art moves with the scroll position`, async ({ page }) => {
-      await page.goto('/');
+      await page.goto(route);
       const art = page.locator(`.${name}`).last();
       const translateAt = (offset: number) =>
         art.evaluate(async (element, distance) => {
@@ -26,23 +29,21 @@ test.describe('Story motion', () => {
     }
   });
 
-  test('a direct link to a gear panel keeps its title below the sticky bar', async ({ page }) => {
+  test('an old address of the gear page shows and marks its words', async ({ page }) => {
     for (const width of [375, 1280]) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto('about:blank');
-      await page.goto('/uses#terminal-shell');
-      const title = page.getByRole('heading', { name: 'Terminal & Shell' });
-      await expect(title).toBeInViewport();
-      const bar = page.getByRole('navigation', { name: 'On this page' });
-      await expect
-        .poll(
-          async () =>
-            (await title.boundingBox())!.y - ((await bar.boundingBox())!.y + (await bar.boundingBox())!.height)
-        )
-        .toBeGreaterThan(0);
-      await page.waitForTimeout(500);
-      const barBox = (await bar.boundingBox())!;
-      expect((await title.boundingBox())!.y).toBeGreaterThan(barBox.y + barBox.height);
+      for (const id of [
+        'apple-macbook-pro-14-inch-2021',
+        'keychron-q1-v2-ansi-with-knob',
+        'deskpi-super6c-2022',
+        'security-power'
+      ]) {
+        await page.goto('about:blank');
+        await page.goto(`/uses#${id}`);
+        const words = page.locator('.gear-note:target, h2:target + .gear-note');
+        await expect(words).toBeInViewport();
+        await expect(words).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      }
     }
   });
 });

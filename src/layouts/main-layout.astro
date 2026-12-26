@@ -21,10 +21,11 @@ export interface Props {
   variant?: 'main' | 'prose' | 'legal';
   /** The date shown under the title of a legal page. */
   updated?: string;
-  showNextIssue?: boolean;
+  /** The scene that closes the page, or false for none. */
+  nextIssue?: 'home' | 'blog' | 'uses' | 'about' | 'asleep' | false;
 }
 
-const { showHomeButton = true, variant = 'main', updated, showNextIssue = true, ...baseProps } = Astro.props;
+const { showHomeButton = true, variant = 'main', updated, nextIssue = false, ...baseProps } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
@@ -61,7 +62,7 @@ const currentYear = new Date().getFullYear();
               <slot />
             )
           }
-          {showNextIssue && <NextIssue />}
+          {nextIssue && <NextIssue scene={nextIssue} />}
         </div>
         <Footer currentYear={currentYear} isDefault={true} className='mt-4' />
         <ScrollTop />

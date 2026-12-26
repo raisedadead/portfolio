@@ -9,7 +9,6 @@ interface BlogLoadMoreProps {
 }
 
 export default function BlogLoadMore({ totalPosts, visiblePosts, postsPerLoad, scope, onLoadMore }: BlogLoadMoreProps) {
-  const noun = totalPosts === 1 ? 'post' : 'posts';
   const hasMore = visiblePosts < totalPosts;
   const loadedRef = useRef(false);
   const endRef = useRef<HTMLParagraphElement>(null);
@@ -48,7 +47,7 @@ export default function BlogLoadMore({ totalPosts, visiblePosts, postsPerLoad, s
         </>
       ) : (
         <p ref={endRef} tabIndex={-1} className='caption-box px-3 py-1 text-center outline-none'>
-          That&apos;s all {totalPosts} {noun}
+          {totalPosts === 1 ? "That's the only post" : `That's all ${totalPosts} posts`}
           {scope}.
         </p>
       )}

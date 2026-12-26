@@ -1,4 +1,4 @@
-import { CoverFallback } from '@/components/comic/cover-fallback';
+import { CoverFallback, GuestCover } from '@/components/comic/cover-fallback';
 import { formatDate } from '@/lib/formatDate';
 import type { LightweightPost } from '@/types/blog';
 
@@ -25,6 +25,9 @@ const TONES = [
 
 const Cover = ({ post, isPriority }: { post: LightweightPost; isPriority: boolean }) => {
   const cover = post.data.coverImage;
+  if (post.data.source === 'freecodecamp') {
+    return <GuestCover />;
+  }
   if (!cover?.url) {
     return <CoverFallback />;
   }
@@ -51,11 +54,7 @@ const Details = ({ data, isExternal }: { data: LightweightPost['data']; isExtern
         <span>{data.readingTime} min read</span>
       </>
     )}
-    {isExternal && (
-      <span className='chip bg-brand-mint'>
-        freeCodeCamp<span className='sr-only'>, opens in a new tab</span>
-      </span>
-    )}
+    {isExternal && <span className='sr-only'>On freeCodeCamp, opens in a new tab</span>}
   </p>
 );
 

@@ -3,12 +3,9 @@ import { getCollection } from 'astro:content';
 import LatestPosts from '@/components/blog/LatestPosts.astro';
 import Arsenal from '@/components/home/Arsenal.astro';
 import Cover from '@/components/home/Cover.astro';
-import Origin from '@/components/home/Origin.astro';
-import TeamUps from '@/components/home/TeamUps.astro';
-import Topics from '@/components/home/Topics.astro';
+import Meanwhile from '@/components/home/Meanwhile.astro';
 import MainLayout from '@/layouts/main-layout.astro';
-import { castOfDay } from '@/lib/cast';
-import { getSharedTags } from '@/lib/blog-utils';
+import { visitorOfDay } from '@/lib/cast';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { siteData, toJsonLd } from '@/lib/structured-data';
 import { mergeAndSortPosts, normalizeFreeCodeCampPosts } from '@/lib/freecodecamp-utils';
@@ -16,18 +13,15 @@ import { mergeAndSortPosts, normalizeFreeCodeCampPosts } from '@/lib/freecodecam
 const localPosts = await getPublishedPosts();
 const freecodecampPosts = await getCollection('freecodecamp');
 const posts = mergeAndSortPosts(localPosts, normalizeFreeCodeCampPosts(freecodecampPosts));
-const topics = getSharedTags(posts).slice(0, 12);
-const cast = castOfDay(new Date());
+const visitor = visitorOfDay(new Date());
 ---
 
-<MainLayout variant='main' showHomeButton={false}>
+<MainLayout variant='main' showHomeButton={false} nextIssue='home'>
   <script type='application/ld+json' is:inline slot='head' set:html={toJsonLd(siteData())} />
   <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-12'>
     <Cover />
-    {posts.length > 0 && <LatestPosts posts={posts.slice(0, 6)} total={posts.length} visitor={cast.ribbon} />}
-    <Origin />
-    <TeamUps />
-    <Arsenal visitor={cast.carry} />
-    <Topics tags={topics} visitor={cast.topics} />
+    {posts.length > 0 && <LatestPosts posts={posts.slice(0, 4)} total={posts.length} visitor={visitor} />}
+    <Meanwhile />
+    <Arsenal />
   </div>
 </MainLayout>

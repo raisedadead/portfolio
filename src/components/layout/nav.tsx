@@ -32,7 +32,7 @@ export const Nav: React.FC<NavProps> = ({ className, showHomeButton = true, curr
       {showHomeButton && (
         <Link
           href='/'
-          className='comic-focus flex items-center border-3 border-ink bg-brand-orange px-3 font-display text-2xl tracking-wide text-ink no-underline transition-colors duration-100 hover:bg-brand-mint'
+          className='comic-focus flex items-center border-3 border-ink bg-brand-orange px-3 font-display text-[min(1.5rem,9vw)] tracking-wide text-ink no-underline transition-colors duration-100 hover:bg-brand-mint'
           aria-label='mrugesh.dev, home'
         >
           mrugesh.dev

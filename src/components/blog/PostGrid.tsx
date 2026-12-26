@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { metrics } from '@sentry/astro';
 import type { LightweightPost } from '@/types/blog';
-import { filterPostsByTag, getTierSpan, getSharedTags, getTagsWithCount } from '@/lib/blog-utils';
+import { filterPostsByTag, getTierSpan, getSharedTags } from '@/lib/blog-utils';
 import LoadMoreButton from './LoadMoreButton';
 import { PostCard } from './post-card';
 import TagFilter from './TagFilter';
@@ -10,14 +10,14 @@ interface Props {
   posts: Array<LightweightPost>;
   initialCount?: number;
   postsPerLoad?: number;
+  hasFilter?: boolean;
 }
 
-export default function PostGrid({ posts, initialCount = 6, postsPerLoad = 6 }: Props) {
+export default function PostGrid({ posts, initialCount = 6, postsPerLoad = 6, hasFilter = true }: Props) {
   const [visibleCount, setVisibleCount] = useState(initialCount);
   const [activeTag, setActiveTag] = useState<string | null>(null);
 
   const sharedTags = useMemo(() => getSharedTags(posts), [posts]);
-  const tagTotal = useMemo(() => getTagsWithCount(posts).length, [posts]);
   const listedPosts = useMemo(() => (activeTag ? filterPostsByTag(posts, activeTag) : posts), [posts, activeTag]);
   const visiblePosts = listedPosts.slice(0, visibleCount);
   const scope = activeTag ? ` tagged #${activeTag}` : '';
@@ -37,7 +37,7 @@ export default function PostGrid({ posts, initialCount = 6, postsPerLoad = 6 }: 
 
   return (
     <>
-      <TagFilter tags={sharedTags} tagTotal={tagTotal} activeTag={activeTag} onToggle={handleTagToggle} />
+      {hasFilter && <TagFilter tags={sharedTags} activeTag={activeTag} onToggle={handleTagToggle} />}
       <p className='sr-only' role='status'>
         {`${listedPosts.length} ${listedPosts.length === 1 ? 'post' : 'posts'}${scope}`}
       </p>

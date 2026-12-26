@@ -11,11 +11,11 @@ import { Burst } from '@/components/comic/burst';
   <div class='speed-lines' aria-hidden='true'></div>
   <div class='relative px-5 sm:px-8'>
     <p class='caption-box -mt-[3px] -ml-[calc(1.25rem+3px)] inline-block px-3 py-1.5 text-sm sm:-ml-[calc(2rem+3px)] sm:text-base'>
-      mrugesh.dev — Est. 2012
+      mrugesh.dev
     </p>
     <h1 class='title-ink text-display-xl mt-6 text-center leading-[0.95] [--title:var(--color-paper)]'>Mrugesh Mohapatra</h1>
 
-    <div class='grid items-end lg:grid-cols-[1.1fr_1fr] lg:gap-8'>
+    <div class='grid grid-cols-1 items-end lg:grid-cols-[1.1fr_1fr] lg:gap-8'>
       <div class='relative z-10 order-2 flex flex-col items-start gap-5 pb-14 lg:order-1 lg:self-center lg:pb-16'>
         <div class='caption-box w-full px-4 py-3 sm:w-auto'>
           <p class='text-[clamp(1.125rem,5vw,2.25rem)] leading-tight text-ink'>dad • dev//ops • open-source</p>
@@ -26,8 +26,11 @@ import { Burst } from '@/components/comic/burst';
               class='comic-link'>freeCodeCamp.org</a>
           </p>
         </div>
+        <p class='lettering text-lg text-ink sm:text-xl'>
+          Let’s talk! Code, life, career, travel, coffee, whatever.
+        </p>
         <div class='flex w-full flex-col gap-4 sm:flex-row'>
-          <BookButton>Book 1:1 meeting</BookButton>
+          <BookButton />
           <a class='comic-button comic-button-lg' href='/blog'>Read the blog</a>
         </div>
       </div>
@@ -38,7 +41,7 @@ import { Burst } from '@/components/comic/burst';
           type='button'
           data-pronounce='/audio/mrugesh-pronunciation.mp3'
           aria-label='Namaste! I am Mrugesh. Play the pronunciation of my name.'
-          class='balloon balloon-in comic-focus absolute top-2 -left-3 z-10 flex cursor-pointer items-center gap-2 px-4 py-2 text-base transition-colors duration-100 hover:[--balloon:var(--color-brand-mint)] sm:-left-24 sm:px-5 lg:-left-32 sm:py-2.5 sm:text-lg'
+          class='balloon tail-right balloon-in comic-focus absolute top-2 -left-3 z-10 flex cursor-pointer items-center gap-2 px-4 py-2 text-base transition-colors duration-100 hover:[--balloon:var(--color-brand-mint)] max-[22rem]:gap-1 max-[22rem]:px-3 max-[22rem]:text-sm sm:-left-24 sm:px-5 lg:-left-32 sm:py-2.5 sm:text-lg'
         >
           <span>Namaste! I am <span class='whitespace-nowrap'>/ˈm.ruː.geɪ.ʃ/</span></span>
           <svg viewBox='0 0 24 24' class='h-5 w-5 shrink-0' fill='none' stroke='currentColor' stroke-width='2.5' aria-hidden='true'>

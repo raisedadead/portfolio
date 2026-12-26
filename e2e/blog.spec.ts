@@ -94,7 +94,7 @@ test.describe('Blog', () => {
         expect(chipBox!.x + chipBox!.width).toBeLessThanOrEqual(groupBox!.x + groupBox!.width + 1);
         expect(chipBox!.y + chipBox!.height).toBeLessThanOrEqual(groupBox!.y + groupBox!.height + 1);
       }
-      await expect(page.getByRole('link', { name: /^All \d+ tags/ })).toBeVisible();
+      await expect(page.getByRole('link', { name: /^All topics/ })).toBeVisible();
     });
 
     test('search returns a matching article and an empty state', async ({ page }) => {
@@ -194,8 +194,8 @@ test.describe('Blog', () => {
     test('tag page shows filtered posts', async ({ page }) => {
       await page.goto('/blog/tags');
 
-      // Should have tags heading
-      await expect(page.getByRole('heading', { name: /tags/i, level: 1 })).toBeVisible();
+      // Should have the topics heading
+      await expect(page.getByRole('heading', { name: 'Topics', level: 1 })).toBeVisible();
 
       // Click on a tag
       const firstTag = page.locator('a[href*="/blog/tags/"]').first();
@@ -211,12 +211,12 @@ test.describe('Blog', () => {
     test('tags index shows all available tags', async ({ page }) => {
       await page.goto('/blog/tags');
 
-      // Should have the tags heading
-      await expect(page.getByRole('heading', { name: /tags/i, level: 1 })).toBeVisible();
+      // Should have the topics heading
+      await expect(page.getByRole('heading', { name: 'Topics', level: 1 })).toBeVisible();
 
-      // Should have either tag links or a "no tags" message
+      // Should have either tag links or a "no topics" message
       const tagLinks = page.locator('a[href^="/blog/tags/"]');
-      const noTagsMessage = page.getByText(/no tags found/i);
+      const noTagsMessage = page.getByText('No topics yet.');
 
       const tagCount = await tagLinks.count();
       const hasNoTagsMessage = await noTagsMessage.isVisible();

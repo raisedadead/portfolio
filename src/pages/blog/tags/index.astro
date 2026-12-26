@@ -3,8 +3,7 @@ export const prerender = false;
 // Tags index page - lists all unique tags from blog posts
 import { getCollection } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
-import TagCard from '@/components/blog/TagCard';
-import PageTitle from '@/components/comic/PageTitle.astro';
+import StoryArt from '@/components/comic/StoryArt.astro';
 import { getTagsWithCount } from '@/lib/blog-utils';
 import { toJsonLd } from '@/lib/structured-data';
 import { getPublishedPosts } from '@/lib/published-posts';
@@ -26,7 +25,7 @@ const canonicalURL = new URL('/blog/tags', Astro.site).toString();
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Blog Tags',
+  name: 'Topics',
   description: 'Browse all blog posts organized by tags',
   url: canonicalURL,
   numberOfItems: tagsWithCount.length,
@@ -40,32 +39,29 @@ const structuredData = {
 };
 ---
 
-<MainLayout pageTitle='Blog Tags' pageDescription='Browse all blog posts organized by tags' pageUrl={canonicalURL} pageImage='/images/og/blog.jpg'>
+<MainLayout pageTitle='Topics' pageDescription='Every topic on the blog, from SSH and Docker to DNS and GitHub Actions.' pageUrl={canonicalURL} pageImage='/images/og/blog.jpg' pageImageAlt='The superhero of mrugesh.dev types on a retro typewriter'>
   <script type='application/ld+json' is:inline set:html={toJsonLd(structuredData)} />
-  <PageTitle title='Blog Tags' caption='Browse posts by topic' tone='mint' />
-  <section>
-    {
-      tagsWithCount.length === 0 ? (
-        <div class='panel p-12 text-center'>
-          <p class='text-base text-ink-soft sm:text-lg'>No tags found yet. Check back soon!</p>
-        </div>
-      ) : (
-        <div class='grid grid-cols-1 gap-(--gutter) sm:grid-cols-2 lg:grid-cols-3'>
-          {tagsWithCount.map((tag) => (
-            <TagCard name={tag.name} slug={tag.slug} count={tag.count} />
-          ))}
-        </div>
-      )
-    }
-    <div class='flex justify-center py-6'>
-      <a
-        href='/blog'
-        class='comic-button comic-button-lg'
-        aria-label='Back to blog'
-      >
-        <span aria-hidden='true'>←</span>
-        <span>Back to blog</span>
-      </a>
-    </div>
+  <section aria-labelledby='topics' class='panel halftone-rise relative overflow-clip px-5 pt-8 pb-44 [--panel:var(--color-brand-mint)] sm:px-8 sm:pt-10 sm:pb-64'>
+    <h1 id='topics' class='title-ink text-display-lg mb-8 [--title:var(--color-paper)]'>Topics</h1>
+    {tagsWithCount.length === 0 && <p class='lettering text-lg'>No topics yet.</p>}
+    <ul class='m-0 flex max-w-5xl list-none flex-wrap items-baseline gap-x-6 gap-y-3 p-0 sm:gap-x-8'>
+      {
+        tagsWithCount.map((tag) => (
+          <li>
+            <a
+              href={`/blog/tags/${tag.slug}`}
+              class:list={[
+                'comic-focus font-display tracking-wide text-ink no-underline decoration-3 underline-offset-4 hover:underline',
+                tag.count > 2 ? 'text-[min(3rem,12vw)] sm:text-7xl' : tag.count === 2 ? 'text-[min(1.875rem,9vw)] sm:text-5xl' : 'text-[min(1.25rem,8vw)] sm:text-2xl'
+              ]}
+            >
+              {tag.slug}
+              <span class='sr-only'>{tag.count === 1 ? ', 1 post' : `, ${tag.count} posts`}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <StoryArt name='librarian' class='lurk absolute right-6 -bottom-2 h-40 w-auto sm:right-14 sm:h-60' />
   </section>
 </MainLayout>
