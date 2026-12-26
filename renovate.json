@@ -34,11 +34,6 @@
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "build and test tooling",
       "description": "Update Vite+, the Vite and Vitest versions it bundles, and the other build and test tools in one PR."
-    },
-    {
-      "matchPackageNames": ["@tailwindcss/vite", "tailwindcss"],
-      "allowedVersions": "<4.3.0",
-      "description": "Pin <4.3.0: 4.3.x breaks the rolldown-vite build (`Missing field tsconfigPaths on BindingViteResolvePluginConfig.resolveOptions`). Tracking: withastro/astro#16542. Unpin once @tailwindcss/vite passes tsconfigPaths to vite's createIdResolver."
     }
   ]
 }
