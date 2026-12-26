@@ -1,0 +1,20 @@
+---
+interface Props {
+  size?: 'md' | 'lg';
+  class?: string;
+}
+
+const { size = 'lg', class: className } = Astro.props;
+---
+
+<button
+  type='button'
+  data-book-meeting
+  class:list={['comic-button comic-button-main', size === 'lg' ? 'comic-button-lg' : 'comic-button-md', className]}
+>
+  <slot>Book a meeting</slot>
+</button>
+<script>
+  import { installBooking } from '@/lib/booking';
+  installBooking(document);
+</script>

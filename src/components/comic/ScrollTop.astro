@@ -1,0 +1,15 @@
+<button
+  type='button'
+  hidden
+  data-scroll-top
+  aria-label='Scroll to top'
+  class='comic-button comic-focus scroll-top fixed right-4 bottom-4 z-20 h-12 w-12'
+>
+  <svg viewBox='0 0 24 24' class='h-6 w-6' fill='none' stroke='currentColor' stroke-width='3' aria-hidden='true'>
+    <path d='M12 20V5M5 12l7-7 7 7'></path>
+  </svg>
+</button>
+<script>
+  import { installScrollTop } from '@/lib/scroll-top';
+  installScrollTop();
+</script>

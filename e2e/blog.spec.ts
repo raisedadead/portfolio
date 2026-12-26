@@ -45,8 +45,8 @@ test.describe('Blog', () => {
 
       // Image must complete network decode before `naturalWidth` reports a
       // real intrinsic size. `toBeVisible` only waits for layout; the image
-      // pixels can still be in flight (BentoGrid uses `opacity: 0 → 1`
-      // fade-in, which masked the race in earlier iterations).
+      // pixels can still be in flight (the card fades in,
+      // which masked the race in earlier iterations).
       await expect
         .poll(async () => imageInCard.evaluate((img: HTMLImageElement) => img.naturalWidth), { timeout: 10_000 })
         .toBeGreaterThan(0);
@@ -54,7 +54,7 @@ test.describe('Blog', () => {
 
     test('load more reveals additional posts', async ({ page }) => {
       await page.goto('/blog');
-      await page.locator('astro-island[component-url*="BentoGrid"]:not([ssr])').waitFor();
+      await page.locator('astro-island[component-url*="PostGrid"]:not([ssr])').waitFor();
       const cards = page.locator('[data-blog-post-id]');
       await expect(cards).toHaveCount(6);
       await page.getByRole('button', { name: /^Load \d+ more$/ }).click();
@@ -64,7 +64,7 @@ test.describe('Blog', () => {
 
     test('topic filter narrows the grid and clears on a second press', async ({ page }) => {
       await page.goto('/blog');
-      await page.locator('astro-island[component-url*="BentoGrid"]:not([ssr])').waitFor();
+      await page.locator('astro-island[component-url*="PostGrid"]:not([ssr])').waitFor();
       const cards = page.locator('[data-blog-post-id]');
       const chip = page.getByRole('button', { name: /^#testing/ });
       await chip.click();
@@ -79,7 +79,7 @@ test.describe('Blog', () => {
     test('topic filter hides chips that overflow the first row', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 700 });
       await page.goto('/blog');
-      await page.locator('astro-island[component-url*="BentoGrid"]:not([ssr])').waitFor();
+      await page.locator('astro-island[component-url*="PostGrid"]:not([ssr])').waitFor();
       const group = page.getByRole('group', { name: 'Topics' });
       const allChips = await group.locator('button').count();
       const visibleChips = group.getByRole('button');
@@ -94,7 +94,7 @@ test.describe('Blog', () => {
         expect(chipBox!.x + chipBox!.width).toBeLessThanOrEqual(groupBox!.x + groupBox!.width + 1);
         expect(chipBox!.y + chipBox!.height).toBeLessThanOrEqual(groupBox!.y + groupBox!.height + 1);
       }
-      await expect(page.getByRole('link', { name: /^All \d+ tags/ })).toBeVisible();
+      await expect(page.getByRole('link', { name: /^All topics/ })).toBeVisible();
     });
 
     test('search returns a matching article and an empty state', async ({ page }) => {
@@ -194,8 +194,8 @@ test.describe('Blog', () => {
     test('tag page shows filtered posts', async ({ page }) => {
       await page.goto('/blog/tags');
 
-      // Should have tags heading
-      await expect(page.getByRole('heading', { name: /tags/i, level: 1 })).toBeVisible();
+      // Should have the topics heading
+      await expect(page.getByRole('heading', { name: 'Topics', level: 1 })).toBeVisible();
 
       // Click on a tag
       const firstTag = page.locator('a[href*="/blog/tags/"]').first();
@@ -211,12 +211,12 @@ test.describe('Blog', () => {
     test('tags index shows all available tags', async ({ page }) => {
       await page.goto('/blog/tags');
 
-      // Should have the tags heading
-      await expect(page.getByRole('heading', { name: /tags/i, level: 1 })).toBeVisible();
+      // Should have the topics heading
+      await expect(page.getByRole('heading', { name: 'Topics', level: 1 })).toBeVisible();
 
-      // Should have either tag links or a "no tags" message
+      // Should have either tag links or a "no topics" message
       const tagLinks = page.locator('a[href^="/blog/tags/"]');
-      const noTagsMessage = page.getByText(/no tags found/i);
+      const noTagsMessage = page.getByText('No topics yet.');
 
       const tagCount = await tagLinks.count();
       const hasNoTagsMessage = await noTagsMessage.isVisible();

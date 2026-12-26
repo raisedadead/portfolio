@@ -38,9 +38,7 @@ test.describe('Navigation', () => {
     // Should be on post page
     await expect(page).toHaveURL(new RegExp(postHref!));
 
-    // Click back to blog link
-    const backLink = page.getByRole('link', { name: /back to blog/i });
-    await backLink.click();
+    await page.getByRole('list', { name: 'Sections' }).getByRole('link', { name: 'Blog' }).click();
 
     // Should be back on blog
     await expect(page).toHaveURL(/\/blog\/?$/);
@@ -57,50 +55,79 @@ test.describe('Navigation', () => {
   test('home lists the latest posts with a link to all posts', async ({ page }) => {
     await page.goto('/');
     const latest = page.getByRole('region', { name: 'Latest writing' });
-    await expect(latest.getByRole('listitem')).toHaveCount(3);
+    await expect(latest.getByRole('listitem')).toHaveCount(4);
     await latest.getByRole('link', { name: /^All \d+ posts/ }).click();
     await expect(page).toHaveURL(/\/blog\/?$/);
   });
 
-  test('uses section bar jumps to a section and marks it', async ({ page }) => {
-    await page.goto('/uses');
-    const bar = page.getByRole('navigation', { name: 'On this page' });
-    await bar.getByRole('link', { name: 'Software' }).click();
-    await expect(page).toHaveURL(/#software$/);
-    await expect(bar.getByRole('link', { name: 'Software' })).toHaveAttribute('aria-current', 'true');
+  test('home shows each part of the site and links to its page', async ({ page }) => {
+    await page.goto('/');
+    for (const [region, link, href] of [
+      ['Meanwhile…', 'Meet the hero', '/about'],
+      ['Meanwhile…', 'freeCodeCamp.org', 'https://www.freecodecamp.org/news/author/mrugesh/'],
+      ['Meanwhile…', 'Agentic AI Foundation', 'https://aaif.io'],
+      ['Everyday carry', 'All gear', '/uses']
+    ]) {
+      await expect(page.getByRole('region', { name: region }).getByRole('link', { name: link })).toHaveAttribute(
+        'href',
+        href
+      );
+    }
   });
 
   test('logo returns to homepage', async ({ page }) => {
     await page.goto('/blog');
 
     // Click on home/logo link
-    const homeLink = page.getByRole('link', { name: /go home/i });
+    const homeLink = page.getByRole('link', { name: /^mrugesh\.dev/ });
     await homeLink.click();
 
     // Should be on homepage
     await expect(page).toHaveURL('/');
   });
 
-  test('menu supports keyboard navigation and exposes the active item', async ({ page }) => {
+  test('phone menu works from the keyboard and needs no React', async ({ page }) => {
+    const scripts: Array<string> = [];
+    page.on('response', async (response) => {
+      if (response.request().resourceType() === 'script') {
+        scripts.push(await response.text().catch(() => ''));
+      }
+    });
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/');
-    await page.locator('astro-island[component-url*="nav."]:not([ssr])').waitFor();
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('astro-island')).toHaveCount(0);
+    expect(scripts.some((source) => source.includes('hydrateRoot'))).toBe(false);
+
     const trigger = page.getByRole('button', { name: 'Open navigation menu' });
+    const menu = page.getByRole('list', { name: 'Menu' });
     await trigger.focus();
     await page.keyboard.press('Enter');
-    const blog = page.getByRole('menuitem', { name: 'Blog' });
-    await expect(blog).toBeVisible();
-    const menu = page.getByRole('menu');
-    const activeId = await menu.getAttribute('aria-activedescendant');
-    expect(activeId).toBeTruthy();
-    await expect(blog).toHaveAttribute('id', activeId!);
+    await expect(menu).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(menu).not.toBeVisible();
+    await expect(menu).toBeHidden();
     await expect(trigger).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(blog).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(menu.getByRole('link', { name: 'Blog' })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/blog/);
+    await expect(menu).toBeHidden();
+  });
+
+  test('phone menu opens right below its button', async ({ page }) => {
+    for (const width of [320, 700]) {
+      await page.setViewportSize({ width, height: 667 });
+      await page.goto('/');
+      const trigger = page.getByRole('button', { name: 'Open navigation menu' });
+      await trigger.click();
+      const button = (await trigger.boundingBox())!;
+      const menu = (await page.getByRole('list', { name: 'Menu' }).boundingBox())!;
+      expect(menu.y - (button.y + button.height)).toBeCloseTo(8, 0);
+      expect(menu.x + menu.width).toBeCloseTo(button.x + button.width, 0);
+      await page.mouse.click(20, 600);
+      await expect(page.getByRole('list', { name: 'Menu' })).toBeHidden();
+    }
   });
 
   test('scroll-to-top supports keyboard activation', async ({ page }) => {
@@ -120,27 +147,38 @@ test.describe('Navigation', () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
     // Check footer social links exist
-    const twitterLink = page.getByRole('link', { name: /twitter/i });
-    const githubLink = page.getByRole('link', { name: /github/i });
+    const twitterLink = page.getByRole('link', { name: 'Twitter', exact: true });
+    const githubLink = page.getByRole('link', { name: 'Github', exact: true });
 
     await expect(twitterLink).toBeVisible();
     await expect(githubLink).toBeVisible();
   });
 });
 
-test.describe('View Transitions', () => {
-  test('navigation preserves the document and background canvas', async ({ page }) => {
-    await page.goto('/');
-    const canvas = page.locator('canvas');
-    await expect(canvas).toBeVisible();
-    const originalDocument = await page.evaluateHandle(() => document);
-    await page.evaluate(() => {
-      document.querySelector('canvas')!.dataset.navigationProbe = 'present';
+test.describe('Name pronunciation', () => {
+  test('loads the recording only when the speech balloon is pressed', async ({ page }) => {
+    const recordings: Array<string> = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/audio/')) {
+        recordings.push(request.url());
+      }
     });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('heading', { level: 1 }).click();
+    expect(recordings).toEqual([]);
+    await page.getByRole('button', { name: /pronunciation/ }).click();
+    await expect.poll(() => recordings.length).toBeGreaterThan(0);
+  });
+});
+
+test.describe('View Transitions', () => {
+  test('navigation preserves the document', async ({ page }) => {
+    await page.goto('/');
+    const originalDocument = await page.evaluateHandle(() => document);
     await page.getByRole('link', { name: /blog/i }).first().click();
     await expect(page).toHaveURL(/\/blog/);
     expect(await page.evaluate((previousDocument) => previousDocument === document, originalDocument)).toBe(true);
-    await expect(canvas).toHaveAttribute('data-navigation-probe', 'present');
   });
 
   test('blog cover images stay above their placeholder after navigation', async ({ page }) => {
@@ -148,11 +186,12 @@ test.describe('View Transitions', () => {
     await page.goto('/');
     await page.getByRole('link', { name: /blog/i }).first().click();
     await expect(page).toHaveURL(/\/blog/);
-    const cover = page.locator('[data-post-cover] img').first();
+    const cover = page.locator('article[data-blog-post-id] img').first();
     await expect(cover).toBeVisible();
     await expect
       .poll(() =>
         cover.evaluate((img) => {
+          img.scrollIntoView({ block: 'center', behavior: 'instant' });
           const box = img.getBoundingClientRect();
           const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
           return hit === img ? 'cover' : `${hit?.tagName} ${hit?.className}`;

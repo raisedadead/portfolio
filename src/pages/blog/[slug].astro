@@ -6,11 +6,14 @@ import MainLayout from '@/layouts/main-layout.astro';
 import PostBlock from '@/components/blog/PostBlock.astro';
 import PostCode from '@/components/blog/PostCode.astro';
 import PostImage from '@/components/blog/PostImage.astro';
-import { Social } from '@/components/social';
+import { CoverFallback } from '@/components/comic/cover-fallback';
+import { LinkCard } from '@/components/comic/link-card';
 import { getAdjacentPosts } from '@/lib/blog-utils';
 import { formatDate } from '@/lib/formatDate';
 import { mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 import { anchorHeadings } from '@/lib/post-outline';
+import { curlBlocks, curlQuotes } from '@/lib/quotes';
+import { postData, toJsonLd } from '@/lib/structured-data';
 import { cn } from '@/lib/utils';
 import {
   extractBrief,
@@ -37,7 +40,7 @@ const localPosts = await getPublishedPosts();
 const { newer, older } = getAdjacentPosts(mergeAndSortPosts(localPosts), entry.id);
 
 const isEditable = getEditMeta(data.content) !== undefined;
-const { content: anchoredContent, outline } = anchorHeadings(data.content ?? []);
+const { content: anchoredContent, outline } = anchorHeadings(curlBlocks(data.content ?? []));
 const content = isEditable ? (data.content ?? []) : anchoredContent;
 const showOutline = !isEditable && outline.length >= 3;
 
@@ -53,15 +56,33 @@ const coverImageUrl = mediaValueToUrl(data.cover);
 const pageImage = coverImageUrl;
 ---
 
-<MainLayout pageTitle={pageTitle} pageDescription={pageDescription} pageImage={pageImage} variant='prose'>
+<MainLayout
+  pageTitle={pageTitle}
+  pageDescription={pageDescription}
+  pageImage={pageImage}
+  pageImageAlt={pageImage && (data.cover?.alt || data.title)}
+  publishedAt={publishedAt}
+  variant='prose'
+  nextIssue='asleep'
+>
+  <script
+    type='application/ld+json'
+    is:inline
+    slot='head'
+    set:html={toJsonLd(
+      postData({
+        title: data.title,
+        description: pageDescription,
+        path: `/blog/${entry.id}`,
+        image: coverImageUrl,
+        publishedAt,
+        tags: tags.map((tag) => tag.name)
+      })
+    )}
+  />
   <article
     class={cn(
-      'overflow-hidden',
-      'bg-white',
-      'no-underline',
-      'border-2 border-black',
-      'shadow-brutal-lg',
-      'transition-all duration-100'
+      'panel min-w-0 overflow-hidden [--panel:white]'
     )}
     data-post
     data-post-slug={entry.id}
@@ -69,7 +90,7 @@ const pageImage = coverImageUrl;
     <!-- Cover Image or Fallback -->
     {
       coverImageUrl ? (
-        <div class='relative aspect-video w-full' data-post-cover>
+        <div class='relative aspect-video w-full border-b-3 border-ink'>
           <img
             src={coverImageUrl}
             alt={data.cover?.alt || data.title}
@@ -81,25 +102,22 @@ const pageImage = coverImageUrl;
           />
         </div>
       ) : (
-        <div
-          class='flex aspect-video items-center justify-center bg-linear-to-br/oklch from-blue-500 via-purple-500 to-pink-500'
-          data-post-cover
-        >
-          <span class='text-6xl'>📝</span>
+        <div class='aspect-video border-b-3 border-ink'>
+          <CoverFallback />
         </div>
       )
     }
 
     <!-- Content Container -->
-    <div class='p-6 sm:p-10'>
+    <div class='mx-auto max-w-4xl p-5 sm:p-10'>
       <!-- Title -->
-      <h1 class='text-display-md mb-6 text-gray-900'>
-        {data.title}
+      <h1 class='text-display-md mb-6 text-ink'>
+        {curlQuotes(data.title)}
       </h1>
 
       <!-- Metadata -->
       <div class='mb-8 flex flex-wrap items-center gap-x-4 gap-y-3'>
-        <div class='flex items-center gap-2 text-xs text-gray-600 sm:text-sm'>
+        <div class='lettering flex items-center gap-2 text-ink-soft'>
           <time datetime={publishedAt.toISOString()}>
             {formatDate(publishedAt)}
           </time>
@@ -113,7 +131,7 @@ const pageImage = coverImageUrl;
                 <li>
                   <a
                     href={`/blog/tags/${tag.slug}`}
-                    class='inline-flex items-center rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-semibold text-black no-underline brutalist-focus shadow-brutal-sm transition-all duration-100 hover:bg-orange-100 hover:shadow-brutal-md active:bg-black active:text-white active:shadow-none'
+                    class='chip comic-focus bg-caption transition-colors duration-100 hover:bg-brand-mint active:bg-ink active:text-white'
                   >
                     {`#${tag.slug}`}
                   </a>
@@ -126,21 +144,20 @@ const pageImage = coverImageUrl;
 
       {
         showOutline && (
-          <details class='mb-8 border-2 border-black bg-orange-50 shadow-brutal-sm [&[open]>summary]:border-b-2 [&[open]>summary]:border-black'>
-            <summary class='flex cursor-pointer list-none items-center justify-between px-4 py-3 font-display font-bold text-slate-800 hover:bg-orange-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-slate-800 [&::-webkit-details-marker]:hidden'>
+          <details class='mb-8 border-3 border-ink bg-caption [&[open]>summary]:border-b-3 [&[open]>summary]:border-ink'>
+            <summary class='flex cursor-pointer list-none items-center justify-between px-4 py-3 font-display text-xl tracking-wide text-ink hover:bg-brand-peach focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-teal [&::-webkit-details-marker]:hidden'>
               <span>
                 On this page
-                <span class='ml-2 font-sans text-sm font-normal text-slate-600'>{outline.length} sections</span>
               </span>
               <span aria-hidden='true' class='font-mono text-xl leading-none [details[open]_&]:rotate-45'>
                 +
               </span>
             </summary>
             <nav aria-label='On this page'>
-              <ol class='my-0 space-y-1.5 py-3 pr-4 pl-9 text-slate-600'>
+              <ol class='my-0 space-y-1.5 py-3 pr-4 pl-9 text-ink-soft'>
                 {outline.map((section) => (
                   <li>
-                    <a href={`#${section.id}`} class='text-slate-800 no-underline hover:bg-orange-100 hover:underline'>
+                    <a href={`#${section.id}`} class='text-ink no-underline hover:bg-brand-peach hover:underline'>
                       {section.text}
                     </a>
                     {section.children.length > 0 && (
@@ -149,7 +166,7 @@ const pageImage = coverImageUrl;
                           <li>
                             <a
                               href={`#${child.id}`}
-                              class='text-slate-800 no-underline hover:bg-orange-100 hover:underline'
+                              class='text-ink no-underline hover:bg-brand-peach hover:underline'
                             >
                               {child.text}
                             </a>
@@ -169,18 +186,19 @@ const pageImage = coverImageUrl;
       <div
         class={cn(
           'prose prose-lg max-w-none',
-          'prose-p:text-gray-700',
+          'prose-p:text-ink-soft',
           'prose-p:my-2 prose-p:leading-relaxed',
-          'prose-strong:text-gray-800',
-          'prose-headings:font-display prose-headings:font-bold prose-headings:text-gray-800 prose-headings:scroll-mt-6',
+          'prose-strong:text-ink',
+          'prose-headings:font-display prose-headings:font-normal prose-headings:text-ink prose-headings:scroll-mt-6',
           'prose-h2:mb-2 prose-h2:mt-8',
           'prose-h3:mb-2 prose-h3:mt-6',
           'prose-h4:mb-2 prose-h4:mt-4',
-          'prose-a:text-blue-600 prose-a:no-underline prose-a:hover:underline',
-          'prose-ul:list-disc prose-li:text-gray-700',
-          'prose-img:my-4 prose-img:rounded-md prose-img:shadow-md',
-          'prose-hr:border-gray-200',
-          'prose-blockquote:border-l-4 prose-blockquote:border-gray-400 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-gray-700'
+          'prose-a:text-brand-teal prose-a:underline prose-a:decoration-2 prose-a:underline-offset-4 prose-a:hover:bg-brand-peach prose-a:hover:text-ink',
+          'prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:bg-caption [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:text-ink',
+          'prose-ul:list-disc prose-li:text-ink-soft',
+          'prose-img:my-4 prose-img:border-3 prose-img:border-ink',
+          'prose-hr:border-t-3 prose-hr:border-ink',
+          'prose-blockquote:border-3 prose-blockquote:border-ink prose-blockquote:bg-caption prose-blockquote:px-5 prose-blockquote:py-2 prose-blockquote:font-lettering prose-blockquote:not-italic prose-blockquote:text-ink'
         )}
       >
         <PortableText value={content} components={{ block: PostBlock, type: { code: PostCode, image: PostImage } }} />
@@ -188,62 +206,23 @@ const pageImage = coverImageUrl;
     </div>
   </article>
 
-  <section class='py-8'>
+  <nav aria-label='More posts' class='grid gap-(--gutter) sm:grid-cols-2'>
     {
-      (newer || older) && (
-        <nav aria-label='More posts' class='mb-8 grid gap-4 sm:grid-cols-2'>
-          {older ? (
-            <a
-              href={`/blog/${older.data.slug}`}
-              rel='prev'
-              data-astro-prefetch='hover'
-              class='group brutalist-card-hover brutalist-focus block px-5 py-4 no-underline'
-            >
-              <span class='mb-1 block font-display text-xs font-bold tracking-wider text-slate-600 uppercase'>
-                <span aria-hidden='true'>←</span> Older
-              </span>
-              <span class='block font-display font-bold text-slate-900 group-hover:text-orange-800'>
-                {older.data.title}
-              </span>
-            </a>
-          ) : (
-            <span class='hidden sm:block' />
-          )}
-          {newer && (
-            <a
-              href={`/blog/${newer.data.slug}`}
-              rel='next'
-              data-astro-prefetch='hover'
-              class='group brutalist-card-hover brutalist-focus block px-5 py-4 no-underline sm:text-right'
-            >
-              <span class='mb-1 block font-display text-xs font-bold tracking-wider text-slate-600 uppercase'>
-                Newer <span aria-hidden='true'>→</span>
-              </span>
-              <span class='block font-display font-bold text-slate-900 group-hover:text-orange-800'>
-                {newer.data.title}
-              </span>
-            </a>
-          )}
-        </nav>
+      older && (
+        <LinkCard href={`/blog/${older.data.slug}`} rel='prev' data-astro-prefetch='hover' meta='← Older' title={older.data.title} />
       )
     }
-    <div class='flex justify-center'>
-      <a
-        href='/blog'
-        class='brutalist-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-sm font-bold sm:text-base md:text-lg'
-        aria-label='Back to blog'
-        data-testid='back-to-blog-button'
-      >
-        <span aria-hidden='true'>←</span>
-        <span>Back to blog</span>
-      </a>
-    </div>
-  </section>
-
-  <section class='pt-4 pb-8'>
-    <div class='prose prose-lg prose-slate mx-auto mt-12 max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
-    </div>
-  </section>
+    {
+      newer && (
+        <LinkCard
+          href={`/blog/${newer.data.slug}`}
+          rel='next'
+          data-astro-prefetch='hover'
+          meta='Newer →'
+          title={newer.data.title}
+          className='sm:col-start-2 sm:text-right'
+        />
+      )
+    }
+  </nav>
 </MainLayout>

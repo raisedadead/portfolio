@@ -25,18 +25,18 @@ describe('Input', () => {
     expect(handleChange).toHaveBeenCalled();
   });
 
-  it('applies brutalist border classes', () => {
+  it('applies comic border classes', () => {
     const { container } = render(<Input />);
     const input = container.querySelector('input');
 
-    expect(input?.className).toContain('brutalist-input');
+    expect(input?.className).toContain('comic-input');
   });
 
-  it('applies brutalist shadow class', () => {
+  it('applies comic shadow class', () => {
     const { container } = render(<Input />);
     const input = container.querySelector('input');
 
-    expect(input?.className).toContain('brutalist-input');
+    expect(input?.className).toContain('comic-input');
   });
 
   it('handles disabled state', () => {
@@ -92,6 +92,6 @@ describe('Input', () => {
 
     expect(input?.className).toContain('w-full');
     expect(input?.className).toContain('custom-class');
-    expect(input?.className).toContain('brutalist-input'); // Base classes still applied
+    expect(input?.className).toContain('comic-input'); // Base classes still applied
   });
 });

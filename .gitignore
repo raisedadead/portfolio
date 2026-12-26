@@ -17,9 +17,6 @@ dist/
 .cursor/
 .claude/
 
-# Optimized freeCodeCamp covers, written by the content loader
-public/images/freecodecamp/
-
 # Cloudflare
 .cloudflare/
 # cf writes startup-error profiles to .wrangler/tmp

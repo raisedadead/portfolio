@@ -9,7 +9,8 @@ const baseLayout = read('src/layouts/base-layout.astro');
 
 describe('Astro Fonts API families', () => {
   it.each([
-    ['--font-display', '--font-inter'],
+    ['--font-display', '--font-bangers'],
+    ['--font-lettering', '--font-comic-neue'],
     ['--font-sans', '--font-space-grotesk'],
     ['--font-mono', '--font-jetbrains-mono']
   ])('%s starts with var(%s), which the config and layout declare', (token, cssVariable) => {
@@ -18,8 +19,9 @@ describe('Astro Fonts API families', () => {
     expect(globalCss).toMatch(new RegExp(`${token}:\\s*var\\(${cssVariable}\\),`));
   });
 
-  it('sets a latin preload on the two text fonts and none on the code font', () => {
-    expect(baseLayout).toContain('<Font cssVariable="--font-inter" preload={[{ subset: "latin" }]} />');
+  it('sets a latin preload on the text fonts and none on the code font', () => {
+    expect(baseLayout).toContain('<Font cssVariable="--font-bangers" preload={[{ subset: "latin" }]} />');
+    expect(baseLayout).toContain('<Font cssVariable="--font-comic-neue" preload={[{ subset: "latin" }]} />');
     expect(baseLayout).toContain('<Font cssVariable="--font-space-grotesk" preload={[{ subset: "latin" }]} />');
     expect(baseLayout).toContain('<Font cssVariable="--font-jetbrains-mono" />');
   });

@@ -20,10 +20,7 @@ describe('Social', () => {
       'href',
       'https://instagram.com/raisedadead'
     );
-    expect(screen.getByRole('link', { name: /peerlist/i })).toHaveAttribute(
-      'href',
-      'https://peerlist.io/mrugesh/signup'
-    );
+    expect(screen.getByRole('link', { name: /peerlist/i })).toHaveAttribute('href', 'https://peerlist.io/mrugesh');
   });
 
   it('preserves the profile relationship on social links', () => {

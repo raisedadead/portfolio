@@ -12,7 +12,8 @@
 
 @theme {
   /* Typography - Astro Fonts API families (hashed names) with system fallbacks */
-  --font-display: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-display: var(--font-bangers), Impact, 'Arial Narrow Bold', sans-serif;
+  --font-lettering: var(--font-comic-neue), 'Comic Sans MS', 'Comic Sans', cursive;
   --font-sans:
     var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
@@ -49,50 +50,31 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-  --animate-fade-in-out: fade-in-out 2s ease-in-out;
-  --animate-slide-in-fade: slide-in-fade 2.5s ease-in-out;
-
   /* Container width tokens for semantic sizing */
   --width-container-sm: 48rem; /* 768px - narrow content (uses page) */
   --width-container-md: 56rem; /* 896px - standard content (index, about, blog posts) */
   --width-container-lg: 80rem; /* 1280px - wide layouts (blog index) */
 
-  /* Brutalist shadow tokens - hard edges, black shadows */
-  --shadow-brutal-sm: 2px 2px 0px rgba(0, 0, 0, 1);
-  --shadow-brutal-md: 4px 4px 0px rgba(0, 0, 0, 1);
-  --shadow-brutal-lg: 6px 6px 0px rgba(0, 0, 0, 1);
-  --shadow-brutal-xl: 8px 8px 0px rgba(0, 0, 0, 1);
+  /* Brand print: slate ink, warm paper, and the orange, teal and mint of the brand */
+  --color-ink: #0f172b;
+  --color-ink-soft: #45556c;
+  --color-paper: #fffcf7;
+  --color-caption: #ffedd4;
+  --color-brand-orange: #ff9a3d;
+  --color-brand-peach: #ffd6a7;
+  --color-brand-teal: #0b7a75;
+  --color-brand-mint: #5ee9b5;
+  --color-brand-aqua: #96f7e4;
+
+  --shadow-ink-md: 4px 4px 0 var(--color-ink);
+  --shadow-ink-lg: 6px 6px 0 var(--color-ink);
   --ease-press: cubic-bezier(0.2, 0, 0, 1);
-  --shadow-brick: inset 0 3px 0 rgb(255 255 255 / 0.55), inset 0 -3px 0 rgb(0 0 0 / 0.1);
-
-  /* Brand color semantic aliases */
-  --color-brand-primary: var(--color-orange-200);
-  --color-brand-hover: var(--color-orange-100);
-  --color-brand-light: var(--color-orange-50);
-  --color-brand-dark: var(--color-orange-900);
-
-  /* Text color semantic aliases */
-  --color-text-primary: var(--color-slate-800);
-  --color-text-secondary: var(--color-slate-600);
-  --color-text-muted: var(--color-slate-500);
-  --color-text-inverse: white;
-
-  /* Border radius tokens for consistency */
-  --border-radius-brutal: 0.375rem;
-
-  /* Spacing tokens for brutalist design */
-  --spacing-brutal-sm: 0.5rem;
-  --spacing-brutal-md: 1rem;
-  --spacing-brutal-lg: 1.5rem;
-  --spacing-brutal-xl: 2rem;
 
   /* Typography Scale - Mobile First with Fluid Sizing */
-  --font-size-display-xl: clamp(2rem, 5vw, 4rem);
-  --font-size-display-lg: clamp(1.75rem, 4vw, 3rem);
-  --font-size-display-md: clamp(1.5rem, 3vw, 2.25rem);
-  --font-size-display-sm: clamp(1.25rem, 2.5vw, 1.875rem);
+  --font-size-display-xl: clamp(min(3.25rem, 17vw), 11.5vw, 8.5rem);
+  --font-size-display-lg: clamp(min(2.5rem, 13vw), 7vw, 5rem);
+  --font-size-display-md: clamp(min(2rem, 10vw), 4.5vw, 3.25rem);
+  --font-size-display-sm: clamp(min(1.5rem, 7.5vw), 3vw, 2.25rem);
 
   --font-size-body-lg: clamp(1.125rem, 1.5vw, 1.25rem);
   --font-size-body: 1rem;
@@ -100,65 +82,15 @@
   --font-size-body-xs: 0.75rem;
 
   /* Font Weights - Semantic */
-  --font-weight-display: 700;
+  --font-weight-display: 400;
   --font-weight-emphasis: 600;
   --font-weight-medium: 500;
   --font-weight-body: 400;
 
   /* Line Heights */
-  --line-height-tight: 1.25;
+  --line-height-tight: 1.08;
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
-  @keyframes fade-in-out {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    10%,
-    90% {
-      opacity: 1;
-    }
-  }
-  @keyframes slide-in-fade {
-    0% {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    20%,
-    80% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
 }
 
 @utility container {
@@ -217,15 +149,6 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-
-    /* resolves per element from its --btn-bg (relative color, ±0.03 L);
-       transparent surfaces stay transparent — alpha carries over */
-    --btn-sheen: linear-gradient(
-      to bottom,
-      oklch(from var(--btn-bg) calc(l + 0.03) c h),
-      var(--btn-bg) 50%,
-      oklch(from var(--btn-bg) calc(l - 0.03) c h)
-    );
   }
 
   .dark {
@@ -260,9 +183,16 @@
   * {
     @apply border-border;
   }
+  :root {
+    --gutter: clamp(0.5rem, 1.2vw, 0.875rem);
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background: var(--color-brand-peach);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    /* Bangers has one weight, so a synthetic bold would smear it. */
+    font-synthesis-weight: none;
   }
 
   /* Apply display font to all headings */
@@ -275,7 +205,7 @@
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);
     line-height: var(--line-height-tight);
-    letter-spacing: -0.02em;
+    letter-spacing: 0.025em;
   }
 
   /* Apply monospace to code elements */
@@ -287,9 +217,9 @@
   }
 }
 
-@utility animate-fade-in {
-  opacity: 0;
-  animation: fade-in 0.5s ease-in forwards;
+/* A very large text size must not push a long word out of its panel. */
+main {
+  overflow-wrap: break-word;
 }
 
 /* Anti-bot email obfuscation: render reversed address RTL while keeping
@@ -298,78 +228,357 @@
   unicode-bidi: bidi-override;
   direction: rtl;
   text-align: left;
+  white-space: nowrap;
 }
 
-.construction-grid::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+@layer components {
+  /* A comic page: a paper sheet, inked panels, and the paper showing through as gutters */
+  .comic-page {
+    display: grid;
+    gap: var(--gutter);
+    padding: var(--gutter);
+    border: 3px solid var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  .comic-page > * {
+    min-width: 0;
+  }
+
+  .panel {
+    position: relative;
+    border: 3px solid var(--color-ink);
+    background-color: var(--panel, var(--color-paper));
+  }
+
+  .speed-lines {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+      from 2deg at var(--focus, 50% 50%),
+      var(--ray, rgb(0 0 0 / 0.16)) 0 3deg,
+      transparent 3deg 9deg
+    );
+    mask-image: radial-gradient(circle at var(--focus, 50% 50%), transparent 22%, black 70%);
+  }
+
+  .balloon {
+    position: relative;
+    padding: 1.1rem 1.5rem;
+    border: 3px solid var(--color-ink);
+    border-radius: 2.25rem;
+    background: var(--balloon, white);
+    font-family: var(--font-lettering);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .balloon::before,
+  .balloon::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: var(--tail, 2.5rem);
+    width: 1.75rem;
+    height: 1.6rem;
+    background: var(--color-ink);
+    clip-path: var(--tail-shape, polygon(0 0, 100% 0, 0 100%));
+  }
+
+  .balloon::after {
+    top: calc(100% - 1px);
+    left: calc(var(--tail, 2.5rem) + var(--tail-ring, 3px));
+    width: calc(1.75rem - 8px);
+    height: calc(1.6rem - 8px);
+    background: var(--balloon, white);
+  }
+
+  /* Extruded title lettering */
+  .title-ink {
+    color: var(--title, var(--color-brand-orange));
+    font-family: var(--font-display);
+    letter-spacing: 0.025em;
+    line-height: var(--line-height-tight);
+    -webkit-text-stroke: 0.075em var(--color-ink);
+    paint-order: stroke fill;
+    text-shadow:
+      0.02em 0.02em 0 var(--color-ink),
+      0.04em 0.04em 0 var(--color-ink),
+      0.06em 0.06em 0 var(--color-ink),
+      0.08em 0.08em 0 var(--color-ink);
+  }
+}
+
+/* Point the tail of a balloon at the one who speaks: to the right, or up. */
+@utility tail-right {
+  --tail: calc(100% - 4.25rem);
+  --tail-ring: 5px;
+  --tail-shape: polygon(0 0, 100% 0, 100% 100%);
+}
+
+@utility tail-up {
+  --tail-shape: polygon(100% 0, 100% 100%, 0 100%);
+  &::before {
+    top: auto;
+    bottom: 100%;
+  }
+  &::after {
+    top: auto;
+    bottom: calc(100% - 1px);
+  }
+}
+
+/*
+  A panel with slanted sides. `slant` is the ink, and the one `slant-art` inside it is the picture.
+  The `cut-*` classes pull a side inwards. Give both sides of a separator the same lean.
+*/
+@utility slant {
+  --cut: polygon(
+    var(--cut-tl, 0px) var(--cut-tl-y, 0px),
+    calc(100% - var(--cut-tr, 0px)) var(--cut-tr-y, 0px),
+    calc(100% - var(--cut-br, 0px)) calc(100% - var(--cut-br-y, 0px)),
+    var(--cut-bl, 0px) calc(100% - var(--cut-bl-y, 0px))
+  );
+  --cut-art: polygon(
+    calc(var(--cut-tl, 0px) + var(--cut-ring, 0px)) calc(var(--cut-tl-y, 0px) + var(--cut-ring, 0px)),
+    calc(100% - var(--cut-tr, 0px) - var(--cut-ring, 0px)) calc(var(--cut-tr-y, 0px) + var(--cut-ring, 0px)),
+    calc(100% - var(--cut-br, 0px) - var(--cut-ring, 0px)) calc(100% - var(--cut-br-y, 0px) - var(--cut-ring, 0px)),
+    calc(var(--cut-bl, 0px) + var(--cut-ring, 0px)) calc(100% - var(--cut-bl-y, 0px) - var(--cut-ring, 0px))
+  );
+  padding: 3px;
+  background: var(--color-ink);
+  clip-path: var(--cut);
+  @media (forced-colors: active) {
+    background: CanvasText;
+  }
+  /* The clip hides an outline, so a wider ink edge shows the focus. It covers the art and moves nothing. */
+  &:focus-visible,
+  a:focus-visible & {
+    --cut-ring: 4px;
+    background: var(--color-brand-teal);
+    outline: none;
+    @media (forced-colors: active) {
+      background: Highlight;
+    }
+  }
+}
+
+@utility slant-art {
+  height: 100%;
+  background-color: var(--panel, var(--color-paper));
+  clip-path: var(--cut-art);
+}
+
+/* A caption box that stays clear of the slanted sides of its panel */
+@utility slant-caption {
+  --edge: 0.75rem;
+  /* A side that is cut at the top still leans in a little at the height of a tall caption. */
+  margin: 0 calc(var(--cut-br, 0px) + var(--cut-tr, 0px) * 0.35 + var(--edge))
+    calc(max(var(--cut-bl-y, 0px), var(--cut-br-y, 0px)) + var(--edge))
+    calc(var(--cut-bl, 0px) + var(--cut-tl, 0px) * 0.35 + var(--edge));
+}
+
+@utility cut-end-fwd {
+  --cut-br: var(--slant);
+}
+
+@utility cut-end-back {
+  --cut-tr: var(--slant);
+}
+
+@utility cut-start-fwd {
+  --cut-tl: var(--slant);
+  margin-left: calc(var(--slant) * -1);
+}
+
+@utility cut-start-back {
+  --cut-bl: var(--slant);
+  margin-left: calc(var(--slant) * -1);
+}
+
+@utility cut-bottom-rise {
+  --cut-br-y: var(--tilt);
+}
+
+@utility cut-bottom-fall {
+  --cut-bl-y: var(--tilt);
+}
+
+@utility cut-top-rise {
+  --cut-tl-y: var(--tilt);
+  margin-top: calc(var(--tilt) * -1);
+}
+
+@utility cut-top-fall {
+  --cut-tr-y: var(--tilt);
+  margin-top: calc(var(--tilt) * -1);
+}
+
+/* Rows of shrinking ink dots that rise from the lower edge */
+@utility halftone-rise {
+  --dot: rgb(0 0 0 / 0.2);
   background-image:
-    linear-gradient(rgb(15 23 42 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(15 23 42 / 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(black, transparent 80%);
+    radial-gradient(circle, var(--dot) 8px, transparent 8.6px),
+    radial-gradient(circle, var(--dot) 7.4px, transparent 8px),
+    radial-gradient(circle, var(--dot) 6.6px, transparent 7.2px),
+    radial-gradient(circle, var(--dot) 5.8px, transparent 6.4px),
+    radial-gradient(circle, var(--dot) 5px, transparent 5.6px),
+    radial-gradient(circle, var(--dot) 4.2px, transparent 4.8px),
+    radial-gradient(circle, var(--dot) 3.4px, transparent 4px),
+    radial-gradient(circle, var(--dot) 2.6px, transparent 3.2px),
+    radial-gradient(circle, var(--dot) 1.8px, transparent 2.4px),
+    radial-gradient(circle, var(--dot) 1.1px, transparent 1.7px);
+  background-repeat: repeat-x;
+  background-size: 18px 18px;
+  background-position:
+    0 calc(100% + 6px),
+    9px calc(100% - 3px),
+    0 calc(100% - 12px),
+    9px calc(100% - 21px),
+    0 calc(100% - 30px),
+    9px calc(100% - 39px),
+    0 calc(100% - 48px),
+    9px calc(100% - 57px),
+    0 calc(100% - 66px),
+    9px calc(100% - 75px);
 }
 
-.profile-plate {
-  position: relative;
-  padding: 1.25rem;
-  border: 2px solid var(--color-slate-800);
-  background: var(--color-orange-100);
-  box-shadow:
-    var(--shadow-brick),
-    8px 8px 0 var(--color-slate-800);
+/* Flat ink screen */
+@utility halftone-flat {
+  background-image: radial-gradient(circle, var(--dot, rgb(0 0 0 / 0.14)) 28%, transparent 31%);
+  background-size: 9px 9px;
 }
 
-.profile-plate::after {
-  content: '';
-  position: absolute;
-  right: -1.25rem;
-  bottom: -0.75rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 2px solid var(--color-slate-800);
-  background: var(--color-teal-200);
-  box-shadow:
-    var(--shadow-brick),
-    4px 4px 0 var(--color-slate-800);
+/* Narration box, seated in the corner of its panel */
+@utility caption-box {
+  border: 3px solid var(--color-ink);
+  background-color: var(--color-caption);
+  color: var(--color-ink);
+  font-family: var(--font-lettering);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.profile-studs {
-  position: absolute;
-  inset: -0.625rem 1rem auto;
-  display: flex;
-  justify-content: space-between;
+@utility lettering {
+  font-family: var(--font-lettering);
+  font-weight: 700;
 }
 
-.profile-studs span {
-  width: 1.25rem;
-  height: 0.625rem;
-  border: 2px solid var(--color-slate-800);
-  border-bottom: 0;
-  background: var(--color-orange-100);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.65);
+/* Ink dots that swell down the page, drawn once by the browser */
+@utility comic-backdrop {
+  background:
+    url('../assets/halftone.svg') repeat-x 0 0 / auto 100%,
+    linear-gradient(to bottom, var(--color-brand-mint), var(--color-brand-peach) 55%, var(--color-brand-aqua));
 }
 
-.profile-name {
-  position: relative;
-  isolation: isolate;
-  padding-bottom: 0.25em;
+@keyframes burst-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -30deg;
+  }
 }
 
-.profile-name::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 8% 0.05em;
-  height: 0.4em;
-  background: var(--color-orange-50);
-  clip-path: polygon(0 30%, 6% 30%, 6% 0, 94% 0, 94% 30%, 100% 30%, 100% 100%, 0 100%);
+@keyframes hero-in {
+  from {
+    translate: 0 3rem;
+  }
+}
+
+@keyframes balloon-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+/* Panels stay visible throughout, so a page that never scrolls still shows them */
+@keyframes panel-in {
+  from {
+    translate: 0 2.5rem;
+    scale: 0.97;
+    rotate: 0.4deg;
+  }
+}
+
+@keyframes tiptoe {
+  from {
+    translate: -45% 0;
+  }
+}
+
+@keyframes lurk {
+  from {
+    translate: 0 70%;
+  }
+}
+
+@keyframes munch {
+  50% {
+    translate: 0 4px;
+    rotate: 1deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html:not([data-soft-nav]) .burst-in {
+    animation: burst-in 460ms cubic-bezier(0.2, 1.4, 0.4, 1) 160ms both;
+  }
+
+  html:not([data-soft-nav]) .hero-in {
+    animation: hero-in 420ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  }
+
+  html:not([data-soft-nav]) .balloon-in {
+    transform-origin: 80% 120%;
+    animation: balloon-in 320ms cubic-bezier(0.2, 1.6, 0.4, 1) 520ms both;
+  }
+
+  .munch {
+    animation: munch 700ms steps(2) 6;
+  }
+
+  .cover-zoom {
+    transition: scale 320ms var(--ease-press);
+  }
+
+  a:hover .cover-zoom {
+    scale: 1.04;
+  }
+
+  /*
+    The scroll position drives these, so they cost nothing while the page is still.
+    Clip the panels around them with `overflow-clip`: `overflow-hidden` makes a panel the scroller that they follow.
+  */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: panel-in var(--ease-press) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(40%, 14rem);
+    }
+
+    .tiptoe,
+    .lurk {
+      animation: tiptoe steps(12) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .lurk {
+      animation-name: lurk;
+      animation-timing-function: var(--ease-press);
+    }
+  }
 }
 
 /* Shiki code block styles */
 .shiki-code-block {
-  border-radius: 0.375rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
   overflow-x: auto;
   padding: 1rem;
   margin: 1rem 0;
@@ -409,122 +618,158 @@
 
 /* Design System Consistency - Semantic utility classes for common patterns */
 
-@utility brutalist-button-primary {
-  --btn-bg: var(--color-brand-primary);
-  border: 2px solid var(--color-black);
-  color: var(--color-text-primary);
-  background-color: var(--btn-bg);
-  background-image: var(--btn-sheen);
-  box-shadow: var(--shadow-brick), var(--shadow-brutal-md);
+@utility comic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 3px solid var(--color-ink);
+  color: var(--color-ink);
+  background-color: var(--btn-bg, white);
+  box-shadow: var(--shadow-ink-md);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
   transition:
     translate 140ms var(--ease-press),
     box-shadow 140ms var(--ease-press),
     background-color 100ms,
     color 100ms;
-  text-decoration: none;
-  cursor: pointer;
 }
 
-@utility brutalist-button-secondary {
-  --btn-bg: var(--color-brand-light);
-  border: 2px solid var(--color-black);
-  color: var(--color-text-primary);
-  background-color: var(--btn-bg);
-  background-image: var(--btn-sheen);
-  box-shadow: var(--shadow-brick), var(--shadow-brutal-md);
+/* The one main action of a view */
+@utility comic-button-main {
+  --btn-bg: var(--color-brand-mint);
+}
+
+@utility comic-button-md {
+  height: 2.75rem;
+  padding-inline: 1rem;
+  font-size: 1.125rem;
+}
+
+@utility comic-button-lg {
+  min-height: 3.5rem;
+  padding-inline: 1.75rem;
+  font-size: 1.375rem;
+}
+
+/* A popover opens in the top layer, so its place is measured from the page: below the header button. */
+@utility site-menu {
+  position: absolute;
+  inset: 4.25rem clamp(0.75rem, 3vw, 2rem) auto auto;
+  @media (width >= --theme(--breakpoint-sm)) {
+    top: 4.75rem;
+  }
+}
+
+@utility comic-card {
+  border: 3px solid var(--color-ink);
+  background-color: white;
   transition:
-    translate 140ms var(--ease-press),
-    box-shadow 140ms var(--ease-press),
     background-color 100ms,
-    color 100ms;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-@utility brutalist-button-ghost {
-  --btn-bg: transparent;
-  border: 2px solid var(--color-black);
-  color: var(--color-text-primary);
-  background-color: var(--btn-bg);
-  background-image: var(--btn-sheen);
-  box-shadow: var(--shadow-brutal-md);
-  transition:
     translate 140ms var(--ease-press),
-    box-shadow 140ms var(--ease-press),
-    background-color 100ms,
-    color 100ms;
+    box-shadow 140ms var(--ease-press);
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
+  font-family: var(--font-lettering);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
   text-decoration: none;
-  cursor: pointer;
+  white-space: nowrap;
 }
 
-@utility brutalist-card {
-  border: 2px solid var(--color-black);
+/* Text links inside running copy */
+@utility comic-link {
+  color: var(--color-brand-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  &:hover {
+    background-color: var(--color-brand-peach);
+    color: var(--color-ink);
+  }
+}
+
+@utility comic-copy {
+  line-height: 1.65;
+  & > * + * {
+    margin-top: 0.75rem;
+  }
+  & a {
+    color: var(--color-brand-teal);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  & a:hover {
+    background-color: var(--color-brand-peach);
+    color: var(--color-ink);
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & li + li {
+    margin-top: 0.5rem;
+  }
+}
+
+@utility comic-input {
+  border: 3px solid var(--color-ink);
   background-color: white;
-  box-shadow: var(--shadow-brutal-md);
-  transition: all 100ms;
-}
-
-@utility brutalist-card-hover {
-  border: 2px solid var(--color-black);
-  background-color: white;
-  box-shadow: var(--shadow-brutal-md);
-  transition: all 100ms;
-}
-
-@utility brutalist-input {
-  border: 2px solid var(--color-black);
-  background-color: white;
-  box-shadow: var(--shadow-brutal-md);
-  transition: all 100ms;
-}
-
-@utility brutalist-transition {
-  transition: all 100ms;
+  font-family: var(--font-lettering);
+  font-weight: 700;
 }
 
 /* Additional styles for pseudo-classes */
-.brutalist-button-primary:hover:not(:disabled),
-.brutalist-button-secondary:hover:not(:disabled),
-.brutalist-button-ghost:hover:not(:disabled) {
-  --btn-bg: var(--color-orange-100);
-  box-shadow: var(--shadow-brick), var(--shadow-brutal-lg);
+.comic-button:hover:not(:disabled) {
+  --btn-bg: var(--color-brand-peach);
+  box-shadow: var(--shadow-ink-lg);
   translate: -2px -2px;
 }
 
-.brutalist-button-primary:focus-visible,
-.brutalist-button-secondary:focus-visible,
-.brutalist-button-ghost:focus-visible,
-.brutalist-input:focus-visible,
-.brutalist-focus:focus-visible {
-  outline: 3px solid var(--color-slate-800);
-  outline-offset: 4px;
+.comic-card:hover {
+  background-color: var(--color-brand-peach);
+  box-shadow: var(--shadow-ink-md);
+  translate: -2px -2px;
 }
 
-.brutalist-button-primary:disabled,
-.brutalist-button-secondary:disabled,
-.brutalist-button-ghost:disabled,
-.brutalist-input:disabled {
+.comic-button:focus-visible,
+.comic-input:focus-visible,
+.comic-focus:focus-visible {
+  outline: 3px solid var(--color-brand-teal);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+
+.comic-focus-inset:focus-visible {
+  outline: 4px solid var(--color-brand-teal);
+  outline-offset: -4px;
+}
+
+.comic-button:disabled,
+.comic-input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.brutalist-button-primary:active:not(:disabled),
-.brutalist-button-secondary:active:not(:disabled),
-.brutalist-button-ghost:active:not(:disabled) {
-  --btn-bg: var(--color-black);
+.comic-button:active:not(:disabled) {
+  --btn-bg: var(--color-ink);
   color: white;
   box-shadow: none;
   translate: 4px 4px;
   transition-duration: 60ms;
-}
-
-.brutalist-card-hover:hover {
-  background-color: var(--color-orange-100);
-  box-shadow: var(--shadow-brutal-lg);
-}
-
-.brutalist-input:hover:not(:disabled) {
-  background-color: var(--color-orange-100);
 }
 
 /* Typography Utility Classes */
@@ -532,7 +777,7 @@
   font-family: var(--font-display);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 @utility text-display-xl {
@@ -540,7 +785,7 @@
   font-size: var(--font-size-display-xl);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 @utility text-display-lg {
@@ -548,7 +793,7 @@
   font-size: var(--font-size-display-lg);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 @utility text-display-md {
@@ -556,7 +801,7 @@
   font-size: var(--font-size-display-md);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 @utility text-display-sm {
@@ -564,7 +809,7 @@
   font-size: var(--font-size-display-sm);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.025em;
 }
 
 /* Design System Consistency - Note: In Tailwind v4, @apply with custom classes in @layer components doesn't work.
@@ -580,47 +825,28 @@ article[data-morph] {
   view-transition-name: post-card;
 }
 
-article[data-morph] [data-post-cover] {
-  view-transition-name: post-cover;
-}
-
-::view-transition-group(post-card),
-::view-transition-group(post-cover) {
+::view-transition-group(post-card) {
   animation-duration: 420ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-::view-transition-old(post-cover),
-::view-transition-new(post-cover) {
-  height: 100%;
-  object-fit: cover;
+@keyframes post-morph-panel {
+  from {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 3px transparent;
+  }
 }
 
-::view-transition-image-pair(post-cover) {
-  overflow: clip;
-}
-
-html:has(article[data-post])::view-transition-old(post-cover),
-html:not(:has(article[data-post]))::view-transition-new(post-cover) {
-  animation: none;
-  opacity: 0;
-}
-
-html:has(article[data-post])::view-transition-new(post-cover),
-html:not(:has(article[data-post]))::view-transition-old(post-cover) {
-  animation: none;
-  opacity: 1;
-}
-
-::view-transition-group(post-card) {
-  background: var(--color-white, #fff);
-  box-shadow:
-    inset 0 0 0 2px #000,
-    var(--shadow-brutal-lg);
-}
-
+/* The full panel fades in and out, because a card on a list has slanted sides. */
 ::view-transition-image-pair(post-card) {
   overflow: clip;
+  background-color: var(--color-paper);
+  box-shadow: inset 0 0 0 3px var(--color-ink);
+  animation: 160ms ease-out both post-morph-panel;
+}
+
+html:not(:has(article[data-post]))::view-transition-image-pair(post-card) {
+  animation: 160ms ease-in 260ms both post-morph-panel reverse;
 }
 
 ::view-transition-old(post-card),
@@ -630,12 +856,13 @@ html:not(:has(article[data-post]))::view-transition-old(post-cover) {
   object-position: left top;
 }
 
+/* The card and the article cross over, so the panel is never blank. */
 ::view-transition-old(post-card) {
-  animation: 120ms ease-out both post-morph-fade reverse;
+  animation: 240ms linear 60ms both post-morph-fade reverse;
 }
 
 ::view-transition-new(post-card) {
-  animation: 240ms ease-in 180ms both post-morph-fade;
+  animation: 240ms linear 60ms both post-morph-fade;
 }
 
 @keyframes card-in {
@@ -654,22 +881,22 @@ html:not(:has(article[data-post]))::view-transition-old(post-cover) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brutalist-button-primary,
-  .brutalist-button-secondary,
-  .brutalist-button-ghost {
+  .comic-button,
+  .comic-card {
     translate: none !important;
   }
 }
 
-html[data-soft-nav] .animate-fade-in {
-  opacity: 1;
-  animation: none;
-}
-
 :root {
-  --curtain-color: var(--color-brand-primary);
+  --curtain-color: var(--color-brand-orange);
   --curtain-cover: 240ms;
   --curtain-reveal: 320ms;
+  --slant: 2.25rem;
+  --tilt: 1.25rem;
+  @media (width >= 64rem) {
+    --slant: 3.75rem;
+    --tilt: 2.25rem;
+  }
 }
 
 #page-curtain {
@@ -701,9 +928,14 @@ html[data-soft-nav] .animate-fade-in {
 
 #page-curtain > span {
   flex: 1;
-  margin-inline: -3px;
-  border-inline: 3px solid var(--color-black);
-  background: var(--curtain-color);
+  margin-inline: -12%;
+  border: 3px solid var(--color-ink);
+  transform: skewX(-24deg);
+  background: radial-gradient(circle, rgb(0 0 0 / 0.22) 30%, transparent 33%) 0 0 / 12px 12px var(--curtain-color);
+}
+
+#page-curtain > span:nth-child(even) {
+  --curtain-color: var(--color-brand-teal);
 }
 
 #page-curtain[data-state='covering'] > span {
@@ -714,19 +946,42 @@ html[data-soft-nav] .animate-fade-in {
   animation: curtain-reveal var(--curtain-reveal) cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
-#page-curtain::after {
-  content: '';
+/* The caption that joins two comic panels */
+#page-curtain::before {
+  content: 'Meanwhile…';
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -26px;
-  opacity: 0;
+  z-index: 1;
+  padding: 0.5rem 1.25rem;
+  border: 3px solid var(--color-ink);
+  background: var(--color-caption);
+  box-shadow: var(--shadow-ink-lg);
+  color: var(--color-ink);
+  font-family: var(--font-lettering);
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 700;
+  translate: -50% -50%;
+  rotate: -3deg;
 }
 
-#page-curtain[data-state='covered']::after {
-  animation: curtain-wait 720ms step-end 240ms infinite;
+#page-curtain[data-direction='back']::before {
+  content: 'Previously…';
+}
+
+#page-curtain[data-state='covering']::before {
+  animation: caption-pop 160ms cubic-bezier(0.2, 1.6, 0.4, 1) 120ms both;
+}
+
+#page-curtain[data-state='revealing']::before {
+  animation: caption-pop 120ms ease-in 80ms both reverse;
+}
+
+@keyframes caption-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
 }
 
 @keyframes curtain-cover {
@@ -738,30 +993,6 @@ html[data-soft-nav] .animate-fade-in {
 @keyframes curtain-reveal {
   to {
     translate: var(--curtain-exit) 0;
-  }
-}
-
-@keyframes curtain-wait {
-  0% {
-    opacity: 1;
-    background: var(--color-black);
-    box-shadow:
-      20px 0 rgb(0 0 0 / 0.2),
-      40px 0 rgb(0 0 0 / 0.2);
-  }
-  33% {
-    opacity: 1;
-    background: rgb(0 0 0 / 0.2);
-    box-shadow:
-      20px 0 var(--color-black),
-      40px 0 rgb(0 0 0 / 0.2);
-  }
-  67% {
-    opacity: 1;
-    background: rgb(0 0 0 / 0.2);
-    box-shadow:
-      20px 0 rgb(0 0 0 / 0.2),
-      40px 0 var(--color-black);
   }
 }
 

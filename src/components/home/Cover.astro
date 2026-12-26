@@ -1,0 +1,76 @@
+---
+import BookButton from '@/components/comic/BookButton.astro';
+import { Burst } from '@/components/comic/burst';
+---
+
+<section
+  aria-label='Introduction'
+  class='slant cut-bottom-fall lg:col-span-12'
+>
+  <div class='slant-art halftone-rise relative overflow-clip [--focus:50%_60%] [--panel:var(--color-brand-orange)] lg:[--focus:74%_60%]'>
+  <div class='speed-lines' aria-hidden='true'></div>
+  <div class='relative px-5 sm:px-8'>
+    <p class='caption-box -mt-[3px] -ml-[calc(1.25rem+3px)] inline-block px-3 py-1.5 text-sm sm:-ml-[calc(2rem+3px)] sm:text-base'>
+      mrugesh.dev
+    </p>
+    <h1 class='title-ink text-display-xl mt-6 text-center leading-[0.95] [--title:var(--color-paper)]'>Mrugesh Mohapatra</h1>
+
+    <div class='grid grid-cols-1 items-end lg:grid-cols-[1.1fr_1fr] lg:gap-8'>
+      <div class='relative z-10 order-2 flex flex-col items-start gap-5 pb-14 lg:order-1 lg:self-center lg:pb-16'>
+        <div class='caption-box w-full px-4 py-3 sm:w-auto'>
+          <p class='text-[clamp(1.125rem,5vw,2.25rem)] leading-tight text-ink'>dad • dev//ops • open-source</p>
+          <p class='mt-1 text-base sm:text-lg'>
+            Principal Maintainer — Open Source & Infra,{' '}
+            <a
+              href='https://www.freecodecamp.org/news/team#:~:text=around%20the%20world.-,Mrugesh%20Mohapatra,-from%20Bengaluru%2C%20India'
+              class='comic-link'>freeCodeCamp.org</a>
+          </p>
+        </div>
+        <p class='lettering text-lg text-ink sm:text-xl'>
+          Let’s talk! Code, life, career, travel, coffee, whatever.
+        </p>
+        <div class='flex w-full flex-col gap-4 sm:flex-row'>
+          <BookButton />
+          <a class='comic-button comic-button-lg' href='/blog'>Read the blog</a>
+        </div>
+      </div>
+
+      <div class='relative order-1 mx-auto mt-4 w-full max-w-76 pt-14 sm:max-w-96 sm:pt-10 lg:order-2 lg:mt-0 lg:max-w-112'>
+        <Burst className='burst-in absolute -inset-x-[12%] top-[10%] text-brand-aqua' spikes={18} depth={78} />
+        <button
+          type='button'
+          data-pronounce='/audio/mrugesh-pronunciation.mp3'
+          aria-label='Namaste! I am Mrugesh. Play the pronunciation of my name.'
+          class='balloon tail-right balloon-in comic-focus absolute top-2 -left-3 z-10 flex cursor-pointer items-center gap-2 px-4 py-2 text-base transition-colors duration-100 hover:[--balloon:var(--color-brand-mint)] max-[22rem]:gap-1 max-[22rem]:px-3 max-[22rem]:text-sm sm:-left-24 sm:px-5 lg:-left-32 sm:py-2.5 sm:text-lg'
+        >
+          <span>Namaste! I am <span class='whitespace-nowrap'>/ˈm.ruː.geɪ.ʃ/</span></span>
+          <svg viewBox='0 0 24 24' class='h-5 w-5 shrink-0' fill='none' stroke='currentColor' stroke-width='2.5' aria-hidden='true'>
+            <path d='M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13' stroke-linejoin='round' stroke-linecap='round'></path>
+          </svg>
+        </button>
+        <picture>
+          <source
+            type='image/avif'
+            srcset='/images/hero/hero-450.avif 450w, /images/hero/hero-640.avif 640w, /images/hero/hero-900.avif 900w'
+            sizes='(min-width: 64rem) 28rem, (min-width: 40rem) 24rem, 19rem'
+          />
+          <img
+            src='/images/hero/hero-900.webp'
+            srcset='/images/hero/hero-450.webp 450w, /images/hero/hero-640.webp 640w, /images/hero/hero-900.webp 900w'
+            sizes='(min-width: 64rem) 28rem, (min-width: 40rem) 24rem, 19rem'
+            alt='Mrugesh drawn as a superhero with glasses, a beard, a teal suit, and an orange cape'
+            width='900'
+            height='1125'
+            fetchpriority='high'
+            class='hero-in relative block h-auto w-full'
+          />
+        </picture>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<script>
+  import { installPronunciation } from '@/lib/pronunciation';
+  installPronunciation(document);
+</script>

@@ -48,6 +48,57 @@ test.describe('Prerendered pages', () => {
   });
 });
 
+test.describe('About and Uses', () => {
+  test('the legal details open on demand and the email stays in view', async ({ page }) => {
+    await page.goto('/about');
+    const details = page.getByText('Udyam Registration Number');
+    await expect(details).toBeHidden();
+    await expect(page.getByRole('region', { name: 'Say hello' }).locator('.email-rtl')).toBeVisible();
+    await page.getByRole('heading', { name: 'Business and legal details' }).click();
+    await expect(details).toBeVisible();
+  });
+
+  test('no part of the uses page is wider than the screen', async ({ page }) => {
+    for (const width of [320, 375, 640, 768, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/uses');
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(extra, `at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test('every address inside the uses page keeps working', async ({ page }) => {
+    await page.goto('/uses');
+    for (const id of [
+      'apple-macbook-pro-14-inch-2021',
+      'audio-video-setup',
+      'browser-extensions',
+      'dell-xps-15-9500-2020',
+      'deskpi-super6c-2022',
+      'development-environment',
+      'development-tools',
+      'display-peripherals',
+      'entertainment-media',
+      'file-management-backup',
+      'hardware',
+      'keychron-q1-v2-ansi-with-knob',
+      'macos-system-tools',
+      'mobile-wearable-devices',
+      'operating-systems',
+      'philosophy',
+      'productivity-communication',
+      'security-power',
+      'security-privacy',
+      'setup-philosophy',
+      'software',
+      'terminal-shell',
+      'workspace-lighting'
+    ]) {
+      await expect(page.locator(`#${id}`), id).toHaveCount(1);
+    }
+  });
+});
+
 test.describe('404 Page', () => {
   test('shows 404 for invalid routes', async ({ page }) => {
     const response = await page.goto('/this-page-does-not-exist-12345');

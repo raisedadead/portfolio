@@ -4,9 +4,10 @@ export const prerender = false;
 import { getCollection } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
 import BlogSearch from '@/components/blog/BlogSearch';
-import BentoGrid from '@/components/blog/BentoGrid';
-import { Social } from '@/components/social';
+import PostGrid from '@/components/blog/PostGrid';
+import PageTitle from '@/components/comic/PageTitle.astro';
 import { getTagBySlug, filterPostsByTag } from '@/lib/blog-utils';
+import { toJsonLd } from '@/lib/structured-data';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 import type { LightweightPost } from '@/types/blog';
@@ -34,6 +35,7 @@ const sortedPosts = posts.sort(
 // SEO metadata
 const pageTitle = `${tag.name} Posts`;
 const pageDescription = `Browse all blog posts tagged with ${tag.name}`;
+const cover = sortedPosts[0]?.data.coverImage;
 const canonicalURL = new URL(`/blog/tags/${tag.slug}`, Astro.site).toString();
 
 // Structured data for tag page
@@ -48,7 +50,7 @@ const structuredData = {
     '@type': 'BlogPosting',
     headline: post.data.title,
     datePublished: post.data.publishedAt,
-    url: new URL(`/blog/${post.data.slug}`, Astro.site).toString()
+    url: post.data.externalUrl ?? new URL(`/blog/${post.data.slug}`, Astro.site).toString()
   }))
 };
 ---
@@ -57,55 +59,39 @@ const structuredData = {
   pageTitle={pageTitle}
   pageDescription={pageDescription}
   pageUrl={canonicalURL}
-  pageImage={posts[0]?.data.coverImage?.url}
+  pageImage={cover?.url}
+  pageImageAlt={cover && (cover.alt || sortedPosts[0].data.title)}
+  nextIssue='asleep'
 >
-  <script type='application/ld+json' is:inline set:html={JSON.stringify(structuredData)} />
-  <section class='mb-2'>
-    <div class='prose prose-lg prose-slate max-w-none'>
-      <h1 class='py-4 text-center text-display-md text-slate-800'>
-        Posts tagged with "{tag.name}"
-      </h1>
-    </div>
-  </section>
-
-  <section class='mb-12'>
-    <div class='mb-6 text-center'>
-      <p class='text-base sm:text-lg text-slate-700'>
-        {sortedPosts.length}
-        {sortedPosts.length === 1 ? 'post' : 'posts'} found
-      </p>
-    </div>
-
+  <script type='application/ld+json' is:inline set:html={toJsonLd(structuredData)} />
+  <PageTitle
+    title={`#${tag.slug}`}
+    caption={`${sortedPosts.length} ${sortedPosts.length === 1 ? 'post' : 'posts'}`}
+    tone='mint'
+  />
+  <section>
     {
       sortedPosts.length === 0 ? (
-        <div class='mx-auto max-w-md rounded-lg border-2 border-dashed border-slate-300 p-12 text-center'>
-          <p class='text-base text-slate-700 sm:text-lg'>No posts found with this tag.</p>
+        <div class='panel p-12 text-center'>
+          <p class='text-base text-ink-soft sm:text-lg'>No posts found with this tag.</p>
         </div>
       ) : (
         <>
           <BlogSearch posts={allPosts} client:idle />
 
-          <BentoGrid posts={sortedPosts} initialCount={6} postsPerLoad={3} client:visible />
+          <PostGrid posts={sortedPosts} initialCount={6} postsPerLoad={3} hasFilter={false} client:visible />
 
-          {/* View All Tags Button */}
-          <div class='flex justify-center py-8'>
+          <div class='flex justify-center py-6'>
             <a
               href='/blog/tags'
-              class='brutalist-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-sm font-bold sm:text-base md:text-lg'
-              aria-label='View all tags'
+              class='comic-button comic-button-lg'
             >
               <span aria-hidden='true'>←</span>
-              <span>View all tags</span>
+              <span>All topics</span>
             </a>
           </div>
         </>
       )
     }
-  </section>
-  <section class='pt-4 pb-8'>
-    <div class='prose prose-lg prose-slate mx-auto mt-12 max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
-    </div>
   </section>
 </MainLayout>

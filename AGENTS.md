@@ -9,8 +9,10 @@ This file holds the durable rules for this project. Before you work on a topic, 
 - Follow the existing directory structure. Store an asset with similar assets.
 - Do not add output folders, galleries, reports, or duplicate guides unless the operator asks.
 - Remove temporary work after use.
-- When you polish the site, keep the portrait, typography, and palette.
-- Keep block details subtle in the interface and more expressive in article covers.
+- The site is a comic book: inked panels, halftone dots, and a story where a superhero fights bugs and vulnerabilities.
+- When you polish the site, keep the superhero, the comic lettering, and the brand palette of orange, peach, teal, and mint.
+- Reuse the shared panels, cards, buttons, and chips in `src/components/comic/` and `src/styles/global.css`. Use the mint button only for the main action of a view.
+- Load art, sound, and third-party scripts only when the visitor needs them.
 
 ## Topic guides
 

@@ -1,24 +1,27 @@
 ---
 import { getCollection } from 'astro:content';
 import LatestPosts from '@/components/blog/LatestPosts.astro';
-import { Profile } from '@/components/layout/profile';
-import { Social } from '@/components/social';
+import Arsenal from '@/components/home/Arsenal.astro';
+import Cover from '@/components/home/Cover.astro';
+import Meanwhile from '@/components/home/Meanwhile.astro';
 import MainLayout from '@/layouts/main-layout.astro';
+import { visitorOfDay } from '@/lib/cast';
 import { getPublishedPosts } from '@/lib/published-posts';
+import { siteData, toJsonLd } from '@/lib/structured-data';
 import { mergeAndSortPosts, normalizeFreeCodeCampPosts } from '@/lib/freecodecamp-utils';
 
 const localPosts = await getPublishedPosts();
 const freecodecampPosts = await getCollection('freecodecamp');
 const posts = mergeAndSortPosts(localPosts, normalizeFreeCodeCampPosts(freecodecampPosts));
+const visitor = visitorOfDay(new Date());
 ---
 
-<MainLayout variant='main' showHomeButton={false}>
-  <section class='mb-12'>
-    <Profile client:visible />
-    {posts.length > 0 && <LatestPosts posts={posts.slice(0, 3)} total={posts.length} />}
-    <div class='prose prose-lg prose-slate mx-auto max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
-    </div>
-  </section>
+<MainLayout variant='main' showHomeButton={false} nextIssue='home'>
+  <script type='application/ld+json' is:inline slot='head' set:html={toJsonLd(siteData())} />
+  <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-12'>
+    <Cover />
+    {posts.length > 0 && <LatestPosts posts={posts.slice(0, 4)} total={posts.length} visitor={visitor} />}
+    <Meanwhile />
+    <Arsenal />
+  </div>
 </MainLayout>

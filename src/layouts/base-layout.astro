@@ -9,6 +9,9 @@ export interface Props {
   pageDescription?: string;
   pageUrl?: string;
   pageImage?: string;
+  pageImageAlt?: string;
+  /** Set on a blog post, so that shares show it as an article. */
+  publishedAt?: Date;
   setCanonicalBlogBaseURL?: boolean;
   blogSlug?: string;
   showHomeButton?: boolean;
@@ -19,6 +22,8 @@ const {
   pageDescription,
   pageUrl,
   pageImage,
+  pageImageAlt,
+  publishedAt,
   setCanonicalBlogBaseURL,
   blogSlug,
 } = Astro.props;
@@ -27,7 +32,7 @@ const defaultTitle = "Mrugesh Mohapatra";
 const defaultDescription =
   "Namaste! I am a technologist based out of Bengaluru, India. I am passionate about Aviation, Open Source, Education for All, and Site Reliability Engineering.";
 const defaultUrl = "https://mrugesh.dev";
-const defaultImage = "https://mrugesh.dev/images/og-image.webp";
+const defaultImage = "https://mrugesh.dev/images/og/home.jpg";
 const blogBaseUrl = "https://mrugesh.dev/blog";
 
 const getCanonicalUrl = (): string => {
@@ -63,6 +68,10 @@ const canonicalUrl = getCanonicalUrl();
 const title = pageTitle ? `${pageTitle} • Mrugesh Mohapatra` : defaultTitle;
 const description = pageDescription || defaultDescription;
 const image = new URL(pageImage || defaultImage, defaultUrl).toString();
+const imageAlt =
+  pageImageAlt || "Mrugesh Mohapatra drawn as a comic-book superhero";
+// The share cards of the site have a fixed size. The size of an article cover varies.
+const isShareCard = image.includes("/images/og/");
 ---
 
 <!doctype html>
@@ -79,11 +88,28 @@ const image = new URL(pageImage || defaultImage, defaultUrl).toString();
     <meta name="author" content="Mrugesh Mohapatra" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={publishedAt ? "article" : "website"} />
+    {
+      publishedAt && (
+        <meta
+          property="article:published_time"
+          content={publishedAt.toISOString()}
+        />
+      )
+    }
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {
+      isShareCard && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )
+    }
     <meta property="og:site_name" content="Mrugesh Mohapatra" />
 
     <!-- Twitter -->
@@ -92,22 +118,27 @@ const image = new URL(pageImage || defaultImage, defaultUrl).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="twitter:creator" content="@raisedadead" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!--
       Astro Fonts API: each <Font> emits the @font-face rules for its
       family from `fonts: [...]` in astro.config.mjs. Only the Latin
-      files of the two text fonts are preloaded.
+      files of the three text fonts are preloaded.
     -->
-    <Font cssVariable="--font-inter" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-bangers" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-comic-neue" preload={[{ subset: "latin" }]} />
     <Font cssVariable="--font-space-grotesk" preload={[{ subset: "latin" }]} />
     <Font cssVariable="--font-jetbrains-mono" />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#32ded4" />
+    <meta name="theme-color" content="#5ee9b5" />
 
     <meta name="generator" content={Astro.generator} />
     <ClientRouter />

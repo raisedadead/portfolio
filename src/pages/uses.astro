@@ -1,1233 +1,535 @@
 ---
 export const prerender = true;
-import { CustomLink as Link } from '@/components/custom-link';
-import { ExpandableSection as ES } from '@/components/expandable-section';
-import { Social } from '@/components/social';
+import StoryArt from '@/components/comic/StoryArt.astro';
 import MainLayout from '@/layouts/main-layout.astro';
-
-const sections = [
-  { id: 'hardware', label: 'Hardware' },
-  { id: 'software', label: 'Software' },
-  { id: 'philosophy', label: 'Philosophy' }
-];
 ---
 
-<MainLayout pageTitle='Uses' variant='main'>
-  <section class='mb-2'>
-    <div class='prose prose-lg prose-slate max-w-none'>
-      <h1 class='py-4 text-center text-display-md text-slate-800'>Everyday Carry</h1>
+<MainLayout
+  pageTitle='Uses'
+  pageDescription='A MacBook Pro, one quiet keyboard, a Raspberry Pi that runs the house, and the software and AI agents I use every day.'
+  pageImage='/images/og/uses.jpg'
+  pageImageAlt='The superhero of mrugesh.dev yawns at the desk in slippers, tea in hand'
+  variant='main'
+  nextIssue='uses'
+>
+  <header id='hardware' class='slant cut-bottom-fall'>
+    <div class='slant-art relative overflow-clip px-5 pt-8 [--panel:var(--color-brand-peach)] sm:px-8 lg:min-h-152 lg:pt-12 xl:min-h-164'>
+      <div class='absolute right-[12%] bottom-0 -z-10 hidden aspect-square w-[46%] translate-y-1/4 rounded-full bg-paper lg:block' aria-hidden='true'></div>
+      <h1 class='title-ink text-display-xl leading-[0.92] [--title:var(--color-paper)]'>Everyday <br class='xl:hidden' />carry</h1>
+      <p id='apple-macbook-pro-14-inch-2021' class='gear-note lettering mt-6 max-w-sm text-xl sm:text-2xl'>
+        My work and my own projects run on one{' '}
+        <a href='https://support.apple.com/en-us/111902'>14-inch MacBook Pro</a>. 2021, M1 Pro, 32GB, 1TB,{' '}
+        <a href='https://www.apple.com/macos/'>macOS</a>.
+      </p>
+      <StoryArt name='morning' eager class='mt-6 -mr-24 h-auto w-[calc(100%+4rem)] max-w-none lg:absolute lg:right-6 lg:bottom-8 lg:mt-0 lg:mr-0 lg:w-[56%] xl:w-[64%]' />
+      <div class='grid gap-4 pt-6 pb-14 sm:grid-cols-2 lg:contents'>
+        <p id='display-peripherals' class='gear-note lg:absolute lg:top-12 lg:right-8 lg:w-72 lg:text-[0.9375rem] xl:top-14 xl:w-68'>
+          One <a href='https://www.lenovo.com/'>ThinkPad Thunderbolt 5 dock</a>{' '}
+          feeds it power, wired network and a{' '}
+          <a href='https://www.lg.com/us/monitors/lg-27uk650-w-4k-uhd-led-monitor'>27-inch LG 4K screen</a> on a basic arm. Its
+          twin now works in the homelab.
+        </p>
+        <p id='workspace-lighting' class='gear-note lg:mt-8 lg:max-w-68 lg:pb-16 xl:max-w-76'>
+          The <a href='https://www.logitech.com/en-us/shop/p/mx-vertical-ergonomic-mouse.910-005447'>MX Vertical</a> hops between devices, next to a{' '}
+          <a href='https://www.apple.com/shop/product/MXK93AM/A/magic-trackpad-usb-c-white-multi-touch-surface'>Magic Trackpad</a>. The <a href='https://www.elgato.com/us/en/p/stream-deck'>Stream Deck</a> runs my apps
+          and some of the smart home. The desk is 160cm. The chair is nothing fancy. The{' '}
+          <a href='https://www.canon.com/'>Canon Pixma</a> prints, rarely.{' '}
+          <a href='https://www.ikea.com/us/en/search/?q=monitor%20stand'>IKEA stands</a>{' '}
+          and wall organizers keep the cables tidy.
+        </p>
+      </div>
+    </div>
+  </header>
+  <section aria-labelledby='keychron-q1-v2-ansi-with-knob' class='relative'>
+    <div class='slant cut-top-fall'>
+      <div class='slant-art relative overflow-clip px-5 pt-12 pb-44 [--panel:var(--color-brand-mint)] sm:px-8 min-[26rem]:pb-64 md:pb-[36%] lg:pt-11 lg:pb-4 xl:min-h-56 xl:pt-14 xl:pb-8'>
+        <h2 id='keychron-q1-v2-ansi-with-knob' class='font-lettering text-2xl font-bold tracking-normal lowercase'>shhh.</h2>
+        <p class='gear-note mt-2 max-w-md lg:max-w-88'>
+          I type on video calls, so my <a href='https://www.keychron.com/products/keychron-q1'>Keychron Q1 V2</a> has{' '}
+          <a href='https://www.gateron.com/'>Gateron Silent Yellow switches</a>.
+          It is a 75% board, and <a href='https://www.caniusevia.com/'>QMK/VIA</a> lets me change the layout. The knob does
+          volume and scrolling.
+        </p>
+        <StoryArt name='keys' class='absolute -right-6 bottom-0 h-auto w-[max(calc(100%+3rem),min(150%,44rem))] max-w-none border-ink max-lg:border-t-3 lg:-right-12 lg:w-[65%] xl:-right-6 xl:w-[62%]' />
+      </div>
+    </div>
+    <StoryArt name='gremlin' class='absolute -bottom-3 left-[38%] hidden h-24 w-auto -scale-x-100 xl:block' />
+  </section>
+  <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-12'>
+    <section aria-labelledby='audio-video-setup' class='slant max-lg:cut-bottom-rise lg:col-span-5 lg:cut-end-fwd'>
+      <div class='slant-art camera-light relative flex flex-col overflow-clip px-5 pt-6 [--panel:var(--color-brand-aqua)] sm:px-8 lg:pt-8'>
+        <div class='balloon relative z-1 max-w-md lg:mr-16'>
+          <h2 id='audio-video-setup' class='text-display-sm mb-1'>Can you see me now?</h2>
+          <p class='gear-note'>
+            That is my old <a href='https://en.wikipedia.org/wiki/Nikon_D5200'>Nikon D5200</a>, plugged in
+            through a <a href='https://www.elgato.com/us/en/p/cam-link-4k'>Cam Link</a>. It beats any laptop camera.
+          </p>
+        </div>
+        <StoryArt name='camera' class='mx-auto mt-5 h-auto w-full max-w-104 lg:mx-0 lg:mt-auto lg:w-[86%] lg:max-w-none lg:pt-5' />
+        <p class='gear-note caption-box relative z-1 mb-8 -mt-1 px-4 py-3 text-[0.9375rem] max-lg:mb-12 lg:mb-6 lg:w-[86%]'>
+          <a href='https://www.elgato.com/us/en/p/key-light'>Key Lights</a> make me look awake. The{' '}
+          <a href='https://www.maono.com/'>MAONO mic</a> is for when I need
+          to sound clear, <a href='https://www.apple.com/airpods-pro/'>AirPods Pro</a> for quick calls, and{' '}
+          <a href='https://www.sony.com/electronics/headband-headphones/wh-1000xm4'>Sony XM4s</a> for when I need to focus.
+        </p>
+      </div>
+    </section>
+    <section aria-labelledby='development-environment' class='slant max-lg:cut-top-rise lg:col-span-7 lg:cut-start-fwd'>
+      <div class='slant-art relative flex flex-col overflow-clip px-4 pt-10 [--panel:var(--color-brand-teal)] sm:px-8 lg:pt-7 lg:pl-20'>
+        <div id='software' class='screens'>
+          <div class='screen [--screen:var(--color-ink)] [--text:var(--color-paper)]'>
+            <h2 id='development-environment' class='mb-3 font-mono text-xl font-bold tracking-normal xl:text-2xl'>
+              I write in <a href='https://zed.dev/'>Zed</a>.
+            </h2>
+            <p class='gear-note'>
+              <a href='https://neovim.io/'>Neovim</a> does the quick edits.{' '}
+              <a href='https://github.com/jesseduffield/lazygit'>lazygit</a> shows me the damage, and{' '}
+              <a href='https://worktrunk.dev'>Worktrunk</a> gives every job its own worktree.
+            </p>
+            <p id='terminal-shell' class='gear-note'>
+              <a href='https://ghostty.org/'>Ghostty</a> is the terminal, <a href='https://github.com/tmux/tmux'>tmux</a> splits it.{' '}
+              <a href='https://www.zsh.org/'>Zsh</a> is the shell, <a href='https://ohmyposh.dev'>Oh My Posh</a> draws the prompt.{' '}
+              <a href='https://brew.sh/'>Homebrew</a> installs. <a href='https://atuin.sh/'>Atuin</a> finds old commands,{' '}
+              <a href='https://github.com/junegunn/fzf'>fzf</a> finds everything else.{' '}
+              <a href='https://developer.1password.com/docs/cli/'>1Password CLI</a> hands over the secrets.
+            </p>
+            <p id='development-tools' class='gear-note'>
+              <a href='https://viteplus.dev/'>Vite+</a> looks after Node. <a href='https://bun.sh/'>Bun</a> runs my scripts.{' '}
+              <a href='https://www.chezmoi.io/'>chezmoi</a> keeps <a href='https://github.com/raisedadead/dotfiles'>my dotfiles</a>.
+            </p>
+            <p class='gear-note'>
+              Every app wears the same <a href='https://github.com/catppuccin/catppuccin'>Catppuccin</a>,{' '}
+              <a href='https://usgraphics.com/products/berkeley-mono'>Berkeley Mono</a> and{' '}
+              <a href='https://www.nerdfonts.com/'>Nerd Fonts</a>. Yes, I am obsessed.<span class='cursor' aria-hidden='true'></span>
+            </p>
+          </div>
+          <div class='screen [--screen:var(--color-brand-aqua)] [--text:var(--color-ink)]'>
+            <p class='mb-1 font-mono text-lg font-bold'>I am AI-pilled.</p>
+            <p id='ai' class='gear-note'>
+              <a href='https://claude.ai/'>Claude</a>, <a href='https://claude.com/claude-code'>Claude Code</a>,{' '}
+              <a href='https://omp.sh/'>OMP</a> and <a href='https://x.ai/bot'>Grok Bot</a> are my dailies. We share{' '}
+              <a href='https://lite.ego.app/'>one browser</a>.
+            </p>
+            <p id='macos-system-tools' class='gear-note'>
+              <a href='https://github.com/nikitabobko/AeroSpace'>AeroSpace</a> tiles my windows from the keyboard.{' '}
+              <a href='https://github.com/FelixKratz/SketchyBar'>SketchyBar</a> is my menu bar.{' '}
+              <a href='https://shottr.cc/'>Shottr</a> puts arrows on screenshots.
+            </p>
+            <p class='gear-note'>
+              I sketch in <a href='https://excalidraw.com/'>Excalidraw</a>. If it has to look formal,{' '}
+              <a href='https://www.diagrams.net/'>Diagrams.net</a>.
+            </p>
+          </div>
+        </div>
+        <StoryArt name='back' class='relative z-1 mx-auto -mt-5 h-auto w-full max-w-120 sm:-mt-8 lg:-mb-1 lg:mt-auto lg:max-w-none lg:translate-y-6' />
+      </div>
+    </section>
+  </div>
+  <section aria-labelledby='swept-out' class='slant'>
+    <div class='slant-art relative grid items-end gap-x-8 overflow-clip px-5 pt-6 [--panel:var(--color-caption)] sm:grid-cols-[auto_1fr] sm:px-8'>
+      <StoryArt name='sweeper' class='tiptoe h-auto w-32 max-sm:order-last sm:w-44 lg:w-52' />
+      <div class='pb-6 sm:self-center'>
+        <h2 id='swept-out' class='title-ink text-display-md mb-3'>Swept out</h2>
+        <p class='gear-note swept font-display text-xl tracking-wide sm:text-2xl'>
+          <a href='https://zed.dev/'>Zed</a> replaced{' '}
+          <a class='old [--fall:4deg]' href='https://code.visualstudio.com/'>VS Code</a>.{' '}
+          <a href='https://orbstack.dev'>OrbStack</a> is lighter than{' '}
+          <a class='old [--fall:-4deg]' href='https://www.docker.com/products/docker-desktop/'>Docker Desktop</a>.{' '}
+          <a href='https://pnpm.io/'>pnpm</a> is faster than{' '}
+          <a class='old [--fall:5deg]' href='https://www.npmjs.com/'>npm</a>. <a href='https://raycast.com'>Raycast</a> replaced{' '}
+          <a class='old [--fall:-6deg]' href='https://support.apple.com/guide/mac-help/search-with-spotlight-mchlp1008/mac'>Spotlight</a>, and
+          it remembers what I copied.
+        </p>
+      </div>
     </div>
   </section>
-  <section class='mb-12'>
-    <p class='pb-6 text-center text-base sm:text-lg text-slate-700'>
-      A non-exhaustive list of stuff that I use on a daily basis.
+  <section aria-labelledby='belt' class='belt'>
+    <h2 id='belt' class='title-ink text-display-lg'>Pack light. Charge fast.</h2>
+    <div class='belt-half'><StoryArt name='belt' class='belt-art' /></div>
+    <p id='mobile-wearable-devices' class='gear-note belt-phones'>
+      <a href='https://support.apple.com/en-us/121031'>iPhone 16 Pro</a> every day.{' '}
+      <a href='https://en.wikipedia.org/wiki/Pixel_7'>Pixel 7</a> as the second.
     </p>
-    <nav aria-label='On this page' class='sticky top-3 z-10 mb-8 flex justify-center' data-uses-sections>
-      <ul class='m-0 flex list-none border-2 border-black bg-orange-200 p-0 shadow-brutal-md'>
-        {
-          sections.map((section) => (
-            <li class='border-l-2 border-black first:border-l-0'>
-              <a
-                href={`#${section.id}`}
-                class='brutalist-focus flex h-10 items-center px-3 text-sm font-bold text-slate-800 no-underline transition-colors duration-100 hover:bg-orange-100 sm:px-4 sm:text-base [&[aria-current]]:bg-black [&[aria-current]]:text-white'
-              >
-                {section.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <h2 id='hardware' class='mb-6 scroll-mt-20 text-center text-display-sm text-slate-700'>Hardware</h2>
-    <ul class='list-none space-y-6'>
-      <li>
-        <ES
-          title='Apple MacBook Pro (14-inch, 2021)'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            I daily drive the{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://support.apple.com/en-us/111902'
-            >
-              MacBook Pro (14-inch, 2021)
-            </Link>{' '}
-            with M1 Pro chip, 32GB RAM, and 1TB SSD. I use it for work, personal projects, and everything in between. The
-            14-inch display is a great size for me when on the move, and the ARM-based M1 Pro is a beast for development and
-            creative work!
-          </p>
-          <p class='text-lg'>
-            At home, this is connected to dual{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.lg.com/us/monitors/lg-27uk650-w-4k-uhd-led-monitor'
-            >
-              LG 27" 4K monitors
-            </Link>{' '}
-            via a{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.dell.com/en-us/shop/dell-thunderbolt-dock-wd19tb/apd/210-arik'
-            >
-              Dell WD19TB Thunderbolt dock
-            </Link>
-            , providing 180W power delivery and dual 4K@60Hz output with Gigabit ethernet.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='DeskPi Super6C (2022)'
-          labels={[
-            { name: '2022', color: 'green' },
-            { name: 'homelab', color: 'purple' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            The{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://deskpi.com/collections/deskpi-super6c'
-            >
-              DeskPi Super6C
-            </Link>{' '}
-            is a <strong>
-              <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                href='https://www.raspberrypi.com/products/compute-module-4/'
-              >
-                Raspberry Pi Compute Module 4
-              </Link>{' '}
-            </strong>
-            Cluster Mini-ITX board that supports up to 6 CM4s. I have populated it with 4 x 8GB Lite editions, 2 x 2GB Lite
-            editions and 128{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.sandisk.com/'
-            >
-              SanDisk
-            </Link>{' '}
-            SD cards for the boot drives.
-          </p>
-          <p class='text-lg'>
-            I use it as a home lab for learning and experimenting with
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.hashicorp.com/'
-            >
-              Hashicorp
-            </Link>{' '}
-            products like{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.nomadproject.io/'
-            >
-              Nomad
-            </Link>
-            ,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.consul.io/'
-            >
-              Consul
-            </Link>
-            ,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.vaultproject.io/'
-            >
-              Vault
-            </Link>
-            , etc.,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://kubernetes.io/'
-            >
-              Kubernetes
-            </Link>
-            ,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.docker.com/'
-            >
-              Docker
-            </Link>
-            , and other technologies. The CM4s are running Raspberry Pi OS (debian) and I manage them with{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.ansible.com/'
-            >
-              Ansible
-            </Link>{' '}
-            from my laptop.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Dell XPS 15 9500 (2020)'
-          labels={[{ name: 'homelab', color: 'purple' }]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='text-lg'>
-            My secondary{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.dell.com/en-us/shop/dell-laptops/xps-15-laptop/spd/xps-15-9500-laptop'
-            >
-              Dell XPS 15 9500
-            </Link>{' '}
-            running{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.proxmox.com/en/proxmox-ve'
-            >
-              Proxmox VE
-            </Link>{' '}
-            as a virtualization platform. This 15-inch laptop serves as additional compute for my homelab experiments and
-            testing environments.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Keychron Q1 V2 - ANSI with Knob'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            I switched to this fully customizable 75% layout{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.keychron.com/products/keychron-q1'
-            >
-              Keychron Q1 V2 mechanical keyboard
-            </Link>{' '}
-            because I wanted something with{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.caniusevia.com/'
-            >
-              QMK/VIA support
-            </Link>
-            . I've equipped it with{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.gateron.com/products/gateron-ks-3-milky-yellow-switch-set'
-            >
-              Gateron Silent Yellow switches
-            </Link>{' '}
-            so I can type without disturbing colleagues during video calls - the tactile feel is great but they're much quieter
-            than clicky switches.
-          </p>
-          <p class='text-lg'>
-            The rotary knob is surprisingly useful for volume control and scrolling, and the 75% layout gives me all the
-            function keys I need without taking up too much desk space. Having unlimited customization possibilities
-            means I can tweak the layout for both coding and creative work.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Display & Peripherals'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            I run dual 27"{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.lg.com/us/monitors/lg-27uk650-w-4k-uhd-led-monitor'
-            >
-              LG 27UK650-W 4K monitors
-            </Link>{' '}
-            at home, mounted on some basic monitor arms I grabbed from{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.amazon.com/'
-            >
-              Amazon
-            </Link>
-            . The 4K resolution gives me plenty of screen real estate for coding with multiple windows open.
-          </p>
-          <p class='mb-4 text-lg'>
-            For my mouse, I use the{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.logitech.com/en-us/products/mice/mx-master-2s-flow.910-005131.html'
-            >
-              Logitech MX Master 2S
-            </Link>{' '}
-            which is fantastic for productivity - the gesture controls and ability to switch between devices seamlessly makes
-            it worth every penny.
-          </p>
-          <p class='text-lg'>
-            I also keep a{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.canon.com/canon-pixma'
-            >
-              Canon Pixma wireless printer
-            </Link>{' '}
-            around for those rare occasions when I actually need to print something.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Audio & Video Setup'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            For audio, I switch between{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.apple.com/airpods-pro/'
-            >
-              Apple AirPods Pro
-            </Link>{' '}
-            for quick calls and meetings, and my{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.sony.com/electronics/headband-headphones/wh-1000xm4'
-            >
-              Sony WH-1000XM4s
-            </Link>{' '}
-            when I need to really focus. The noise cancellation on the Sonys is incredible - I can completely block out distractions
-            when I'm deep in code.
-          </p>
-          <p class='mb-4 text-lg'>
-            I have a{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.maono.com/products/maono-au-pm420-usb-condenser-microphone'
-            >
-              MAONO AU-PM420 USB condenser microphone
-            </Link>{' '}
-            for when I need clearer audio on calls or if I'm recording anything. For casual listening, I just use my{
-              ' '
-            }
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.ultimateears.com/'
-            >
-              Ultimate Ears speaker
-            </Link>
-            .
-          </p>
-          <p class='text-lg'>
-            One of my favorite hacks is repurposing my old{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.nikon.com/products/discontinued/dslr/d5200/'
-            >
-              Nikon D5200 DSLR
-            </Link>{' '}
-            as a webcam using an{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.elgato.com/us/en/p/cam-link-4k'
-            >
-              Elgato CamLink adapter
-            </Link>
-            . The video quality is so much better than any built-in laptop camera, especially for important video calls.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Workspace & Lighting'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            My desk setup is pretty simple - I use a generic 160cm office desk that gives me plenty of space for the
-            dual monitors and all my peripherals. The chair is nothing fancy, just a standard office chair that's
-            comfortable enough for long coding sessions.
-          </p>
-          <p class='mb-4 text-lg'>
-            I invested in some{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.elgato.com/us/en/p/key-light-air'
-            >
-              Elgato Key Lights
-            </Link>{' '}
-            for better video call lighting - it makes a huge difference when you're on camera all day. For organization, I
-            use some{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.ikea.com/us/en/cat/monitor-stands-46194/'
-            >
-              IKEA monitor stands
-            </Link>{' '}
-            and wall organizers to keep cables tidy.
-          </p>
-          <p class='text-lg'>
-            The{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.elgato.com/us/en/p/stream-deck-mk2'
-            >
-              Elgato Stream Deck
-            </Link>{' '}
-            is one of my favorite productivity tools. I have it set up with shortcuts for frequently used applications,{
-              ' '
-            }
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://zoom.us/'
-            >
-              Zoom
-            </Link>{' '}
-            controls, and even some smart home controls. It's surprisingly useful for workflow automation.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Mobile & Wearable Devices'
-          labels={[{ name: 'personal', color: 'yellow' }]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            My daily driver is the{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.apple.com/iphone-16-pro/'
-            >
-              iPhone Pro 16
-            </Link>
-            , but I also keep a{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://nothing.tech/products/phone-1'
-            >
-              Nothing Phone (1)
-            </Link>{' '}
-            around for testing and development purposes. It's always good to have different devices to test on, especially
-            when working on mobile-responsive designs.
-          </p>
-          <p class='mb-4 text-lg'>
-            I have an{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://support.apple.com/en-in/111887'
-            >
-              iPad Air (5th Gen)
-            </Link>{' '}
-            with 256GB and cellular connectivity. It's great for mobile productivity when I'm away from my desk, and perfect
-            for consuming content during downtime.
-          </p>
-          <p class='text-lg'>
-            The{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.apple.com/apple-watch-series-9/'
-            >
-              Apple Watch Series 9 (45mm)
-            </Link>{' '}
-            keeps me connected without being too distracting. I mainly use it for health tracking and getting notifications
-            without having to check my phone constantly.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES title='Security & Power' labels={[{ name: 'travel', color: 'blue' }]} defaultOpen={true} client:visible>
-          <p class='mb-4 text-lg'>
-            Security is important to me, so I use{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.yubico.com/'
-            >
-              YubiKeys
-            </Link>{' '}
-            for hardware-based two-factor authentication across all my important accounts. Having that physical key requirement
-            adds a solid layer of protection.
-          </p>
-          <p class='mb-4 text-lg'>
-            I'm a big fan of{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.anker.com/collections/chargers'
-            >
-              Anker's GaN chargers
-            </Link>{' '}
-            - I have several scattered around for both home and travel. They're compact but powerful, and the fast charging
-            is a game changer.
-          </p>
-          <p class='text-lg'>
-            For travel, I always pack{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.apple.com/shop/product/MHXH3AM/A/magsafe-3-in-1-charger'
-            >
-              3-in-1 MagSafe chargers
-            </Link>{' '}
-            and a{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.gl-inet.com/products/gl-mt1300/'
-            >
-              GL.iNet travel router
-            </Link>
-            . The router is especially handy for creating a secure connection when I'm working from hotels or coffee shops.
-          </p>
-        </ES>
-      </li>
-    </ul>
-
-    <h2 id='software' class='mb-6 mt-12 scroll-mt-20 text-center text-2xl font-bold text-slate-700'>Software</h2>
-    <ul class='list-none space-y-6'>
-      <li>
-        <ES
-          title='Operating Systems'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' },
-            { name: 'homelab', color: 'purple' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <ul class='list-disc space-y-2 pl-5 text-lg'>
-            <li>
-              <strong>
-                <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                  href='https://www.apple.com/macos/'
-                >
-                  macOS
-                </Link>
-                :
-              </strong>{' '}
-              Primary OS on MacBook Pro for development and daily use
-            </li>
-            <li>
-              <strong>
-                <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                  href='https://www.linux.org/'
-                >
-                  Linux
-                </Link>{' '}
-                (
-                <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                  href='https://www.debian.org/'
-                >
-                  Debian
-                </Link>
-                /
-                <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                  href='https://ubuntu.com/'
-                >
-                  Ubuntu
-                </Link>
-                ):
-              </strong>{' '}
-              For servers, containers, and development environments
-            </li>
-            <li>
-              <strong>
-                <Link
-                  className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                  href='https://www.raspberrypi.org/software/'
-                >
-                  Raspberry Pi OS
-                </Link>
-                :
-              </strong>{' '}
-              On the DeskPi Super6C cluster for homelab experiments
-            </li>
-            <li>
-              <strong>Proxmox VE:</strong> On Dell XPS 15 for virtualization and testing
-            </li>
-          </ul>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Security & Privacy'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='text-lg'>
-            For VPN services, I use{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://mullvad.net'
-            >
-              Mullvad
-            </Link>{' '}
-            when I need privacy-focused browsing - their no-logging policy and privacy focus is exactly what I want. For secure
-            remote access to my homelab,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://tailscale.com'
-            >
-              Tailscale
-            </Link>{' '}
-            is incredible - it creates a secure mesh network that lets me access my home services from anywhere without exposing
-            them to the internet.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Development Environment'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            My primary editor is{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://code.visualstudio.com/'
-            >
-              VS Code
-            </Link>{' '}
-            for its extensibility and robust features. I also use{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://claude.com/claude-code'
-            >
-              Claude Code CLI
-            </Link>{' '}
-            which has significantly enhanced my productivity with AI-powered coding assistance directly in the terminal.
-          </p>
-          <p class='mb-4 text-lg'>
-            I keep{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://neovim.io/'
-            >
-              Neovim
-            </Link>{' '}
-            with{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.lazyvim.org/'
-            >
-              LazyVim
-            </Link>{' '}
-            around for quick terminal-based editing. There's something satisfying about the speed and efficiency of vim motions.
-          </p>
-          <p class='text-lg'>
-            I'm obsessed with visual consistency, so I use the{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://github.com/catppuccin/catppuccin'
-            >
-              Catppuccin theme
-            </Link>{' '}
-            across all my applications. Paired with{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.monolisa.dev'
-            >
-              MonoLisa
-            </Link>{' '}
-            and{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.nerdfonts.com/'
-            >
-              Nerd Fonts
-            </Link>
-            , everything looks clean and cohesive.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Terminal & Shell'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            I use{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://ghostty.org/'
-            >
-              Ghostty
-            </Link>{' '}
-            as my terminal - it's GPU-accelerated and handles the Catppuccin theme beautifully. The performance and customization
-            options are fantastic compared to the default macOS terminal.
-          </p>
-          <p class='mb-4 text-lg'>
-            For my shell, I run{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.zsh.org/'
-            >
-              Zsh
-            </Link>{' '}
-            with{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://github.com/zdharma-continuum/zinit'
-            >
-              Zinit
-            </Link>{' '}
-            as the plugin manager. It's fast and lets me customize everything exactly how I want it. My prompt is powered
-            by{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://starship.rs'
-            >
-              Starship
-            </Link>
-            , which gives me all the context I need at a glance.
-          </p>
-          <p class='text-lg'>
-            Some CLI tools I can't live without:{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://brew.sh/'
-            >
-              Homebrew
-            </Link>{' '}
-            for package management,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://atuin.sh/'
-            >
-              Atuin
-            </Link>{' '}
-            for searchable shell history, and{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://developer.1password.com/docs/cli/'
-            >
-              1Password CLI
-            </Link>{' '}
-            for secure credential access from the terminal.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Development Tools'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            For package management, I'm all about speed, so{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://pnpm.io/'
-            >
-              pnpm
-            </Link>{' '}
-            is my go-to choice. It's significantly faster than{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.npmjs.com/'
-            >
-              npm
-            </Link>{' '}
-            and handles dependencies more efficiently. When I need to switch between Node.js versions for different projects,{
-              ' '
-            }
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://github.com/nvm-sh/nvm'
-            >
-              nvm
-            </Link>{' '}
-            makes that process seamless.
-          </p>
-          <p class='mb-4 text-lg'>
-            I've moved away from{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.docker.com/products/docker-desktop/'
-            >
-              Docker Desktop
-            </Link>{' '}
-            to{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://orbstack.dev'
-            >
-              OrbStack
-            </Link>{' '}
-            for container management - it's much lighter weight and faster on macOS. I also use{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://podman.io/'
-            >
-              Podman
-            </Link>{' '}
-            for more security-focused container work.
-          </p>
-          <p class='mb-4 text-lg'>
-            When I need to work with databases,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://dbeaver.io/'
-            >
-              DBeaver
-            </Link>{' '}
-            is my preferred tool. It supports pretty much every database I've ever needed to connect to, and the interface
-            is clean and intuitive.
-          </p>
-          <p class='text-lg'>
-            For API testing, I love{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://httpie.io/'
-            >
-              HTTPie
-            </Link>{' '}
-            - it's so much cleaner than{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://curl.se/'
-            >
-              curl
-            </Link>{' '}
-            for quick API calls. When I'm designing system architectures or sketching out ideas, I bounce between{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.diagrams.net/'
-            >
-              Diagrams.net
-            </Link>{' '}
-            for formal diagrams and{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://excalidraw.com/'
-            >
-              Excalidraw
-            </Link>{' '}
-            for quick wireframes and brainstorming sessions.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Productivity & Communication'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <ul class='list-disc space-y-3 pl-5 text-lg'>
-            <li>
-              <strong>Calendar:</strong>{' '}
-              <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                href='https://www.notion.so/product/calendar'
-              >
-                Notion Calendar
-              </Link>{' '}
-              for seamless integration with project management
-            </li>
-            <li>
-              <strong>Notes:</strong>{' '}
-              <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                href='https://www.notion.so/'
-              >
-                Notion
-              </Link>{' '}
-              for structured documentation,{' '}
-              <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                href='https://www.apple.com/macos/monterey/features/'
-              >
-                Apple Notes
-              </Link>{' '}
-              for quick thoughts
-            </li>
-            <li>
-              <strong>Email:</strong>{' '}
-              <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                href='https://sparkmailapp.com/'
-              >
-                Spark
-              </Link>{' '}
-              for intelligent email management and scheduling
-            </li>
-            <li>
-              <strong>Communication:</strong>{' '}
-              <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                href='https://chat.google.com/'
-              >
-                Google Chat
-              </Link>{' '}
-              for team messaging,{' '}
-              <Link
-                className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-                href='https://meet.google.com/'
-              >
-                Google Meet
-              </Link>{' '}
-              for video calls
-            </li>
-          </ul>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Browser & Extensions'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            I use{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://helium.computer'
-            >
-              Helium
-            </Link>{' '}
-            as my main browser. It's a privacy-focused Chromium-based browser that blocks ads, trackers, and phishing by default.
-            The split view feature and native support for all Chromium extensions make it perfect for my workflow, and I appreciate
-            that it doesn't track or analyze my browsing.
-          </p>
-          <p class='mb-4 text-lg'>
-            My essential extensions include{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://ublockorigin.com/'
-            >
-              uBlock Origin
-            </Link>{' '}
-            for ad blocking (the web is unusable without it),{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://chrome.google.com/webstore/detail/dont-f-with-paste/nkgllhigpcljnhoakjkgaieabnkmgdkb'
-            >
-              "Don't F*** With Paste"
-            </Link>{' '}
-            because I hate when websites disable pasting, and{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://chrome.google.com/webstore/detail/disable-cookies/lkmjmficaoifggpfapbffkggecbleang'
-            >
-              Disable Cookies
-            </Link>{' '}
-            for better privacy control when I need it.
-          </p>
-          <p class='text-lg'>
-            For password management,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://1password.com/'
-            >
-              1Password
-            </Link>{' '}
-            is absolutely essential. Having secure, unique passwords for everything and being able to access them seamlessly
-            across all my devices makes browsing so much more secure and convenient.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='macOS System Tools'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://rectangleapp.com/'
-            >
-              Rectangle Pro
-            </Link>{' '}
-            is essential for my window management - I can't imagine working without keyboard shortcuts to snap windows to
-            precise positions. Having dual monitors means I need reliable, quick window positioning, and Rectangle Pro delivers
-            exactly that.
-          </p>
-          <p class='mb-4 text-lg'>
-            My menu bar was getting cluttered with all the apps I use, so{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://apps.apple.com/in/app/hidden-bar/id1452453066'
-            >
-              Hidden Bar
-            </Link>{' '}
-            keeps everything clean and organized. I can hide the less important items and only show what I actually need to
-            see.
-          </p>
-          <p class='mb-4 text-lg'>
-            {' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://raycast.com'
-            >
-              Raycast
-            </Link>{' '}
-            has completely replaced{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://support.apple.com/guide/mac-help/search-with-spotlight-mchlp1008/mac'
-            >
-              Spotlight
-            </Link>{' '}
-            for me. The app launching is lightning fast, the clipboard history is incredibly useful, and the workflow automation
-            capabilities keep expanding my productivity options.
-          </p>
-          <p class='text-lg'>
-            For screenshots,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://shottr.cc/'
-            >
-              Shottr
-            </Link>{' '}
-            is fantastic - I can quickly annotate, add arrows and text, and share them without having to open a separate editing
-            app. It's perfect for documentation and quick visual communication.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='File Management & Backup'
-          labels={[
-            { name: 'work', color: 'orange' },
-            { name: 'personal', color: 'yellow' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            I use{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.backblaze.com/'
-            >
-              Backblaze
-            </Link>{' '}
-            for my primary backup strategy because it's incredibly cost-effective for long-term storage. For collaborative
-            work,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://drive.google.com/'
-            >
-              Google Drive
-            </Link>{' '}
-            is still my go-to since most teams I work with are already using it.
-          </p>
-          <p class='text-lg'>
-            {' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://rclone.org'
-            >
-              rclone
-            </Link>{' '}
-            is my secret weapon for file synchronization. I can automate encrypted file transfers between different cloud
-            providers, which gives me flexibility and redundancy that I can't get with just one service.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Entertainment & Media'
-          labels={[{ name: 'gaming', color: 'red' }]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-lg'>
-            I bounce between{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.spotify.com/'
-            >
-              Spotify
-            </Link>{' '}
-            and{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://music.apple.com/'
-            >
-              Apple Music
-            </Link>{' '}
-            for music streaming - Spotify has better discovery algorithms, but Apple Music integrates better with my Apple
-            ecosystem. I usually keep both subscriptions active because they each have their strengths.
-          </p>
-          <p class='mb-4 text-lg'>
-            For entertainment, I watch a lot of{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.twitch.tv/'
-            >
-              Twitch
-            </Link>{' '}
-            streams, especially gaming content and coding streams. It's a great way to discover new games and learn from other
-            developers.
-          </p>
-          <p class='text-lg'>
-            When it comes to gaming, I use{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://store.steampowered.com/'
-            >
-              Steam
-            </Link>{' '}
-            for PC gaming and my{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.playstation.com/'
-            >
-              PlayStation
-            </Link>{' '}
-            for console exclusives.{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.playstation.com/en-us/accessories/gaming-controllers/dualshock-4/'
-            >
-              PlayStation 4 controllers
-            </Link>{' '}
-            work great for both platforms. Some of my favorite games include the{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.callofduty.com/'
-            >
-              Call of Duty
-            </Link>{' '}
-            series,{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.thelastofus.playstation.com/'
-            >
-              The Last of Us
-            </Link>
-            , the{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.unchartedthegame.com/'
-            >
-              Uncharted
-            </Link>{' '}
-            series, and{' '}
-            <Link
-              className={'text-blue-700 underline decoration-blue-700 decoration-wavy underline-offset-4 transition-colors hover:text-black hover:decoration-black'}
-              href='https://www.rockstargames.com/reddeadredemption2/'
-            >
-              Red Dead Redemption
-            </Link>{' '}
-            - I'm drawn to games with strong storytelling and immersive worlds.
-          </p>
-        </ES>
-      </li>
-    </ul>
-
-    <h2 id='philosophy' class='mb-6 mt-12 scroll-mt-20 text-center text-2xl font-bold text-slate-700'>Philosophy & Principles</h2>
-    <ul class='list-none space-y-6'>
-      <li>
-        <ES title='Setup Philosophy' defaultOpen={true} client:visible>
-          <p class='mb-4 text-lg'>
-            I'm obsessed with customization - I want my tools to work exactly how I think they should. That's why I
-            gravitate toward things like the Keychron Q1 with QMK/VIA support and Neovim. If I can't customize it to fit
-            my workflow, I'll usually look for alternatives that offer more flexibility.
-          </p>
-          <p class='mb-4 text-lg'>
-            Visual consistency is really important to me, which is why I use the Catppuccin theme across all my
-            applications. Having a cohesive color scheme makes everything feel more polished and reduces visual fatigue
-            during long coding sessions.
-          </p>
-          <p class='mb-4 text-lg'>
-            I'm always looking for ways to be more efficient. Tools like Raycast, Rectangle Pro, and Starship are
-            specifically chosen because they remove friction from my daily workflows. If I can automate something or
-            make it faster with a keyboard shortcut, I will.
-          </p>
-          <p class='mb-4 text-lg'>
-            I believe in investing in quality for things I use every day. Spending money on premium peripherals that
-            I'll use for 8+ hours daily pays dividends in both productivity and health. A good keyboard, mouse, and
-            monitor setup is worth every penny.
-          </p>
-          <p class='mb-4 text-lg'>
-            Security and privacy are non-negotiable for me. I use privacy-focused tools like Mullvad VPN, uBlock Origin,
-            and hardware 2FA with YubiKeys because protecting personal and professional data is essential in today's
-            digital landscape.
-          </p>
-          <p class='text-lg'>
-            My homelab setup exists primarily for hands-on learning. I learn best by doing, so having a place to
-            experiment with technologies like Kubernetes, the Hashicorp stack, and container orchestration helps me
-            understand these tools much better than just reading documentation.
-          </p>
-        </ES>
-      </li>
-    </ul>
+    <p class='gear-note belt-tablet'>
+      The <a href='https://support.apple.com/en-in/111887'>5th-gen iPad Air</a> just about fits, and it has its own connection. The <a href='https://support.apple.com/en-us/111833'>Apple Watch Series 9</a> tracks my health, and
+      I check the phone less.
+    </p>
+    <div class='belt-half belt-half-end'><StoryArt name='belt' class='belt-art' /></div>
+    <p id='security-power' class='gear-note belt-keys'>
+      <a href='https://www.yubico.com/'>YubiKeys</a> guard every important account.
+    </p>
+    <p class='gear-note belt-power'>
+      <a href='https://www.anker.com/collections/chargers'>Anker GaN chargers</a> live all over the house and in the bag. A{' '}
+      3-in-1 MagSafe charger goes on every
+      trip.
+    </p>
+    <p class='gear-note belt-router'>
+      A <a href='https://www.gl-inet.com/products/gl-mt3000/'>GL.iNet router</a> keeps me safe on hotel and coffee shop Wi-Fi.
+    </p>
   </section>
-  <section class='pt-4 pb-8'>
-    <div class='prose prose-lg prose-slate mx-auto mt-12 max-w-3xl'>
-      <h3 class='mb-4 text-center font-bold text-slate-700'>Elsewhere on the internet</h3>
-      <Social />
+  <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-12'>
+    <section aria-labelledby='not-today' class='slant max-lg:cut-bottom-fall lg:col-span-8 lg:cut-end-back'>
+      <div class='slant-art relative overflow-clip px-5 pt-7 pb-14 [--panel:var(--color-brand-orange)] sm:px-8 lg:min-h-120 lg:pb-8'>
+        <div class='speed-lines -z-10 [--focus:22%_55%]' aria-hidden='true'></div>
+        <div class='intruders' aria-hidden='true'>
+          <StoryArt name='slime' class='h-20 w-auto max-[27rem]:hidden lg:h-28' />
+          <StoryArt name='token' class='h-22 w-auto lg:h-32' />
+          <StoryArt name='storm' class='h-20 w-auto lg:h-28' />
+        </div>
+        <StoryArt name='bouncer' class='absolute -bottom-1 left-2 hidden h-auto w-[38%] max-w-88 sm:block lg:left-5 lg:w-[38%] xl:w-[43%]' />
+        <div class='relative sm:ml-[42%] lg:mr-10 lg:ml-[42%] xl:ml-[46%]'>
+          <h2 id='not-today' class='title-ink text-display-lg mt-24 mb-3 -rotate-3 sm:whitespace-nowrap [--title:var(--color-paper)] lg:mt-32'>Not today</h2>
+          <p id='browser-extensions' class='gear-note mb-3'>
+            <a href='https://helium.computer'>Helium</a> is my browser. It blocks ads, trackers and phishing, and it does not
+            track me. <a href='https://github.com/gorhill/uBlock'>uBlock Origin</a> comes built in, and the web is unusable without it.
+            If a site blocks pasting,{' '}
+            <a href='https://chromewebstore.google.com/detail/dont-f-with-paste/efaagigdgamehbpimpiagfpoihlkgamh'>Don’t F***
+            With Paste</a> unblocks it.{' '}
+            <a href='https://chrome.google.com/webstore/detail/disable-cookies/lkmjmficaoifggpfapbffkggecbleang'>Disable
+            Cookies</a> turns them off when I want more privacy.
+          </p>
+          <p id='security-privacy' class='gear-note'>
+            <a href='https://1password.com/'>1Password</a> keeps a different password for everything.{' '}
+            <a href='https://mullvad.net'>Mullvad</a> is my VPN for private browsing, and it keeps no logs.{' '}
+            <a href='https://tailscale.com'>Tailscale</a> gets me into my homelab from anywhere, without putting it on the
+            internet.
+          </p>
+          <StoryArt name='bouncer' class='mx-auto mt-4 -mb-15 h-auto w-[44%] sm:hidden' />
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby='productivity-communication' class='slant max-lg:cut-top-fall lg:col-span-4 lg:cut-start-back'>
+      <div class='slant-art halftone-rise relative flex flex-col overflow-clip px-5 pt-12 [--panel:var(--color-brand-mint)] sm:px-8 lg:pt-7 lg:pl-14'>
+        <h2 id='productivity-communication' class='title-ink text-display-md mb-3 [--title:var(--color-paper)] lg:text-center'>Paperwork</h2>
+        <p id='file-management-backup' class='gear-note lettering text-lg leading-[1.75]! text-balance sm:max-lg:pr-40 sm:max-lg:pb-12 lg:text-center'>
+          Email by <a href='https://sparkmailapp.com/'>Spark</a>. Calendar by{' '}
+          <a href='https://www.notion.so/product/calendar'>Notion Calendar</a>. Long notes by{' '}
+          <a href='https://obsidian.md/'>Obsidian</a>. Quick thoughts by <a href='https://tot.rocks/'>Tot</a>. Dictation by{' '}
+          <a href='https://handy.computer/'>Handy</a>. Chat by <a href='https://chat.google.com/'>Google Chat</a>. Calls by{' '}
+          <a href='https://meet.google.com/'>Google Meet</a>. Shared files by{' '}
+          <a href='https://drive.google.com/'>Google Drive</a>.
+        </p>
+        <StoryArt name='clerk' class='lurk mx-auto mt-auto -mb-1 h-44 w-auto pt-4 sm:max-lg:absolute sm:max-lg:right-12 sm:max-lg:bottom-0 lg:h-60' />
+      </div>
+    </section>
+  </div>
+  <section aria-labelledby='homelab' class='slant'>
+    <div class='slant-art night relative overflow-clip px-5 pt-7 sm:px-8 lg:pt-9'>
+      <div class='grid grid-cols-1 items-end gap-x-10 lg:grid-cols-[1fr_1.8fr]'>
+        <div class='lg:self-center lg:pb-9'>
+          <h2 id='homelab' class='title-ink text-display-lg mb-4 [--title:var(--color-brand-mint)]'>I learn by doing</h2>
+          <p class='gear-note mb-4'>
+            One <a href='https://www.raspberrypi.com/products/raspberry-pi-5/'>Raspberry Pi 5</a> runs the house.{' '}
+            <a href='https://www.home-assistant.io/'>Home Assistant</a> and <a href='https://homebridge.io/'>Homebridge</a> live on
+            it in <a href='https://www.docker.com/'>Docker</a> and look after the{' '}
+            <a href='https://www.wizconnected.com/'>WiZ</a> bulbs, the Yeelight lamps and the Key Lights. I wrote{' '}
+            <a href='https://github.com/raisedadead/homebridge-xiaomi-home'>the plugin for the Yeelights</a> myself.
+          </p>
+          <p id='operating-systems' class='gear-note mb-4'>
+            It boots <a href='https://www.raspberrypi.com/software/'>Raspberry Pi OS</a>, and{' '}
+            <a href='https://www.ansible.com/'>Ansible</a> can build it again from my laptop.
+          </p>
+          <p id='deskpi-super6c-2022' class='gear-note'>
+            The older cluster, six Pis on one <a href='https://deskpi.com/collections/deskpi-super6c'>DeskPi Super6C</a> board, has
+            the second LG screen to itself.{' '}
+            <span id='dell-xps-15-9500-2020' class='gear-note'>The Dell XPS 15 with <a href='https://www.proxmox.com/en/proxmox-ve'>Proxmox VE</a> is retired.</span>
+          </p>
+        </div>
+        <div class='relative max-lg:-mx-3 max-lg:mt-6'>
+          <StoryArt name='lab' class='h-auto w-full' />
+          <StoryArt name='watch' class='lurk absolute -right-2 -bottom-2 hidden h-28 w-auto lg:block' />
+        </div>
+      </div>
     </div>
   </section>
+  <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-12'>
+    <section aria-labelledby='entertainment-media' class='slant max-lg:cut-bottom-rise lg:col-span-7 lg:cut-end-fwd'>
+      <div class='slant-art tv-glow relative flex flex-col overflow-clip px-5 pt-6 sm:px-8 lg:pt-8'>
+        <div class='balloon max-w-lg'>
+          <h2 id='entertainment-media' class='text-display-sm mb-1'>I play for the story</h2>
+          <p class='gear-note'>
+            <a href='https://www.thelastofus.playstation.com/'>The Last of Us</a>,{' '}
+            <a href='https://www.unchartedthegame.com/'>Uncharted</a>,{' '}
+            <a href='https://www.rockstargames.com/reddeadredemption2/'>Red Dead Redemption</a>. And{' '}
+            <a href='https://www.callofduty.com/'>Call of Duty</a>.
+          </p>
+        </div>
+        <StoryArt name='sofa' class='mx-auto mt-6 h-auto w-full lg:mt-auto lg:w-[94%] lg:self-start lg:pt-4' />
+        <p class='gear-note mt-4 mb-14 max-w-[58ch] [--screen:var(--color-ink)] [--text:var(--color-paper)] lg:mb-7 lg:pr-(--slant)'>
+          A 55-inch <a href='https://www.oneplus.in/tv-55u1'>OnePlus TV U1</a>, with an{' '}
+          <a href='https://www.apple.com/apple-tv-4k/'>Apple TV</a> and a{' '}
+          <a href='https://www.playstation.com/en-us/ps4/'>PS4 Pro</a> plugged in. The controller is a{' '}
+          <a href='https://www.playstation.com/en-us/accessories/dualshock-4-wireless-controller/'>DualShock 4</a>.{' '}
+          <a href='https://www.twitch.tv/'>Twitch</a> when somebody else plays, or codes.{' '}
+          <a href='https://www.spotify.com/'>Spotify</a> finds the music, and an{' '}
+          <a href='https://www.ultimateears.com/'>Ultimate Ears BOOM 3</a> plays it.
+        </p>
+      </div>
+    </section>
+    <section aria-labelledby='philosophy' class='slant max-lg:cut-top-rise lg:col-span-5 lg:cut-start-fwd'>
+      <div class='slant-art flex flex-col justify-between gap-6 px-5 pt-12 pb-7 [--panel:var(--color-brand-orange)] sm:px-8 lg:pt-8 lg:pl-20'>
+        <h2 id='philosophy' class='creed'>
+          <span class='[--fit:29.5cqi]'>If I can’t</span> <span class='[--fit:19.5cqi]'>customize it,</span>{' '}
+          <span class='[--fit:24.5cqi]'>I look for</span> <span class='[--fit:16.6cqi]'>something else</span>
+        </h2>
+        <p id='setup-philosophy' class='gear-note lettering text-lg sm:text-xl'>
+          If a shortcut can do it, a shortcut will. I pay for quality in what I touch eight hours a day. Privacy is not
+          negotiable.
+        </p>
+      </div>
+    </section>
+  </div>
 </MainLayout>
 
-<script>
-  import { installSectionSpy } from '@/lib/section-spy';
+<style>
+  .gear-note {
+    color: var(--text, var(--color-ink));
+    line-height: 1.6;
+  }
+  [id] {
+    scroll-margin-top: 2rem;
+  }
+  .gear-note a,
+  .screen h2 a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .gear-note a:hover,
+  .screen h2 a:hover {
+    background: var(--text, var(--color-ink));
+    color: var(--screen, var(--color-paper));
+  }
 
-  document.addEventListener('astro:page-load', () => {
-    const nav = document.querySelector<HTMLElement>('[data-uses-sections]');
-    if (!nav) {return;}
-    const uninstall = installSectionSpy(nav);
-    document.addEventListener('astro:before-swap', uninstall, { once: true });
-  });
-</script>
+  /* The light panel shines on the hero from the right. */
+  .camera-light {
+    background-image: conic-gradient(from 192deg at 84% 33%, var(--color-paper) 0 70deg, transparent 0);
+  }
+
+  .screens {
+    display: grid;
+    @media (width >= 40rem) {
+      grid-template-columns: 1.75fr 1fr;
+      align-items: end;
+      perspective: 1400px;
+    }
+  }
+  .screen {
+    padding: 1.1rem 1.2rem 1.3rem;
+    border: 9px solid var(--color-paper);
+    border-bottom-width: 18px;
+    outline: 3px solid var(--color-ink);
+    background: var(--screen);
+    box-shadow: inset 0 0 0 3px var(--color-ink);
+    color: var(--text);
+    font-size: 0.9375rem;
+  }
+  .screen p + p {
+    margin-top: 0.6rem;
+  }
+  .screen:first-child .gear-note {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .screen:first-child a {
+    color: var(--color-brand-mint);
+  }
+  .screen:first-child a:hover {
+    background: var(--color-brand-mint);
+    color: var(--color-ink);
+  }
+  .screen:last-child {
+    margin: -0.5rem 0 0 14%;
+    @media (width >= 40rem) {
+      margin: 0 0 1.5rem -0.75rem;
+      rotate: y -10deg;
+      transform-origin: left;
+    }
+  }
+  .screen:first-child {
+    @media (width >= 40rem) {
+      rotate: y 6deg;
+      transform-origin: right;
+    }
+  }
+  /* A link from Home or an old address marks the words that it points to. */
+  .gear-note:target,
+  h2:target + .gear-note {
+    --text: var(--color-ink);
+    --screen: var(--color-paper);
+    background: var(--mark, white);
+    box-shadow: 0 0 0 0.4rem var(--mark, white);
+  }
+  .gear-note:target a:not(:hover),
+  h2:target + .gear-note a:not(:hover) {
+    color: inherit;
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: 0.35em;
+    background: var(--color-brand-mint);
+    vertical-align: text-bottom;
+  }
+
+  .swept {
+    max-width: 48rem;
+    line-height: 1.75;
+  }
+  .swept a {
+    font-weight: 400;
+  }
+  .swept .old {
+    display: inline-block;
+    margin: 0 0.05em 0 0.2em;
+    color: var(--color-ink-soft);
+    text-decoration-line: line-through;
+    translate: 0 0.12em;
+    rotate: var(--fall);
+  }
+
+  /* The belt has no panel. It runs over both edges of the page. */
+  .belt {
+    /* On a phone the two halves meet the edges of the screen. */
+    --over: calc(var(--gutter) + 3px + clamp(0.75rem, 3vw, 2rem));
+    --mark: var(--color-brand-peach);
+    display: grid;
+    gap: 0.75rem;
+    container-type: inline-size;
+    margin-inline: calc(var(--over) * -1);
+    padding: 1rem var(--over);
+  }
+  .belt h2 {
+    rotate: -2deg;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .belt-half {
+    overflow: clip;
+    margin-inline: calc(var(--over) * -1);
+  }
+  .belt-half > :global(.belt-art) {
+    display: block;
+    width: 200%;
+    max-width: none;
+    height: auto;
+    /* Nothing hangs down from the first half, so its empty lower edge goes. */
+    margin-bottom: -16%;
+  }
+  .belt-half-end > :global(.belt-art) {
+    margin: 0 0 0 -100%;
+  }
+  .belt .gear-note {
+    margin-inline: 0.75rem;
+  }
+  @media (width >= 40rem) {
+    .belt {
+      --over: calc(var(--gutter) + 0.5rem);
+      grid-template-columns: 1fr 1.4fr 1fr;
+    }
+    .belt h2,
+    .belt-half {
+      grid-column: 1 / -1;
+    }
+    .belt-half > :global(.belt-art) {
+      width: 100%;
+      margin-bottom: 0;
+    }
+    .belt-half-end {
+      display: none;
+    }
+    .belt-power {
+      grid-column: span 2;
+    }
+  }
+  @media (width >= 64rem) {
+    .belt {
+      position: relative;
+      grid-template-columns: 2fr 17fr 24fr 5fr 28fr 11fr 13fr;
+      gap: 0;
+      padding-block: 0.5rem 1rem;
+    }
+    .belt h2 {
+      position: absolute;
+      top: 0.5rem;
+      left: 40%;
+      font-size: 5.2cqi;
+      white-space: nowrap;
+    }
+    .belt .gear-note {
+      grid-row: 2;
+      margin: -7cqi 0 0;
+      font-size: 0.9375rem;
+    }
+    .belt-phones {
+      grid-column: 2;
+      padding-right: 1.5rem;
+    }
+    .belt-tablet {
+      grid-column: 3;
+    }
+    .belt-power {
+      grid-column: 5;
+    }
+    .belt-router {
+      grid-column: 7;
+    }
+    .belt .belt-keys {
+      position: absolute;
+      grid-area: auto;
+      top: 7.4cqi;
+      left: 42.5%;
+      width: 17cqi;
+      margin: 0;
+    }
+  }
+
+  .intruders {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    width: 78%;
+    height: 6.75rem;
+    padding: 0 1.25rem 0.5rem 0;
+    background: var(--color-ink);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 78%);
+    @media (width >= 64rem) {
+      width: 74%;
+      height: 10rem;
+      padding-right: 4.5rem;
+      @media (width >= 80rem) {
+        width: 62%;
+        padding-right: 5.5rem;
+      }
+    }
+  }
+
+  .night {
+    --panel: color-mix(in oklab, var(--color-brand-teal) 45%, var(--color-ink));
+    --text: var(--color-paper);
+    --screen: var(--color-ink);
+  }
+
+  .tv-glow {
+    --panel: var(--color-ink);
+    background-image: radial-gradient(ellipse 60% 85% at 104% 62%, rgb(150 247 228 / 0.5), transparent);
+  }
+
+  .creed {
+    display: grid;
+    container-type: inline-size;
+    color: var(--color-ink);
+    line-height: 0.95;
+  }
+  .creed > span {
+    font-size: var(--fit);
+    white-space: nowrap;
+  }
+</style>

@@ -1,10 +1,9 @@
 import { CustomLink as Link } from './custom-link';
 
-const iconButtonClasses =
-  'inline-flex items-center justify-center h-10 w-10 border-2 border-black bg-orange-200 p-2 text-black shadow-brutal-md transition-all duration-100 hover:bg-orange-50 hover:shadow-brutal-lg brutalist-focus active:bg-black active:text-white active:shadow-none';
+const iconButtonClasses = 'comic-button h-10 w-10 sm:h-11 sm:w-11';
 
 export const Social = () => (
-  <div className='mx-auto mt-2 mb-1 flex flex-row items-center justify-center space-y-0 space-x-3'>
+  <div className='mx-auto flex flex-row flex-wrap items-center justify-center gap-1.5 sm:gap-2.5'>
     <Link
       href='https://twitter.com/raisedadead'
       aria-label='Twitter'
@@ -65,13 +64,7 @@ export const Social = () => (
         />
       </svg>
     </Link>
-    <Link
-      href='https://peerlist.io/mrugesh/signup'
-      aria-label='Peerlist'
-      className={iconButtonClasses}
-      rel='me'
-      type='button'
-    >
+    <Link href='https://peerlist.io/mrugesh' aria-label='Peerlist' className={iconButtonClasses} rel='me' type='button'>
       <span className='sr-only'>Peerlist</span>
       <svg fill='currentColor' viewBox='0 0 24 24' aria-hidden='true' className='h-6 w-6'>
         <path

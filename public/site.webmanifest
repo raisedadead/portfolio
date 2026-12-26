@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "short_name": "",
+  "name": "Mrugesh Mohapatra",
+  "short_name": "mrugesh.dev",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#5ee9b5",
+  "background_color": "#ffd6a7",
   "display": "standalone"
 }

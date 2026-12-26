@@ -7,10 +7,11 @@ type FooterProps = {
 };
 export const Footer: React.FC<FooterProps> = (props: FooterProps) => {
   const { currentYear, isDefault = false, className } = props;
-  const footerType = isDefault ? 'text-gray-700 text-sm text-center mx-8 md:mx-auto' : 'text-center';
-  const anchorClass = isDefault
-    ? 'text-gray-700 hover:text-black rounded-full hover:bg-orange-100 py-1 px-2 brutalist-focus transition-all duration-100'
-    : 'text-gray-500 hover:text-black rounded-full hover:bg-orange-100 py-1 px-2 no-underline brutalist-focus transition-all duration-100';
+  const footerType = isDefault
+    ? 'lettering bg-ink px-4 py-4 text-center text-sm text-white'
+    : 'lettering bg-ink px-4 py-4 text-center text-white';
+  const anchorClass =
+    'inline-block px-2 py-1 text-white no-underline transition-colors duration-100 hover:bg-brand-peach hover:text-ink comic-focus-inset';
   return (
     <footer className={className}>
       <div className={footerType}>

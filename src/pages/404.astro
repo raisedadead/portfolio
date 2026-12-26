@@ -1,36 +1,19 @@
 ---
-import { Image } from 'astro:assets';
+import StoryArt from '@/components/comic/StoryArt.astro';
 import MainLayout from '@/layouts/main-layout.astro';
-import { cn } from '@/lib/utils';
 ---
 
 <MainLayout pageTitle='Page Not Found' variant='main'>
-  <section class='mb-8 flex flex-col items-center justify-center'>
-    <div class='prose prose-lg prose-slate max-w-none text-center'>
-      <h1 class='py-4 text-display-lg tracking-tight text-slate-900'>Page Not Found</h1>
-      <p class='text-lg sm:text-xl font-medium text-slate-700'>
-        Oops! It seems you've wandered into uncharted territory.
-      </p>
-    </div>
-    <div class='my-8 flex w-full flex-col items-center justify-center'>
-      <Image src='/images/404.svg' alt='404' width={640} height={640} format='svg' />
-      <p class='mt-2 text-xs text-slate-700'>Image by storyset on Freepik</p>
-    </div>
-    <p class='mb-6 text-base sm:text-lg font-medium text-slate-700'>
-      Don't worry, even the best explorers get lost sometimes!
+  <section
+    class='panel halftone-rise flex flex-col items-center overflow-clip px-5 py-10 text-center [--panel:var(--color-brand-teal)]'
+  >
+    <div class='speed-lines' aria-hidden='true'></div>
+    <p class='title-ink relative -rotate-6 text-8xl [--title:var(--color-paper)] sm:text-9xl' aria-hidden='true'>404!</p>
+    <StoryArt name='eaten' class='munch relative my-4 w-full max-w-md' />
+    <h1 class='title-ink text-display-lg relative mb-5'>Page Not Found</h1>
+    <p class='caption-box relative mb-8 max-w-md px-4 py-2 text-lg'>
+      A bug ate this page. Or it moved to another issue.
     </p>
-    <a
-      href='/'
-      class={cn(
-        'inline-flex items-center border-2 border-black bg-orange-200 px-6 py-3 text-sm font-bold sm:text-base md:text-lg',
-        'text-black shadow-brutal-md',
-        'transition-all duration-100',
-        'hover:bg-orange-100 hover:shadow-brutal-lg',
-        'brutalist-focus',
-        'active:bg-black active:text-white active:shadow-none'
-      )}
-    >
-      Go home, explorer!
-    </a>
+    <a href='/' class='comic-button comic-button-main comic-button-lg relative'>Go to the home page</a>
   </section>
 </MainLayout>

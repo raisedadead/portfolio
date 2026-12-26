@@ -1,0 +1,36 @@
+---
+const panels = [
+  {
+    alt: 'A small smoking server stands on a wobbly stool, held up with tape and a stick.',
+    class: 'max-sm:cut-bottom-rise sm:cut-end-fwd'
+  },
+  {
+    alt: 'Many hands with tools, planks, and cables build a strong stand under the server.',
+    class: 'max-sm:cut-top-rise max-sm:cut-bottom-fall sm:cut-start-fwd sm:cut-end-back'
+  },
+  {
+    alt: 'The little server is now the keystone of a bridge of servers, and people walk across it at sunrise.',
+    class: 'max-sm:cut-top-fall sm:cut-start-back'
+  }
+];
+---
+
+<div role='group' aria-label='A comic strip without words' class='grid gap-(--gutter) sm:grid-cols-3'>
+  {
+    panels.map((panel, index) => (
+      <div class:list={['slant', panel.class]}>
+        <div class='slant-art aspect-2/1 overflow-clip sm:aspect-4/3'>
+          <img
+            src={`/images/story/server-${index + 1}.avif`}
+            alt={panel.alt}
+            width='960'
+            height='640'
+            loading='lazy'
+            decoding='async'
+            class='h-full w-full object-cover'
+          />
+        </div>
+      </div>
+    ))
+  }
+</div>
