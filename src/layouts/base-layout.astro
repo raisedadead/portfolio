@@ -27,7 +27,7 @@ const defaultTitle = "Mrugesh Mohapatra";
 const defaultDescription =
   "Namaste! I am a technologist based out of Bengaluru, India. I am passionate about Aviation, Open Source, Education for All, and Site Reliability Engineering.";
 const defaultUrl = "https://mrugesh.dev";
-const defaultImage = "http://mrugesh.dev/images/og-image.webp";
+const defaultImage = "https://mrugesh.dev/images/og-image.webp";
 const blogBaseUrl = "https://mrugesh.dev/blog";
 
 const getCanonicalUrl = (): string => {
@@ -62,7 +62,7 @@ const getCanonicalUrl = (): string => {
 const canonicalUrl = getCanonicalUrl();
 const title = pageTitle ? `${pageTitle} • Mrugesh Mohapatra` : defaultTitle;
 const description = pageDescription || defaultDescription;
-const image = pageImage || defaultImage;
+const image = new URL(pageImage || defaultImage, defaultUrl).toString();
 ---
 
 <!doctype html>
