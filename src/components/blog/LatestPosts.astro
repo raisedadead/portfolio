@@ -1,7 +1,6 @@
 ---
-import CoverFallback from '@/components/comic/CoverFallback.astro';
+import { PostCard } from '@/components/blog/post-card';
 import type { LightweightPost } from '@/types/blog';
-import { formatDate } from '@/lib/formatDate';
 
 interface Props {
   posts: Array<LightweightPost>;
@@ -11,64 +10,18 @@ interface Props {
 const { posts, total } = Astro.props;
 ---
 
-<section aria-labelledby='latest-writing' class='comic-page border-0 p-0 lg:col-span-12'>
-  <div class='panel flex flex-wrap items-center justify-between gap-4 px-5 py-5 [--panel:var(--color-caption)] sm:px-8'>
-    <h2 id='latest-writing' class='title-ink text-display-md [--title:var(--color-hero-red)]'>Latest writing</h2>
-    <a href='/blog' class='comic-button-primary inline-flex h-11 items-center px-4 text-lg'>All {total} posts</a>
+<section aria-labelledby='latest-writing' class='comic-page border-0 bg-transparent p-0 lg:col-span-12'>
+  <div class='panel reveal flex flex-wrap items-center justify-between gap-4 px-5 py-5 [--panel:var(--color-caption)] sm:px-8'>
+    <h2 id='latest-writing' class='title-ink text-display-md'>Latest writing</h2>
+    <a href='/blog' class='comic-button comic-button-md'>All {total} posts</a>
   </div>
-  <ul class='m-0 grid list-none grid-cols-1 gap-[inherit] p-0 sm:grid-cols-2 lg:grid-cols-4'>
+  <ul class='m-0 grid list-none grid-cols-1 gap-(--gutter) p-0 sm:grid-cols-2 lg:grid-cols-4'>
     {
-      posts.map((post, index) => {
-        const isExternal = post.data.source === 'freecodecamp' && post.data.externalUrl;
-        const cover = post.data.coverImage;
-        const isLead = index === 0;
-        return (
-          <li class:list={['min-w-0', isLead && 'sm:col-span-2 lg:row-span-2']}>
-            <article class='panel group h-full [--panel:white]' data-post-slug={isExternal ? undefined : post.data.slug}>
-              <a
-                href={isExternal ? post.data.externalUrl : `/blog/${post.data.slug}`}
-                target={isExternal ? '_blank' : undefined}
-                rel={isExternal ? 'noopener noreferrer' : undefined}
-                data-astro-prefetch={isExternal ? undefined : 'hover'}
-                class='comic-focus-inset flex h-full flex-col no-underline transition-colors duration-100 hover:bg-hero-yellow'
-              >
-                <div
-                  class:list={['relative w-full overflow-hidden border-b-3 border-ink', isLead ? 'aspect-video lg:aspect-auto lg:min-h-64 lg:flex-1' : 'aspect-video']}
-                  data-post-cover
-                >
-                  {cover?.url ? (
-                    <img
-                      src={cover.url}
-                      alt=''
-                      width={cover.width}
-                      height={cover.height}
-                      loading='lazy'
-                      decoding='async'
-                      class:list={['h-full w-full object-cover', isLead && 'lg:absolute lg:inset-0']}
-                    />
-                  ) : (
-                    <CoverFallback />
-                  )}
-                </div>
-                <div class:list={['flex flex-col gap-2 p-4', isLead ? 'sm:p-6' : 'flex-1']}>
-                  <h3 class:list={['text-ink', isLead ? 'text-display-sm' : 'text-xl']}>{post.data.title}</h3>
-                  {isLead && <p class='line-clamp-3 text-ink-soft group-hover:text-ink'>{post.data.brief}</p>}
-                  <p class='lettering mt-auto flex flex-wrap items-center gap-x-2 text-sm text-ink-soft group-hover:text-ink'>
-                    <span>{formatDate(new Date(post.data.publishedAt))}</span>
-                    <span aria-hidden='true'>•</span>
-                    <span>{post.data.readingTime} min read</span>
-                    {isExternal && (
-                      <span class='border-2 border-ink bg-hero-cyan px-1.5 text-xs text-ink'>
-                        freeCodeCamp<span class='sr-only'>, opens in a new tab</span>
-                      </span>
-                    )}
-                  </p>
-                </div>
-              </a>
-            </article>
-          </li>
-        );
-      })
+      posts.map((post, index) => (
+        <li class:list={['reveal min-w-0', index === 0 && 'sm:col-span-2 lg:row-span-2']}>
+          <PostCard post={post} heading='h3' size={index === 0 ? 'lead' : 'compact'} />
+        </li>
+      ))
     }
   </ul>
 </section>

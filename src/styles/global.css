@@ -50,25 +50,21 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-  --animate-fade-in-out: fade-in-out 2s ease-in-out;
-  --animate-slide-in-fade: slide-in-fade 2.5s ease-in-out;
-
   /* Container width tokens for semantic sizing */
   --width-container-sm: 48rem; /* 768px - narrow content (uses page) */
   --width-container-md: 56rem; /* 896px - standard content (index, about, blog posts) */
   --width-container-lg: 80rem; /* 1280px - wide layouts (blog index) */
 
-  /* Four-colour print: ink, paper, and the three hero inks */
-  --color-ink: #15110e;
-  --color-ink-soft: #4a433d;
-  --color-paper: #fffdf7;
-  --color-caption: #fff0a3;
-  --color-hero-red: #d81e29;
-  --color-hero-blue: #1450b4;
-  --color-hero-cyan: #5cc8f0;
-  --color-hero-yellow: #ffd21c;
+  /* Brand print: slate ink, warm paper, and the orange, teal and mint of the brand */
+  --color-ink: #0f172b;
+  --color-ink-soft: #45556c;
+  --color-paper: #fffcf7;
+  --color-caption: #ffedd4;
+  --color-brand-orange: #ff9a3d;
+  --color-brand-peach: #ffd6a7;
+  --color-brand-teal: #0b7a75;
+  --color-brand-mint: #5ee9b5;
+  --color-brand-aqua: #96f7e4;
 
   --shadow-ink-sm: 2px 2px 0 var(--color-ink);
   --shadow-ink-md: 4px 4px 0 var(--color-ink);
@@ -102,56 +98,6 @@
   --line-height-tight: 1.08;
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
-  @keyframes fade-in-out {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    10%,
-    90% {
-      opacity: 1;
-    }
-  }
-  @keyframes slide-in-fade {
-    0% {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    20%,
-    80% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
 }
 
 @utility container {
@@ -244,8 +190,12 @@
   * {
     @apply border-border;
   }
+  :root {
+    --gutter: clamp(0.5rem, 1.2vw, 0.875rem);
+  }
+
   body {
-    background: var(--color-hero-blue);
+    background: var(--color-brand-peach);
     color: var(--color-ink);
     font-family: var(--font-sans);
     /* Bangers has one weight, so a synthetic bold would smear it. */
@@ -274,11 +224,6 @@
   }
 }
 
-@utility animate-fade-in {
-  opacity: 0;
-  animation: fade-in 0.5s ease-in forwards;
-}
-
 /* Anti-bot email obfuscation: render reversed address RTL while keeping
    the text visually left-aligned inside the span. See `src/components/email.tsx`. */
 .email-rtl {
@@ -291,8 +236,8 @@
   /* A comic page: a paper sheet, inked panels, and the paper showing through as gutters */
   .comic-page {
     display: grid;
-    gap: clamp(0.5rem, 1.2vw, 0.875rem);
-    padding: clamp(0.5rem, 1.2vw, 0.875rem);
+    gap: var(--gutter);
+    padding: var(--gutter);
     border: 3px solid var(--color-ink);
     background: var(--color-paper);
   }
@@ -323,7 +268,7 @@
     padding: 1.1rem 1.5rem;
     border: 3px solid var(--color-ink);
     border-radius: 2.25rem;
-    background: white;
+    background: var(--balloon, white);
     font-family: var(--font-lettering);
     font-weight: 700;
     line-height: 1.4;
@@ -346,12 +291,12 @@
     left: calc(2.5rem + 3px);
     width: calc(1.75rem - 8px);
     height: calc(1.6rem - 8px);
-    background: white;
+    background: var(--balloon, white);
   }
 
   /* Extruded title lettering */
   .title-ink {
-    color: var(--title, var(--color-hero-yellow));
+    color: var(--title, var(--color-brand-orange));
     font-family: var(--font-display);
     letter-spacing: 0.025em;
     line-height: var(--line-height-tight);
@@ -444,6 +389,13 @@
   font-weight: 700;
 }
 
+/* Ink dots that swell down the page, drawn once by the browser */
+@utility comic-backdrop {
+  background:
+    url('../assets/halftone.svg') repeat-x 0 0 / auto 100%,
+    linear-gradient(to bottom, var(--color-brand-mint), var(--color-brand-peach) 55%, var(--color-brand-aqua));
+}
+
 @keyframes burst-in {
   from {
     opacity: 0;
@@ -452,9 +404,113 @@
   }
 }
 
+@keyframes hero-in {
+  from {
+    translate: 0 3rem;
+  }
+}
+
+@keyframes balloon-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+/* Panels stay visible throughout, so a page that never scrolls still shows them */
+@keyframes panel-in {
+  from {
+    translate: 0 2.5rem;
+    scale: 0.97;
+    rotate: 0.4deg;
+  }
+}
+
+@keyframes tiptoe {
+  from {
+    translate: -45% 0;
+  }
+}
+
+@keyframes lurk {
+  from {
+    translate: 0 70%;
+  }
+}
+
+@keyframes punch {
+  from {
+    translate: -20% 0;
+    scale: 0.8;
+    rotate: -5deg;
+  }
+}
+
+@keyframes munch {
+  50% {
+    translate: 0 4px;
+    rotate: 1deg;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   html:not([data-soft-nav]) .burst-in {
-    animation: burst-in 460ms cubic-bezier(0.2, 1.4, 0.4, 1) 260ms both;
+    animation: burst-in 460ms cubic-bezier(0.2, 1.4, 0.4, 1) 160ms both;
+  }
+
+  html:not([data-soft-nav]) .hero-in {
+    animation: hero-in 420ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  }
+
+  html:not([data-soft-nav]) .balloon-in {
+    transform-origin: 20% 120%;
+    animation: balloon-in 320ms cubic-bezier(0.2, 1.6, 0.4, 1) 520ms both;
+  }
+
+  .munch {
+    animation: munch 700ms steps(2) 6;
+  }
+
+  .cover-zoom {
+    transition: scale 320ms var(--ease-press);
+  }
+
+  a:hover .cover-zoom {
+    scale: 1.04;
+  }
+
+  /*
+    The scroll position drives these, so they cost nothing while the page is still.
+    Clip the panels around them with `overflow-clip`: `overflow-hidden` makes a panel the scroller that they follow.
+  */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: panel-in var(--ease-press) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(40%, 14rem);
+    }
+
+    .tiptoe,
+    .lurk,
+    .punch {
+      animation: tiptoe steps(12) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .lurk {
+      animation-name: lurk;
+      animation-timing-function: var(--ease-press);
+    }
+
+    .punch {
+      animation-name: punch;
+      animation-timing-function: var(--ease-press);
+    }
   }
 }
 
@@ -500,11 +556,14 @@
 
 /* Design System Consistency - Semantic utility classes for common patterns */
 
-@utility comic-button-primary {
-  --btn-bg: var(--color-hero-yellow);
+@utility comic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   border: 3px solid var(--color-ink);
-  color: var(--btn-text, var(--color-ink));
-  background-color: var(--btn-bg);
+  color: var(--color-ink);
+  background-color: var(--btn-bg, white);
   box-shadow: var(--shadow-ink-md);
   font-family: var(--font-display);
   font-weight: 400;
@@ -518,46 +577,90 @@
     color 100ms;
 }
 
-@utility comic-button-secondary {
-  --btn-bg: white;
-  border: 3px solid var(--color-ink);
-  color: var(--btn-text, var(--color-ink));
-  background-color: var(--btn-bg);
-  box-shadow: var(--shadow-ink-md);
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    translate 140ms var(--ease-press),
-    box-shadow 140ms var(--ease-press),
-    background-color 100ms,
-    color 100ms;
+/* The one main action of a view */
+@utility comic-button-main {
+  --btn-bg: var(--color-brand-mint);
 }
 
-@utility comic-button-ghost {
-  --btn-bg: transparent;
-  border: 3px solid var(--color-ink);
-  color: var(--btn-text, var(--color-ink));
-  background-color: var(--btn-bg);
-  box-shadow: var(--shadow-ink-md);
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    translate 140ms var(--ease-press),
-    box-shadow 140ms var(--ease-press),
-    background-color 100ms,
-    color 100ms;
+@utility comic-button-md {
+  height: 2.75rem;
+  padding-inline: 1rem;
+  font-size: 1.125rem;
 }
 
-@utility comic-card-hover {
+@utility comic-button-lg {
+  height: 3.5rem;
+  padding-inline: 1.75rem;
+  font-size: 1.375rem;
+}
+
+/* A popover opens in the top layer, so its place is measured from the page: below the header button. */
+@utility site-menu {
+  position: absolute;
+  inset: 4.25rem clamp(0.75rem, 3vw, 2rem) auto auto;
+  @media (width >= --theme(--breakpoint-sm)) {
+    top: 4.75rem;
+  }
+}
+
+@utility comic-card {
   border: 3px solid var(--color-ink);
   background-color: white;
-  transition: background-color 100ms;
+  transition:
+    background-color 100ms,
+    translate 140ms var(--ease-press),
+    box-shadow 140ms var(--ease-press);
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
+  font-family: var(--font-lettering);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Text links inside running copy */
+@utility comic-link {
+  color: var(--color-brand-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  &:hover {
+    background-color: var(--color-brand-peach);
+    color: var(--color-ink);
+  }
+}
+
+@utility comic-copy {
+  line-height: 1.65;
+  & > * + * {
+    margin-top: 0.75rem;
+  }
+  & a {
+    color: var(--color-brand-teal);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  & a:hover {
+    background-color: var(--color-brand-peach);
+    color: var(--color-ink);
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & li + li {
+    margin-top: 0.5rem;
+  }
 }
 
 @utility comic-input {
@@ -568,49 +671,43 @@
 }
 
 /* Additional styles for pseudo-classes */
-.comic-button-primary:hover:not(:disabled),
-.comic-button-secondary:hover:not(:disabled),
-.comic-button-ghost:hover:not(:disabled) {
-  --btn-bg: var(--color-hero-cyan);
+.comic-button:hover:not(:disabled) {
+  --btn-bg: var(--color-brand-peach);
   box-shadow: var(--shadow-ink-lg);
   translate: -2px -2px;
 }
 
-.comic-button-primary:focus-visible,
-.comic-button-secondary:focus-visible,
-.comic-button-ghost:focus-visible,
+.comic-card:hover {
+  background-color: var(--color-brand-peach);
+  box-shadow: var(--shadow-ink-md);
+  translate: -2px -2px;
+}
+
+.comic-button:focus-visible,
 .comic-input:focus-visible,
 .comic-focus:focus-visible {
-  outline: 3px solid var(--color-hero-blue);
+  outline: 3px solid var(--color-brand-teal);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px white;
 }
 
 .comic-focus-inset:focus-visible {
-  outline: 4px solid var(--color-hero-blue);
+  outline: 4px solid var(--color-brand-teal);
   outline-offset: -4px;
 }
 
-.comic-button-primary:disabled,
-.comic-button-secondary:disabled,
-.comic-button-ghost:disabled,
+.comic-button:disabled,
 .comic-input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.comic-button-primary:active:not(:disabled),
-.comic-button-secondary:active:not(:disabled),
-.comic-button-ghost:active:not(:disabled) {
+.comic-button:active:not(:disabled) {
   --btn-bg: var(--color-ink);
   color: white;
   box-shadow: none;
   translate: 4px 4px;
   transition-duration: 60ms;
-}
-
-.comic-card-hover:hover {
-  background-color: var(--color-hero-yellow);
 }
 
 /* Typography Utility Classes */
@@ -738,20 +835,14 @@ html:not(:has(article[data-post]))::view-transition-old(post-cover) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .comic-button-primary,
-  .comic-button-secondary,
-  .comic-button-ghost {
+  .comic-button,
+  .comic-card {
     translate: none !important;
   }
 }
 
-html[data-soft-nav] .animate-fade-in {
-  opacity: 1;
-  animation: none;
-}
-
 :root {
-  --curtain-color: var(--color-hero-red);
+  --curtain-color: var(--color-brand-orange);
   --curtain-cover: 240ms;
   --curtain-reveal: 320ms;
 }
@@ -785,13 +876,14 @@ html[data-soft-nav] .animate-fade-in {
 
 #page-curtain > span {
   flex: 1;
-  margin-inline: -3px;
+  margin-inline: -12%;
   border: 3px solid var(--color-ink);
+  transform: skewX(-24deg);
   background: radial-gradient(circle, rgb(0 0 0 / 0.22) 30%, transparent 33%) 0 0 / 12px 12px var(--curtain-color);
 }
 
 #page-curtain > span:nth-child(even) {
-  --curtain-color: var(--color-hero-yellow);
+  --curtain-color: var(--color-brand-teal);
 }
 
 #page-curtain[data-state='covering'] > span {
@@ -802,19 +894,42 @@ html[data-soft-nav] .animate-fade-in {
   animation: curtain-reveal var(--curtain-reveal) cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
-#page-curtain::after {
-  content: '';
+/* The caption that joins two comic panels */
+#page-curtain::before {
+  content: 'Meanwhile…';
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -26px;
-  opacity: 0;
+  z-index: 1;
+  padding: 0.5rem 1.25rem;
+  border: 3px solid var(--color-ink);
+  background: var(--color-caption);
+  box-shadow: var(--shadow-ink-lg);
+  color: var(--color-ink);
+  font-family: var(--font-lettering);
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 700;
+  translate: -50% -50%;
+  rotate: -3deg;
 }
 
-#page-curtain[data-state='covered']::after {
-  animation: curtain-wait 720ms step-end 240ms infinite;
+#page-curtain[data-direction='back']::before {
+  content: 'Previously…';
+}
+
+#page-curtain[data-state='covering']::before {
+  animation: caption-pop 160ms cubic-bezier(0.2, 1.6, 0.4, 1) 120ms both;
+}
+
+#page-curtain[data-state='revealing']::before {
+  animation: caption-pop 120ms ease-in 80ms both reverse;
+}
+
+@keyframes caption-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
 }
 
 @keyframes curtain-cover {
@@ -826,30 +941,6 @@ html[data-soft-nav] .animate-fade-in {
 @keyframes curtain-reveal {
   to {
     translate: var(--curtain-exit) 0;
-  }
-}
-
-@keyframes curtain-wait {
-  0% {
-    opacity: 1;
-    background: var(--color-ink);
-    box-shadow:
-      20px 0 rgb(0 0 0 / 0.2),
-      40px 0 rgb(0 0 0 / 0.2);
-  }
-  33% {
-    opacity: 1;
-    background: rgb(0 0 0 / 0.2);
-    box-shadow:
-      20px 0 var(--color-ink),
-      40px 0 rgb(0 0 0 / 0.2);
-  }
-  67% {
-    opacity: 1;
-    background: rgb(0 0 0 / 0.2);
-    box-shadow:
-      20px 0 rgb(0 0 0 / 0.2),
-      40px 0 var(--color-ink);
   }
 }
 

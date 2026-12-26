@@ -3,9 +3,9 @@ export const prerender = false;
 import { getCollection } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
 import BlogSearch from '@/components/blog/BlogSearch';
-import BentoGrid from '@/components/blog/BentoGrid';
-import Elsewhere from '@/components/comic/Elsewhere.astro';
+import PostGrid from '@/components/blog/PostGrid';
 import PageTitle from '@/components/comic/PageTitle.astro';
+import StoryArt from '@/components/comic/StoryArt.astro';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 
@@ -18,8 +18,15 @@ const lightweightPosts = mergeAndSortPosts(
 );
 ---
 
-<MainLayout pageTitle='Blog' pageDescription='Read articles about web development, programming, and technology'>
-  <PageTitle title='Blog' caption='Thoughts on web development, technology, and more' tone='yellow' />
+<MainLayout
+  pageTitle='Blog'
+  pageDescription='Practical guides by Mrugesh Mohapatra on the command line, Git, Docker, DNS, GitHub Actions, and AI-assisted coding.'
+  pageImage='/images/og/blog.jpg'
+  pageImageAlt='The superhero of mrugesh.dev types on a retro typewriter'
+>
+  <PageTitle title='Blog' caption='Thoughts on web development, technology, and more' tone='orange'>
+    <StoryArt name='writer' class='mx-auto w-64 self-end sm:mr-6 lg:w-88' />
+  </PageTitle>
   <section>
     {
       lightweightPosts.length === 0 ? (
@@ -30,10 +37,9 @@ const lightweightPosts = mergeAndSortPosts(
         <>
           <BlogSearch posts={lightweightPosts} client:idle />
 
-          <BentoGrid posts={lightweightPosts} initialCount={6} postsPerLoad={6} client:visible />
+          <PostGrid posts={lightweightPosts} initialCount={6} postsPerLoad={6} client:visible />
         </>
       )
     }
   </section>
-  <Elsewhere />
 </MainLayout>

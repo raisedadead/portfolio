@@ -1,8 +1,9 @@
 ---
-import Background from '@/components/background/index';
+import NextIssue from '@/components/comic/NextIssue.astro';
+import PageTitle from '@/components/comic/PageTitle.astro';
+import ScrollTop from '@/components/comic/ScrollTop.astro';
 import { Footer } from '@/components/layout/footer';
 import { Nav } from '@/components/layout/nav';
-import { ScrollButton } from '@/components/scroll-button';
 import Container from '@/components/ui/container';
 import { cn } from '@/lib/utils';
 import BaseLayout from './base-layout.astro';
@@ -12,33 +13,37 @@ export interface Props {
   pageDescription?: string;
   pageUrl?: string;
   pageImage?: string;
+  pageImageAlt?: string;
+  publishedAt?: Date;
   setCanonicalBlogBaseURL?: boolean;
   blogSlug?: string;
   showHomeButton?: boolean;
   variant?: 'main' | 'prose' | 'legal';
+  /** The date shown under the title of a legal page. */
+  updated?: string;
+  showNextIssue?: boolean;
 }
 
-const { showHomeButton = true, variant = 'main', ...baseProps } = Astro.props;
+const { showHomeButton = true, variant = 'main', updated, showNextIssue = true, ...baseProps } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
 <BaseLayout {...baseProps} showHomeButton={showHomeButton}>
   <slot name='head' slot='head' />
   <div class='container'>
-    <div class='fixed inset-0 -z-10' aria-hidden='true' transition:persist='background'>
-      <Background client:idle />
-    </div>
+    <div class='comic-backdrop fixed inset-0 -z-10' aria-hidden='true'></div>
     <Container size='lg' className='py-3 sm:py-5'>
       <main>
         <Nav
           className='relative z-20 mb-3 sm:mb-4'
           showHomeButton={showHomeButton}
           currentPath={Astro.url.pathname}
-          client:load
         />
         <div class='comic-page' data-page-content>
           {
             variant === 'legal' ? (
+              <>
+              <PageTitle title={baseProps.pageTitle ?? ''} caption={`Last updated: ${updated}`} tone='peach' />
               <div
                 class={cn(
                   'panel [--panel:white]',
@@ -46,18 +51,20 @@ const currentYear = new Date().getFullYear();
                   'prose-p:my-2 prose-p:leading-relaxed prose-p:text-ink',
                   'prose-headings:text-ink prose-headings:font-normal',
                   'prose-strong:text-ink prose-li:text-ink',
-                  'prose-a:text-hero-blue prose-a:underline'
+                  'prose-a:text-brand-teal prose-a:underline'
                 )}
               >
                 <slot />
               </div>
+              </>
             ) : (
               <slot />
             )
           }
+          {showNextIssue && <NextIssue />}
         </div>
         <Footer currentYear={currentYear} isDefault={true} className='mt-4' />
-        <ScrollButton className='fixed right-4 bottom-4 z-20' client:visible />
+        <ScrollTop />
       </main>
     </Container>
   </div>

@@ -1,26 +1,37 @@
 import type { PostWithTags, Tag } from '@/types/blog';
 
+type TierSpan = {
+  className: string;
+  isSplash: boolean;
+};
+
+const TIERS = [1, 3, 2];
+const CYCLE = TIERS.reduce((sum, size) => sum + size, 0);
+const SPLASH: TierSpan = { className: 'sm:col-span-2 lg:col-span-6', isSplash: true };
+
+const spanInTier = (position: number, filled: number): TierSpan => {
+  if (filled === 1) {
+    return SPLASH;
+  }
+  if (filled === 2) {
+    return { className: 'lg:col-span-3', isSplash: false };
+  }
+  return { className: position === 2 ? 'sm:col-span-2 lg:col-span-2' : 'lg:col-span-2', isSplash: false };
+};
+
 /**
- * Calculates grid span properties for bento-grid blog layout
- * Pattern repeats every 6 cards with alternating large/small spans
+ * Lays posts out like a comic page: a splash panel, a tier of three, then a tier of two.
+ * The panels of a short last tier widen, so no row has a hole.
  */
-
-interface GridSpanResult {
-  desktop: string;
-  height: string;
-}
-
-export function getBentoGridSpan(index: number): GridSpanResult {
-  const patterns: Array<GridSpanResult> = [
-    { desktop: 'lg:col-span-3', height: 'h-64' },
-    { desktop: 'lg:col-span-2', height: 'h-48' },
-    { desktop: 'lg:col-span-5', height: 'h-56' },
-    { desktop: 'lg:col-span-2', height: 'h-48' },
-    { desktop: 'lg:col-span-3', height: 'h-64' },
-    { desktop: 'lg:col-span-5', height: 'h-40' }
-  ];
-
-  return patterns[index % 6];
+export function getTierSpan(index: number, total: number): TierSpan {
+  let start = index - (index % CYCLE);
+  for (const size of TIERS) {
+    if (index < start + size) {
+      return spanInTier(index - start, Math.min(size, total - start));
+    }
+    start += size;
+  }
+  return SPLASH;
 }
 
 /**

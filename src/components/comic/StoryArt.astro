@@ -1,0 +1,28 @@
+---
+interface Props {
+  name: 'punch' | 'vulnerability' | 'escape' | 'maintainer' | 'writer' | 'eaten';
+  class?: string;
+}
+
+const sizes = {
+  punch: [640, 419],
+  vulnerability: [400, 410],
+  escape: [480, 408],
+  maintainer: [704, 462],
+  writer: [704, 496],
+  eaten: [800, 631]
+};
+
+const { name, class: className } = Astro.props;
+const [width, height] = sizes[name];
+---
+
+<img
+  src={`/images/story/${name}.avif`}
+  alt=''
+  width={width}
+  height={height}
+  loading='lazy'
+  decoding='async'
+  class:list={['pointer-events-none h-auto select-none', className]}
+/>

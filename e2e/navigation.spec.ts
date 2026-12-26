@@ -101,33 +101,55 @@ test.describe('Navigation', () => {
     await page.goto('/blog');
 
     // Click on home/logo link
-    const homeLink = page.getByRole('link', { name: /go home/i });
+    const homeLink = page.getByRole('link', { name: /^mrugesh\.dev/ });
     await homeLink.click();
 
     // Should be on homepage
     await expect(page).toHaveURL('/');
   });
 
-  test('menu supports keyboard navigation and exposes the active item', async ({ page }) => {
+  test('phone menu works from the keyboard and needs no React', async ({ page }) => {
+    const scripts: Array<string> = [];
+    page.on('response', async (response) => {
+      if (response.request().resourceType() === 'script') {
+        scripts.push(await response.text().catch(() => ''));
+      }
+    });
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/');
-    await page.locator('astro-island[component-url*="nav."]:not([ssr])').waitFor();
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('astro-island')).toHaveCount(0);
+    expect(scripts.some((source) => source.includes('hydrateRoot'))).toBe(false);
+
     const trigger = page.getByRole('button', { name: 'Open navigation menu' });
+    const menu = page.getByRole('list', { name: 'Menu' });
     await trigger.focus();
     await page.keyboard.press('Enter');
-    const blog = page.getByRole('menuitem', { name: 'Blog' });
-    await expect(blog).toBeVisible();
-    const menu = page.getByRole('menu');
-    const activeId = await menu.getAttribute('aria-activedescendant');
-    expect(activeId).toBeTruthy();
-    await expect(blog).toHaveAttribute('id', activeId!);
+    await expect(menu).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(menu).not.toBeVisible();
+    await expect(menu).toBeHidden();
     await expect(trigger).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(blog).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(menu.getByRole('link', { name: 'Blog' })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/blog/);
+    await expect(menu).toBeHidden();
+  });
+
+  test('phone menu opens right below its button', async ({ page }) => {
+    for (const width of [320, 700]) {
+      await page.setViewportSize({ width, height: 667 });
+      await page.goto('/');
+      const trigger = page.getByRole('button', { name: 'Open navigation menu' });
+      await trigger.click();
+      const button = (await trigger.boundingBox())!;
+      const menu = (await page.getByRole('list', { name: 'Menu' }).boundingBox())!;
+      expect(menu.y - (button.y + button.height)).toBeCloseTo(8, 0);
+      expect(menu.x + menu.width).toBeCloseTo(button.x + button.width, 0);
+      await page.mouse.click(20, 600);
+      await expect(page.getByRole('list', { name: 'Menu' })).toBeHidden();
+    }
   });
 
   test('scroll-to-top supports keyboard activation', async ({ page }) => {
@@ -155,19 +177,30 @@ test.describe('Navigation', () => {
   });
 });
 
-test.describe('View Transitions', () => {
-  test('navigation preserves the document and background canvas', async ({ page }) => {
-    await page.goto('/');
-    const canvas = page.locator('canvas');
-    await expect(canvas).toBeVisible();
-    const originalDocument = await page.evaluateHandle(() => document);
-    await page.evaluate(() => {
-      document.querySelector('canvas')!.dataset.navigationProbe = 'present';
+test.describe('Name pronunciation', () => {
+  test('loads the recording only when the speech balloon is pressed', async ({ page }) => {
+    const recordings: Array<string> = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/audio/')) {
+        recordings.push(request.url());
+      }
     });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('heading', { level: 1 }).click();
+    expect(recordings).toEqual([]);
+    await page.getByRole('button', { name: /pronunciation/ }).click();
+    await expect.poll(() => recordings.length).toBeGreaterThan(0);
+  });
+});
+
+test.describe('View Transitions', () => {
+  test('navigation preserves the document', async ({ page }) => {
+    await page.goto('/');
+    const originalDocument = await page.evaluateHandle(() => document);
     await page.getByRole('link', { name: /blog/i }).first().click();
     await expect(page).toHaveURL(/\/blog/);
     expect(await page.evaluate((previousDocument) => previousDocument === document, originalDocument)).toBe(true);
-    await expect(canvas).toHaveAttribute('data-navigation-probe', 'present');
   });
 
   test('blog cover images stay above their placeholder after navigation', async ({ page }) => {

@@ -4,10 +4,10 @@ export const prerender = false;
 import { getCollection } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
 import BlogSearch from '@/components/blog/BlogSearch';
-import BentoGrid from '@/components/blog/BentoGrid';
-import Elsewhere from '@/components/comic/Elsewhere.astro';
+import PostGrid from '@/components/blog/PostGrid';
 import PageTitle from '@/components/comic/PageTitle.astro';
 import { getTagBySlug, filterPostsByTag } from '@/lib/blog-utils';
+import { toJsonLd } from '@/lib/structured-data';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 import type { LightweightPost } from '@/types/blog';
@@ -35,6 +35,7 @@ const sortedPosts = posts.sort(
 // SEO metadata
 const pageTitle = `${tag.name} Posts`;
 const pageDescription = `Browse all blog posts tagged with ${tag.name}`;
+const cover = sortedPosts[0]?.data.coverImage;
 const canonicalURL = new URL(`/blog/tags/${tag.slug}`, Astro.site).toString();
 
 // Structured data for tag page
@@ -49,7 +50,7 @@ const structuredData = {
     '@type': 'BlogPosting',
     headline: post.data.title,
     datePublished: post.data.publishedAt,
-    url: new URL(`/blog/${post.data.slug}`, Astro.site).toString()
+    url: post.data.externalUrl ?? new URL(`/blog/${post.data.slug}`, Astro.site).toString()
   }))
 };
 ---
@@ -58,13 +59,14 @@ const structuredData = {
   pageTitle={pageTitle}
   pageDescription={pageDescription}
   pageUrl={canonicalURL}
-  pageImage={posts[0]?.data.coverImage?.url}
+  pageImage={cover?.url}
+  pageImageAlt={cover && (cover.alt || sortedPosts[0].data.title)}
 >
-  <script type='application/ld+json' is:inline set:html={JSON.stringify(structuredData)} />
+  <script type='application/ld+json' is:inline set:html={toJsonLd(structuredData)} />
   <PageTitle
     title={`Posts tagged with "${tag.name}"`}
     caption={`${sortedPosts.length} ${sortedPosts.length === 1 ? 'post' : 'posts'} found`}
-    tone='blue'
+    tone='mint'
   />
   <section>
     {
@@ -76,13 +78,13 @@ const structuredData = {
         <>
           <BlogSearch posts={allPosts} client:idle />
 
-          <BentoGrid posts={sortedPosts} initialCount={6} postsPerLoad={3} client:visible />
+          <PostGrid posts={sortedPosts} initialCount={6} postsPerLoad={3} client:visible />
 
           {/* View All Tags Button */}
-          <div class='flex justify-center py-8'>
+          <div class='flex justify-center py-6'>
             <a
               href='/blog/tags'
-              class='comic-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-xl'
+              class='comic-button comic-button-lg'
               aria-label='View all tags'
             >
               <span aria-hidden='true'>←</span>
@@ -93,5 +95,4 @@ const structuredData = {
       )
     }
   </section>
-  <Elsewhere />
 </MainLayout>

@@ -1,9 +1,9 @@
 import { CustomLink as Link } from './custom-link';
 
-const iconButtonClasses = 'comic-button-primary inline-flex h-11 w-11 items-center justify-center p-2';
+const iconButtonClasses = 'comic-button h-10 w-10 sm:h-11 sm:w-11';
 
 export const Social = () => (
-  <div className='mx-auto mt-2 mb-1 flex flex-row items-center justify-center gap-2.5'>
+  <div className='mx-auto flex flex-row items-center justify-center gap-1.5 sm:gap-2.5'>
     <Link
       href='https://twitter.com/raisedadead'
       aria-label='Twitter'

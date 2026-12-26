@@ -11,7 +11,7 @@ export const Footer: React.FC<FooterProps> = (props: FooterProps) => {
     ? 'lettering bg-ink px-4 py-4 text-center text-sm text-white'
     : 'lettering bg-ink px-4 py-4 text-center text-white';
   const anchorClass =
-    'inline-block px-2 py-1 text-white no-underline transition-colors duration-100 hover:bg-hero-yellow hover:text-ink comic-focus-inset';
+    'inline-block px-2 py-1 text-white no-underline transition-colors duration-100 hover:bg-brand-peach hover:text-ink comic-focus-inset';
   return (
     <footer className={className}>
       <div className={footerType}>

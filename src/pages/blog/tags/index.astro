@@ -4,9 +4,9 @@ export const prerender = false;
 import { getCollection } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
 import TagCard from '@/components/blog/TagCard';
-import Elsewhere from '@/components/comic/Elsewhere.astro';
 import PageTitle from '@/components/comic/PageTitle.astro';
 import { getTagsWithCount } from '@/lib/blog-utils';
+import { toJsonLd } from '@/lib/structured-data';
 import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 
@@ -40,9 +40,9 @@ const structuredData = {
 };
 ---
 
-<MainLayout pageTitle='Blog Tags' pageDescription='Browse all blog posts organized by tags' pageUrl={canonicalURL}>
-  <script type='application/ld+json' is:inline set:html={JSON.stringify(structuredData)} />
-  <PageTitle title='Blog Tags' caption='Browse posts by topic' tone='blue' />
+<MainLayout pageTitle='Blog Tags' pageDescription='Browse all blog posts organized by tags' pageUrl={canonicalURL} pageImage='/images/og/blog.jpg'>
+  <script type='application/ld+json' is:inline set:html={toJsonLd(structuredData)} />
+  <PageTitle title='Blog Tags' caption='Browse posts by topic' tone='mint' />
   <section>
     {
       tagsWithCount.length === 0 ? (
@@ -50,17 +50,17 @@ const structuredData = {
           <p class='text-base text-ink-soft sm:text-lg'>No tags found yet. Check back soon!</p>
         </div>
       ) : (
-        <div class='grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3'>
+        <div class='grid grid-cols-1 gap-(--gutter) sm:grid-cols-2 lg:grid-cols-3'>
           {tagsWithCount.map((tag) => (
             <TagCard name={tag.name} slug={tag.slug} count={tag.count} />
           ))}
         </div>
       )
     }
-    <div class='flex justify-center py-8'>
+    <div class='flex justify-center py-6'>
       <a
         href='/blog'
-        class='comic-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-xl'
+        class='comic-button comic-button-lg'
         aria-label='Back to blog'
       >
         <span aria-hidden='true'>←</span>
@@ -68,5 +68,4 @@ const structuredData = {
       </a>
     </div>
   </section>
-  <Elsewhere />
 </MainLayout>

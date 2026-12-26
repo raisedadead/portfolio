@@ -43,7 +43,7 @@ const accessibilityRules = [
 
 const filesWhereWorkersTypesBreakDomAppend = [
   'src/__tests__/unit/consent.test.ts',
-  'src/components/blog/BentoGrid.tsx',
+  'src/components/blog/PostGrid.tsx',
   'src/lib/utils.ts'
 ];
 

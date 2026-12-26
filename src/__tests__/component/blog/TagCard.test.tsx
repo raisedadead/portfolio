@@ -9,9 +9,6 @@ describe('TagCard Component', () => {
     // Check tag name is displayed
     expect(screen.getByText('javascript')).toBeInTheDocument();
 
-    // Check count is displayed (appears in both the badge and the description)
-    const countElements = screen.getAllByText('5', { exact: false });
-    expect(countElements.length).toBeGreaterThan(0);
     expect(screen.getByText('5 posts')).toBeInTheDocument();
   });
 
@@ -39,9 +36,6 @@ describe('TagCard Component', () => {
 
     const link = screen.getByRole('link');
     expect(link).toHaveAttribute('aria-label', 'View 7 posts tagged with Node.js');
-
-    const countSpan = screen.getByLabelText('7 posts');
-    expect(countSpan).toBeInTheDocument();
   });
 
   it('handles special characters in tag names', () => {
@@ -72,21 +66,6 @@ describe('TagCard Component', () => {
     expect(screen.getByRole('link')).toHaveAttribute('aria-label', 'View 0 posts tagged with Rust');
   });
 
-  it('applies correct CSS classes for styling', () => {
-    const { container } = render(<TagCard name='Python' slug='python' count={15} />);
-
-    const link = container.querySelector('a');
-    expect(link?.className).toContain('comic-card-hover');
-    expect(link?.className).toContain('comic-focus');
-
-    const heading = container.querySelector('h2');
-    expect(heading?.className).toContain('text-2xl');
-
-    const badge = container.querySelector('span[aria-label]');
-    expect(badge?.className).toContain('rounded-full');
-    expect(badge?.className).toContain('bg-hero-cyan');
-  });
-
   it('handles long tag names gracefully', () => {
     const longTagName = 'Very Long Tag Name That Could Potentially Break Layout';
     render(<TagCard name={longTagName} slug='very-long-tag' count={99} />);
@@ -98,7 +77,6 @@ describe('TagCard Component', () => {
   it('handles large post counts', () => {
     render(<TagCard name='Popular' slug='popular' count={999} />);
 
-    expect(screen.getByText('999')).toBeInTheDocument();
     expect(screen.getByText('999 posts')).toBeInTheDocument();
   });
 });

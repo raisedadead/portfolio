@@ -1,4 +1,7 @@
 ---
+import { LinkCard } from '@/components/comic/link-card';
+import StoryArt from '@/components/comic/StoryArt.astro';
+
 const teamUps = [
   {
     href: 'https://www.freecodecamp.org/news/author/mrugesh/',
@@ -10,25 +13,18 @@ const teamUps = [
 ];
 ---
 
-<section aria-labelledby='team-ups' class='panel panel-slant panel-slant-end lg:col-span-5'>
-  <div class='panel-art halftone-flat px-5 py-7 [--panel:var(--color-hero-yellow)] sm:px-8 lg:pl-24'>
-    <h2 id='team-ups' class='title-ink text-display-md mb-5 [--title:white]'>Team-ups</h2>
-    <ul class='m-0 list-none space-y-3 p-0'>
+<section aria-labelledby='team-ups' class='panel panel-slant panel-slant-end reveal lg:col-span-5'>
+  <div class='panel-art halftone-flat px-5 pt-7 [--panel:var(--color-brand-peach)] sm:px-8 lg:pl-24'>
+    <h2 id='team-ups' class='title-ink text-display-md mb-5'>Team-ups</h2>
+    <ul class='m-0 list-none space-y-(--gutter) p-0'>
       {
         teamUps.map((item) => (
           <li>
-            <a
-              href={item.href}
-              data-astro-prefetch='false'
-              data-astro-reload
-              class='group comic-focus block border-3 border-ink bg-white px-4 py-3 no-underline transition-colors duration-100 hover:bg-caption'
-            >
-              <span class='block font-display text-xl tracking-wide text-ink group-hover:text-hero-red'>{item.title}</span>
-              <span class='block text-sm text-ink-soft'>{item.text}</span>
-            </a>
+            <LinkCard {...item} data-astro-prefetch='false' data-astro-reload />
           </li>
         ))
       }
     </ul>
+    <StoryArt name='maintainer' class='mx-auto mt-5 w-full max-w-80' />
   </div>
 </section>

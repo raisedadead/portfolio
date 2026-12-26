@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vite-plus/test';
 import type { LightweightPost } from '@/types/blog';
-import BlogGridWithLoadMore from '@/components/blog/BentoGrid';
+import PostGrid from '@/components/blog/PostGrid';
 
 vi.mock('@sentry/astro', () => ({ metrics: { count: vi.fn() } }));
 
@@ -19,9 +19,9 @@ const posts: Array<LightweightPost> = Array.from({ length: 10 }, (_, i) => ({
   }
 }));
 
-describe('BlogGridWithLoadMore', () => {
+describe('PostGrid', () => {
   it('reveals the next batch immediately and stops at the end', () => {
-    render(<BlogGridWithLoadMore posts={posts} />);
+    render(<PostGrid posts={posts} />);
     expect(screen.getAllByRole('article')).toHaveLength(6);
     expect(screen.getByText('Showing 6 of 10')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Load 4 more' }));
@@ -31,7 +31,7 @@ describe('BlogGridWithLoadMore', () => {
   });
 
   it('honors custom batch sizes', () => {
-    render(<BlogGridWithLoadMore posts={posts} initialCount={2} postsPerLoad={4} />);
+    render(<PostGrid posts={posts} initialCount={2} postsPerLoad={4} />);
     expect(screen.getAllByRole('article')).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: 'Load 4 more' }));
     expect(screen.getAllByRole('article')).toHaveLength(6);
@@ -40,7 +40,7 @@ describe('BlogGridWithLoadMore', () => {
   it('filters by a shared tag in place and clears on a second press', () => {
     const zsh = { name: 'Zsh', slug: 'zsh' };
     const tagged = posts.map((post, i) => ({ ...post, data: { ...post.data, tags: i < 3 ? [zsh] : [] } }));
-    render(<BlogGridWithLoadMore posts={tagged} />);
+    render(<PostGrid posts={tagged} />);
     const chip = screen.getByRole('button', { name: /#zsh/ });
     fireEvent.click(chip);
     expect(chip).toHaveAttribute('aria-pressed', 'true');
@@ -51,7 +51,7 @@ describe('BlogGridWithLoadMore', () => {
   });
 
   it('renders cover metadata and the local article destination', () => {
-    render(<BlogGridWithLoadMore posts={[posts[0]]} />);
+    render(<PostGrid posts={[posts[0]]} />);
     const image = screen.getByAltText('Cover 0');
     expect(image).toHaveAttribute('src', posts[0].data.coverImage?.url);
     expect(image).toHaveAttribute('width', '1280');
@@ -71,28 +71,27 @@ describe('BlogGridWithLoadMore', () => {
         coverImage: { url: 'https://cdn.freecodecamp.org/cover.webp' }
       }
     };
-    render(<BlogGridWithLoadMore posts={[external]} />);
+    render(<PostGrid posts={[external]} />);
     expect(screen.getByRole('link')).toHaveAttribute('href', external.data.externalUrl);
     expect(screen.getByRole('link')).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link')).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.getByRole('img')).toHaveAttribute('src', external.data.coverImage?.url);
   });
 
-  it('prefetches the next covers and cleans up links on unmount', () => {
-    const { unmount } = render(<BlogGridWithLoadMore posts={posts} />);
-    const prefetch = document.head.querySelector(`link[rel="prefetch"][href="${posts[6].data.coverImage?.url}"]`);
-    expect(prefetch).toHaveAttribute('as', 'image');
-    unmount();
-    expect(prefetch).not.toBeInTheDocument();
+  it('loads only the first cover early and does not fetch covers that are not shown', () => {
+    render(<PostGrid posts={posts} />);
+    const covers = screen.getAllByRole('img');
+    expect(covers.map((cover) => cover.getAttribute('loading'))).toEqual(['eager', ...Array(5).fill('lazy')]);
+    expect(document.head.querySelector('link[rel="prefetch"]')).toBeNull();
   });
 
   it('renders posts without covers and handles an empty list', () => {
     const { rerender } = render(
-      <BlogGridWithLoadMore posts={[{ ...posts[0], data: { ...posts[0].data, coverImage: undefined } }]} />
+      <PostGrid posts={[{ ...posts[0], data: { ...posts[0].data, coverImage: undefined } }]} />
     );
     expect(screen.getByRole('link')).toHaveAttribute('href', '/blog/post-0');
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    rerender(<BlogGridWithLoadMore posts={[]} />);
+    rerender(<PostGrid posts={[]} />);
     expect(screen.queryByRole('article')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });

@@ -30,7 +30,7 @@ export default function BlogLoadMore({ totalPosts, visiblePosts, postsPerLoad, s
   };
 
   return (
-    <div className='flex flex-col items-center gap-3 py-8'>
+    <div className='flex flex-col items-center gap-3 py-6'>
       {hasMore ? (
         <>
           <p className='caption-box px-3 py-1 text-center'>
@@ -40,7 +40,7 @@ export default function BlogLoadMore({ totalPosts, visiblePosts, postsPerLoad, s
           <button
             type='button'
             onClick={handleLoadMore}
-            className='comic-button-secondary inline-flex h-14 w-full items-center justify-center gap-2 px-6 py-3 text-xl sm:w-auto sm:min-w-[280px]'
+            className='comic-button comic-button-lg w-full sm:w-auto sm:min-w-70'
           >
             <span>Load {Math.min(postsPerLoad, totalPosts - visiblePosts)} more</span>
             <span aria-hidden='true'>↓</span>

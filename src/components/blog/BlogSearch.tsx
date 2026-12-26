@@ -118,7 +118,7 @@ export default function BlogSearch({ posts }: Props) {
   const showResults = isOpen && searchQuery.trim() !== '' && filteredPosts.length > 0;
 
   return (
-    <div ref={searchRef} className='relative mb-2.5'>
+    <div ref={searchRef} className='relative mb-(--gutter)'>
       {/* Search Input */}
       <div className='relative'>
         <label htmlFor='blog-search-input' className='sr-only'>
@@ -178,26 +178,19 @@ export default function BlogSearch({ posts }: Props) {
                       id={`search-result-${index}`}
                       role='option'
                       aria-selected={index === selectedIndex}
-                      className={`block cursor-pointer p-4 no-underline transition-all duration-100 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-hero-blue ${
-                        index === selectedIndex ? 'bg-hero-yellow' : 'hover:bg-caption'
+                      className={`block cursor-pointer p-4 no-underline transition-all duration-100 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-brand-teal ${
+                        index === selectedIndex ? 'bg-brand-peach' : 'hover:bg-caption'
                       }`}
                       onClick={handleResultClick}
                     >
                       <div className='mb-1 flex items-center gap-2'>
                         <span className='font-bold text-ink'>{post.data.title}</span>
-                        {isExternal && (
-                          <span className='lettering shrink-0 border-2 border-ink bg-hero-cyan px-1.5 py-0.5 text-xs text-ink'>
-                            freeCodeCamp
-                          </span>
-                        )}
+                        {isExternal && <span className='chip shrink-0 bg-brand-mint'>freeCodeCamp</span>}
                       </div>
                       <p className='mb-2 line-clamp-2 text-sm text-ink-soft'>{post.data.brief}</p>
                       <div className='flex flex-wrap gap-2'>
                         {post.data.tags.slice(0, 3).map((tag) => (
-                          <span
-                            key={tag.slug}
-                            className='lettering border-2 border-ink bg-caption px-2 py-0.5 text-xs text-ink'
-                          >
+                          <span key={tag.slug} className='chip bg-caption'>
                             {tag.name}
                           </span>
                         ))}

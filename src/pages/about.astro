@@ -1,64 +1,54 @@
 ---
 export const prerender = true;
-import { Email } from '@/components/email';
-import { ExpandableSection as ES } from '@/components/expandable-section';
+import GearPanel from '@/components/comic/GearPanel.astro';
 import PageTitle from '@/components/comic/PageTitle.astro';
+import StoryArt from '@/components/comic/StoryArt.astro';
+import { Email } from '@/components/email';
 import MainLayout from '@/layouts/main-layout.astro';
 ---
 
-<MainLayout pageTitle='Legal - About & Contact' variant='main'>
-  <PageTitle title='About & Contact' caption='Legal information you should be aware of.' tone='blue' />
-  <section class='panel px-4 py-6 sm:px-8'>
-    <ul class='list-none space-y-4'>
-      <li>
-        <ES title='About' labels={[{ name: 'legal', color: 'blue' }]} defaultOpen={true} client:visible>
-          <p class='mb-4 text-lg sm:px-8'>
-            Mrugesh Mohapatra is a software & cloud infrastructure consultant, operating as a sole proprietor of{' '}
-            <strong class='font-semibold'> Mrugesh Mohapatra Co. </strong>{' '}
-            ("the business") based in Bhubaneswar & Bengaluru, India, registered with Ministry of Micro Small and Medium Enterprises,
-            Government of India under the "Udyam" scheme.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES
-          title='Business, Billing & Tax'
-          labels={[
-            { name: 'legal', color: 'blue' },
-            { name: 'business', color: 'green' }
-          ]}
-          defaultOpen={true}
-          client:visible
-        >
-          <p class='mb-4 text-center text-lg font-bold'>Udyam Registration Number: UDYAM-OD-19-0026052</p>
-          <p class='mb-4 text-lg sm:px-8'>
-            GSTIN, HSN Codes for services, PAN, and other business-related information is available in the documents,
-            such as the pro-forma invoice, billing invoice, etc., sent automatically on completion of a transaction.
-            Please get in touch if you are still waiting to receive them.
-          </p>
-          <p class='mb-4 text-lg sm:px-8'>
-            <strong class='font-semibold'>
-              Tax details for Transactions made outside India:{' '}
-            </strong>
-            Please get in touch, we will accommodate documents where feasible as per your needs.
-          </p>
-        </ES>
-      </li>
-      <li>
-        <ES title='Contact' labels={[{ name: 'contact', color: 'orange' }]} defaultOpen={false} client:visible>
-          <p class='mb-2 text-lg font-semibold sm:px-8'>Registered Office</p>
-          <p class='mb-4 text-lg sm:px-8'>
-            Mrugesh Mohapatra Co. - 2nd Floor (Proworks),
-            <br />
-            235, 13th Cross Rd, Indira Nagar II Stage,
-            <br />
-            Bengaluru, Karnataka, India - 560038
-          </p>
-          <p class='mb-4 text-lg font-bold sm:px-8'>
-            <Email />
-          </p>
-        </ES>
-      </li>
-    </ul>
-  </section>
+<MainLayout
+  pageTitle='About & Contact'
+  pageDescription='Mrugesh Mohapatra is a software and cloud infrastructure consultant in Bengaluru, India. Business, billing, tax, and contact details.'
+  pageImage='/images/og/about.jpg'
+  pageImageAlt='The superhero of mrugesh.dev holds up an arch of servers while students walk through'
+  variant='main'
+>
+  <PageTitle title='About & Contact' caption='Legal information you should be aware of.' tone='mint'>
+    <StoryArt name='maintainer' class='mx-auto w-64 self-end sm:mr-6 lg:w-88' />
+  </PageTitle>
+  <div class='grid gap-(--gutter) lg:grid-cols-2'>
+    <GearPanel heading='h2' title='About'>
+      <p>
+        Mrugesh Mohapatra is a software & cloud infrastructure consultant, operating as a sole proprietor of{' '}
+        <strong>Mrugesh Mohapatra Co.</strong> ("the business") based in Bhubaneswar & Bengaluru, India, registered with
+        Ministry of Micro Small and Medium Enterprises, Government of India under the "Udyam" scheme.
+      </p>
+      <p><strong>Udyam Registration Number: UDYAM-OD-19-0026052</strong></p>
+    </GearPanel>
+    <GearPanel heading='h2' title='Contact'>
+      <p><strong>Registered Office</strong></p>
+      <p>
+        Mrugesh Mohapatra Co. - 2nd Floor (Proworks),
+        <br />
+        235, 13th Cross Rd, Indira Nagar II Stage,
+        <br />
+        Bengaluru, Karnataka, India - 560038
+      </p>
+      <p><strong><Email /></strong></p>
+    </GearPanel>
+    <div class='grid lg:col-span-2'>
+      <GearPanel heading='h2' title='Business, Billing & Tax'>
+        <p>
+          GSTIN, HSN Codes for services, PAN, and other business-related information is available in the documents, such as
+          the pro-forma invoice, billing invoice, etc., sent automatically on completion of a transaction. Please get in
+          touch if you are still waiting to receive them.
+        </p>
+        <p>
+          <strong>Tax details for Transactions made outside India:</strong> Please get in touch, we will accommodate
+          documents where feasible as per your needs.
+        </p>
+      </GearPanel>
+    </div>
+  </div>
 </MainLayout>

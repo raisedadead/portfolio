@@ -1,31 +1,27 @@
 import { Nav } from '@/components/layout/nav';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vite-plus/test';
 
 describe('Nav', () => {
-  it('opens the real menu with accessible links and closes on Escape', async () => {
-    render(<Nav />);
+  it('connects the menu button to a menu with every section', () => {
+    render(<Nav currentPath='/uses' />);
     const trigger = screen.getByRole('button', { name: 'Open navigation menu' });
-    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
-    fireEvent.click(trigger);
-    const menu = await screen.findByRole('menu');
-    const blog = screen.getByRole('menuitem', { name: 'Blog' });
-    expect(blog).toHaveAttribute('href', '/blog');
-    expect(screen.getByRole('menuitem', { name: 'Uses' })).toHaveAttribute('href', '/uses');
-    expect(screen.getByRole('menuitem', { name: 'About' })).toHaveAttribute('href', '/about');
-    fireEvent.keyDown(menu, { key: 'ArrowDown' });
-    await waitFor(() => expect(menu).toHaveAttribute('aria-activedescendant', blog.id));
-    expect(blog.id).not.toBe('');
-    fireEvent.keyDown(menu, { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
-    await waitFor(() => expect(trigger).toHaveFocus());
+    const menu = screen.getByRole('list', { name: 'Menu' });
+    expect(trigger).toHaveAttribute('popovertarget', menu.id);
+    expect(menu).toHaveAttribute('popover');
+    expect(
+      within(menu)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href'))
+    ).toEqual(['/blog', '/uses', '/about']);
+    expect(within(menu).getByRole('link', { name: 'Uses' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('can omit the home link', () => {
     const { rerender } = render(<Nav />);
-    expect(screen.getByRole('link', { name: 'Go Home' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /^mrugesh\.dev/ })).toHaveAttribute('href', '/');
     rerender(<Nav showHomeButton={false} />);
-    expect(screen.queryByRole('link', { name: 'Go Home' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^mrugesh\.dev/ })).not.toBeInTheDocument();
   });
 
   it('marks the current section in the inline links', () => {

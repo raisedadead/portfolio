@@ -6,12 +6,13 @@ import MainLayout from '@/layouts/main-layout.astro';
 import PostBlock from '@/components/blog/PostBlock.astro';
 import PostCode from '@/components/blog/PostCode.astro';
 import PostImage from '@/components/blog/PostImage.astro';
-import CoverFallback from '@/components/comic/CoverFallback.astro';
-import Elsewhere from '@/components/comic/Elsewhere.astro';
+import { CoverFallback } from '@/components/comic/cover-fallback';
+import { LinkCard } from '@/components/comic/link-card';
 import { getAdjacentPosts } from '@/lib/blog-utils';
 import { formatDate } from '@/lib/formatDate';
 import { mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 import { anchorHeadings } from '@/lib/post-outline';
+import { postData, toJsonLd } from '@/lib/structured-data';
 import { cn } from '@/lib/utils';
 import {
   extractBrief,
@@ -54,7 +55,29 @@ const coverImageUrl = mediaValueToUrl(data.cover);
 const pageImage = coverImageUrl;
 ---
 
-<MainLayout pageTitle={pageTitle} pageDescription={pageDescription} pageImage={pageImage} variant='prose'>
+<MainLayout
+  pageTitle={pageTitle}
+  pageDescription={pageDescription}
+  pageImage={pageImage}
+  pageImageAlt={pageImage && (data.cover?.alt || data.title)}
+  publishedAt={publishedAt}
+  variant='prose'
+>
+  <script
+    type='application/ld+json'
+    is:inline
+    slot='head'
+    set:html={toJsonLd(
+      postData({
+        title: data.title,
+        description: pageDescription,
+        path: `/blog/${entry.id}`,
+        image: coverImageUrl,
+        publishedAt,
+        tags: tags.map((tag) => tag.name)
+      })
+    )}
+  />
   <article
     class={cn(
       'panel min-w-0 overflow-hidden [--panel:white]'
@@ -86,7 +109,7 @@ const pageImage = coverImageUrl;
     <!-- Content Container -->
     <div class='mx-auto max-w-4xl p-5 sm:p-10'>
       <!-- Title -->
-      <h1 class='text-display-lg mb-6 text-ink'>
+      <h1 class='text-display-md mb-6 text-ink'>
         {data.title}
       </h1>
 
@@ -106,7 +129,7 @@ const pageImage = coverImageUrl;
                 <li>
                   <a
                     href={`/blog/tags/${tag.slug}`}
-                    class='lettering inline-flex items-center border-2 border-ink bg-caption px-2.5 py-1 text-sm text-ink no-underline comic-focus transition-colors duration-100 hover:bg-hero-yellow active:bg-ink active:text-white'
+                    class='chip comic-focus bg-caption transition-colors duration-100 hover:bg-brand-mint active:bg-ink active:text-white'
                   >
                     {`#${tag.slug}`}
                   </a>
@@ -120,7 +143,7 @@ const pageImage = coverImageUrl;
       {
         showOutline && (
           <details class='mb-8 border-3 border-ink bg-caption [&[open]>summary]:border-b-3 [&[open]>summary]:border-ink'>
-            <summary class='flex cursor-pointer list-none items-center justify-between px-4 py-3 font-display text-xl tracking-wide text-ink hover:bg-hero-yellow focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-hero-blue [&::-webkit-details-marker]:hidden'>
+            <summary class='flex cursor-pointer list-none items-center justify-between px-4 py-3 font-display text-xl tracking-wide text-ink hover:bg-brand-peach focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-teal [&::-webkit-details-marker]:hidden'>
               <span>
                 On this page
                 <span class='ml-2 font-sans text-sm font-normal text-ink-soft'>{outline.length} sections</span>
@@ -133,7 +156,7 @@ const pageImage = coverImageUrl;
               <ol class='my-0 space-y-1.5 py-3 pr-4 pl-9 text-ink-soft'>
                 {outline.map((section) => (
                   <li>
-                    <a href={`#${section.id}`} class='text-ink no-underline hover:bg-hero-yellow hover:underline'>
+                    <a href={`#${section.id}`} class='text-ink no-underline hover:bg-brand-peach hover:underline'>
                       {section.text}
                     </a>
                     {section.children.length > 0 && (
@@ -142,7 +165,7 @@ const pageImage = coverImageUrl;
                           <li>
                             <a
                               href={`#${child.id}`}
-                              class='text-ink no-underline hover:bg-hero-yellow hover:underline'
+                              class='text-ink no-underline hover:bg-brand-peach hover:underline'
                             >
                               {child.text}
                             </a>
@@ -169,7 +192,7 @@ const pageImage = coverImageUrl;
           'prose-h2:mb-2 prose-h2:mt-8',
           'prose-h3:mb-2 prose-h3:mt-6',
           'prose-h4:mb-2 prose-h4:mt-4',
-          'prose-a:text-hero-blue prose-a:underline prose-a:decoration-2 prose-a:underline-offset-4 prose-a:hover:bg-hero-yellow prose-a:hover:text-ink',
+          'prose-a:text-brand-teal prose-a:underline prose-a:decoration-2 prose-a:underline-offset-4 prose-a:hover:bg-brand-peach prose-a:hover:text-ink',
           'prose-ul:list-disc prose-li:text-ink-soft',
           'prose-img:my-4 prose-img:border-3 prose-img:border-ink',
           'prose-hr:border-t-3 prose-hr:border-ink',
@@ -181,57 +204,29 @@ const pageImage = coverImageUrl;
     </div>
   </article>
 
-  <section class='py-2'>
+  <nav aria-label='More posts' class='grid gap-(--gutter) sm:grid-cols-2'>
     {
-      (newer || older) && (
-        <nav aria-label='More posts' class='mb-4 grid gap-2.5 sm:grid-cols-2'>
-          {older ? (
-            <a
-              href={`/blog/${older.data.slug}`}
-              rel='prev'
-              data-astro-prefetch='hover'
-              class='group comic-card-hover comic-focus block px-5 py-4 no-underline'
-            >
-              <span class='mb-1 block lettering text-sm text-ink-soft'>
-                <span aria-hidden='true'>←</span> Older
-              </span>
-              <span class='block font-display text-xl tracking-wide text-ink group-hover:text-hero-red'>
-                {older.data.title}
-              </span>
-            </a>
-          ) : (
-            <span class='hidden sm:block' />
-          )}
-          {newer && (
-            <a
-              href={`/blog/${newer.data.slug}`}
-              rel='next'
-              data-astro-prefetch='hover'
-              class='group comic-card-hover comic-focus block px-5 py-4 no-underline sm:text-right'
-            >
-              <span class='mb-1 block lettering text-sm text-ink-soft'>
-                Newer <span aria-hidden='true'>→</span>
-              </span>
-              <span class='block font-display text-xl tracking-wide text-ink group-hover:text-hero-red'>
-                {newer.data.title}
-              </span>
-            </a>
-          )}
-        </nav>
+      older && (
+        <LinkCard href={`/blog/${older.data.slug}`} rel='prev' data-astro-prefetch='hover' meta='← Older' title={older.data.title} />
       )
     }
-    <div class='flex justify-center'>
-      <a
-        href='/blog'
-        class='comic-button-secondary inline-flex h-14 items-center justify-center gap-2 px-6 py-3 text-xl'
-        aria-label='Back to blog'
-        data-testid='back-to-blog-button'
-      >
-        <span aria-hidden='true'>←</span>
-        <span>Back to blog</span>
-      </a>
-    </div>
-  </section>
-
-  <Elsewhere />
+    {
+      newer && (
+        <LinkCard
+          href={`/blog/${newer.data.slug}`}
+          rel='next'
+          data-astro-prefetch='hover'
+          meta='Newer →'
+          title={newer.data.title}
+          className='sm:col-start-2 sm:text-right'
+        />
+      )
+    }
+  </nav>
+  <div class='flex justify-center py-6'>
+    <a href='/blog' class='comic-button comic-button-lg' data-testid='back-to-blog-button'>
+      <span aria-hidden='true'>←</span>
+      <span>Back to blog</span>
+    </a>
+  </div>
 </MainLayout>

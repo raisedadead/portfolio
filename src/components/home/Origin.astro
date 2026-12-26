@@ -1,16 +1,20 @@
 ---
+import StoryArt from '@/components/comic/StoryArt.astro';
 ---
 
-<section aria-labelledby='origin' class='panel panel-slant panel-slant-start lg:col-span-7'>
-  <div class='panel-art halftone-rise flex flex-col items-start px-5 pb-8 [--panel:var(--color-hero-cyan)] sm:px-8'>
+<section aria-labelledby='origin' class='panel panel-slant panel-slant-start reveal lg:col-span-7'>
+  <div class='panel-art halftone-rise relative flex flex-col items-start overflow-clip px-5 pb-8 [--panel:var(--color-brand-mint)] sm:px-8'>
     <p class='caption-box -mt-[3px] -ml-[calc(1.25rem+3px)] px-3 py-1.5 sm:-ml-[calc(2rem+3px)]'>Meanwhile, in Bengaluru, India…</p>
-    <h2 id='origin' class='title-ink text-display-md mt-7 mb-5 [--title:white]'>Origin story</h2>
-    <div class='balloon mb-10 max-w-xl text-lg lg:mr-24'>
+    <h2 id='origin' class='title-ink text-display-md mt-7 mb-5 [--title:var(--color-paper)]'>Origin story</h2>
+    <div class='balloon mb-8 max-w-xl text-lg lg:mr-24'>
       <p>
         I am a technologist. I am passionate about aviation, open source, education for all, and site reliability
         engineering.
       </p>
     </div>
-    <a href='/about' class='comic-button-secondary inline-flex h-12 items-center px-5 text-lg'>About & contact</a>
+    <div class='mt-auto flex w-full flex-wrap items-end justify-between gap-4'>
+      <a href='/about' class='comic-button comic-button-md'>About & contact</a>
+      <StoryArt name='punch' class='punch mx-auto -mb-5 w-full max-w-96 lg:mr-14' />
+    </div>
   </div>
 </section>

@@ -33,7 +33,7 @@ export default function TagFilter({ tags, tagTotal, activeTag, onToggle }: Props
   }
 
   return (
-    <section aria-label='Filter posts by topic' className='panel mb-2.5 flex px-3 py-1 items-center gap-3'>
+    <section aria-label='Filter posts by topic' className='panel mb-(--gutter) flex px-3 py-1 items-center gap-3'>
       <span id='blog-topics-label' className='hidden shrink-0 font-display text-lg text-ink sm:inline'>
         Topics
       </span>
@@ -49,18 +49,15 @@ export default function TagFilter({ tags, tagTotal, activeTag, onToggle }: Props
             type='button'
             aria-pressed={activeTag === tag.slug}
             onClick={() => onToggle(tag.slug)}
-            className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 lettering whitespace-nowrap border-2 border-ink bg-caption px-3 py-1 text-xs text-ink transition-colors duration-100 hover:bg-hero-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-blue aria-pressed:bg-ink aria-pressed:text-hero-yellow sm:text-sm ${index < firstRowCount ? '' : 'invisible'}`}
+            className={`chip comic-focus shrink-0 cursor-pointer bg-caption transition-colors duration-100 hover:bg-brand-mint aria-pressed:bg-ink aria-pressed:text-brand-orange ${index < firstRowCount ? '' : 'invisible'}`}
           >
             {`#${tag.slug}`}
-            <span className='font-normal opacity-70'>{tag.count}</span>
+            <span className='opacity-75'>{tag.count}</span>
             {activeTag === tag.slug && <span aria-hidden='true'>×</span>}
           </button>
         ))}
       </div>
-      <a
-        href='/blog/tags'
-        className='comic-focus shrink-0 font-display text-lg text-hero-blue underline decoration-2 underline-offset-4 hover:bg-hero-yellow hover:text-ink'
-      >
+      <a href='/blog/tags' className='comic-link comic-focus shrink-0 font-display text-lg'>
         All {tagTotal} tags <span aria-hidden='true'>→</span>
       </a>
     </section>

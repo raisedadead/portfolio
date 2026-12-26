@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { getAllTags, filterPostsByTag, getTagBySlug, getBentoGridSpan, getAdjacentPosts } from '@/lib/blog-utils';
+import { getAllTags, filterPostsByTag, getTagBySlug, getTierSpan, getAdjacentPosts } from '@/lib/blog-utils';
 import type { BlogPost } from '@/types/blog';
 
 const sequencedPost = (slug: string) => ({ data: { slug } });
+
+const spans = (total: number) => Array.from({ length: total }, (_, index) => getTierSpan(index, total));
 
 describe('Blog Utils', () => {
   const mockPosts: Array<BlogPost> = [
@@ -56,33 +58,26 @@ describe('Blog Utils', () => {
     }
   ];
 
-  describe('getBentoGridSpan', () => {
-    it('returns correct span configuration for index 0', () => {
-      const result = getBentoGridSpan(0);
-      expect(result).toEqual({
-        desktop: 'lg:col-span-3',
-        height: 'h-64'
-      });
+  describe('getTierSpan', () => {
+    it('repeats a splash panel, a tier of three, and a tier of two', () => {
+      const columns = spans(12).map((span) => /lg:col-span-(\d)/.exec(span.className)?.[1]);
+      expect(columns).toEqual(['6', '2', '2', '2', '3', '3', '6', '2', '2', '2', '3', '3']);
+      expect(spans(12).flatMap((span, index) => (span.isSplash ? [index] : []))).toEqual([0, 6]);
     });
 
-    it('returns correct span configuration for index 1', () => {
-      const result = getBentoGridSpan(1);
-      expect(result).toEqual({
-        desktop: 'lg:col-span-2',
-        height: 'h-48'
-      });
-    });
-
-    it('cycles through patterns correctly', () => {
-      const result0 = getBentoGridSpan(0);
-      const result6 = getBentoGridSpan(6); // Should be same as index 0
-      expect(result0).toEqual(result6);
-    });
-
-    it('returns valid CSS classes', () => {
-      const result = getBentoGridSpan(0);
-      expect(result.desktop).toMatch(/^lg:col-span-\d+$/);
-      expect(result.height).toMatch(/^h-\d+$/);
+    it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 15])('fills every row when there are %i posts', (total) => {
+      for (const [breakpoint, width] of [
+        ['sm', 2],
+        ['lg', 6]
+      ] as const) {
+        let filled = 0;
+        for (const { className } of spans(total)) {
+          const span = Number(new RegExp(`${breakpoint}:col-span-(\\d)`).exec(className)?.[1] ?? 1);
+          expect((filled % width) + span).toBeLessThanOrEqual(width);
+          filled += span;
+        }
+        expect(filled % width).toBe(0);
+      }
     });
   });
 

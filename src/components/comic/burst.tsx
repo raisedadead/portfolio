@@ -19,7 +19,7 @@ export const Burst: React.FC<BurstProps> = ({ className = '', spikes = 14, depth
     <polygon
       points={burstPoints(spikes, depth)}
       fill='currentColor'
-      stroke='#15110e'
+      stroke='var(--color-ink)'
       strokeWidth='3'
       strokeLinejoin='round'
     />

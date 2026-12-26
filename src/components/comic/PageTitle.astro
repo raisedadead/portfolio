@@ -2,21 +2,25 @@
 interface Props {
   title: string;
   caption?: string;
-  tone?: 'red' | 'blue' | 'yellow';
+  tone?: 'orange' | 'teal' | 'mint' | 'peach';
 }
 
-const { title, caption, tone = 'red' } = Astro.props;
+const { title, caption, tone = 'orange' } = Astro.props;
 const tones = {
-  red: '[--panel:var(--color-hero-red)]',
-  blue: '[--panel:var(--color-hero-cyan)]',
-  yellow: '[--panel:var(--color-hero-yellow)] [--title:white]'
+  orange: '[--panel:var(--color-brand-orange)] [--title:var(--color-paper)]',
+  teal: '[--panel:var(--color-brand-teal)]',
+  mint: '[--panel:var(--color-brand-mint)] [--title:var(--color-paper)]',
+  peach: '[--panel:var(--color-brand-peach)]'
 };
 ---
 
-<header class:list={['panel halftone-rise overflow-hidden', tones[tone]]}>
-  <div class='speed-lines' aria-hidden='true'></div>
-  <div class='relative flex flex-col items-start gap-5 px-5 pt-8 pb-8 sm:px-8 sm:pt-10'>
-    <h1 class='title-ink text-display-lg max-w-full wrap-break-word'>{title}</h1>
-    {caption && <p class='caption-box m-0 px-3 py-1.5 text-base sm:text-lg'>{caption}</p>}
+<header class:list={['panel halftone-rise overflow-clip', tones[tone]]}>
+  <div class='speed-lines [--focus:80%_60%]' aria-hidden='true'></div>
+  <div class='relative grid items-end gap-x-6 sm:grid-cols-[1fr_auto]'>
+    <div class='flex min-w-0 flex-col items-start gap-5 self-center px-5 py-8 sm:px-8 sm:py-10'>
+      <h1 class='title-ink text-display-lg max-w-full wrap-break-word'>{title}</h1>
+      {caption && <p class='caption-box m-0 px-3 py-1.5 text-base sm:text-lg'>{caption}</p>}
+    </div>
+    <slot />
   </div>
 </header>

@@ -312,7 +312,7 @@ describe('BlogSearch Component', () => {
       const { container } = render(<BlogSearch posts={mockPosts} />);
 
       const wrapper = container.firstChild;
-      expect(wrapper).toHaveClass('relative', 'mb-2.5');
+      expect(wrapper).toHaveClass('relative', 'mb-(--gutter)');
     });
 
     it('applies base styling to input', () => {

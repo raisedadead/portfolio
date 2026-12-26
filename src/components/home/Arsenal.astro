@@ -1,4 +1,6 @@
 ---
+import { LinkCard } from '@/components/comic/link-card';
+
 const gear = [
   { id: 'apple-macbook-pro-14-inch-2021', title: 'MacBook Pro 14"', text: 'M1 Pro, 32GB RAM. The daily driver.' },
   { id: 'deskpi-super6c-2022', title: 'DeskPi Super6C', text: 'Six Raspberry Pi modules, one homelab cluster.' },
@@ -9,23 +11,17 @@ const gear = [
 ];
 ---
 
-<section aria-labelledby='arsenal' class='panel halftone-rise [--panel:var(--color-hero-red)] lg:col-span-8'>
+<section aria-labelledby='arsenal' class='panel reveal halftone-rise [--panel:var(--color-brand-teal)] lg:col-span-8'>
   <div class='px-5 py-7 sm:px-8'>
     <div class='mb-5 flex flex-wrap items-end justify-between gap-4'>
       <h2 id='arsenal' class='title-ink text-display-md'>Everyday carry</h2>
-      <a href='/uses' class='comic-button-secondary inline-flex h-11 items-center px-4 text-lg'>See all the gear</a>
+      <a href='/uses' class='comic-button comic-button-md'>See all the gear</a>
     </div>
-    <ul class='m-0 grid list-none gap-2.5 p-0 sm:grid-cols-2'>
+    <ul class='m-0 grid list-none gap-(--gutter) p-0 sm:grid-cols-2'>
       {
         gear.map((item) => (
           <li>
-            <a
-              href={`/uses#${item.id}`}
-              class='group comic-focus block h-full border-3 border-ink bg-paper px-4 py-3 no-underline transition-colors duration-100 hover:bg-hero-yellow'
-            >
-              <span class='block font-display text-xl tracking-wide text-ink'>{item.title}</span>
-              <span class='block text-sm text-ink-soft group-hover:text-ink'>{item.text}</span>
-            </a>
+            <LinkCard href={`/uses#${item.id}`} title={item.title} text={item.text} />
           </li>
         ))
       }

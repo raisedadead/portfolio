@@ -1,19 +1,19 @@
 ---
-import { Burst } from '@/components/comic/burst';
+import StoryArt from '@/components/comic/StoryArt.astro';
 import MainLayout from '@/layouts/main-layout.astro';
 ---
 
-<MainLayout pageTitle='Page Not Found' variant='main'>
-  <section class='panel halftone-rise flex flex-col items-center overflow-hidden px-5 py-12 text-center [--panel:var(--color-hero-red)]'>
+<MainLayout pageTitle='Page Not Found' variant='main' showNextIssue={false}>
+  <section
+    class='panel halftone-rise flex flex-col items-center overflow-clip px-5 py-10 text-center [--panel:var(--color-brand-teal)]'
+  >
     <div class='speed-lines' aria-hidden='true'></div>
-    <div class='relative mb-8 aspect-square w-full max-w-sm' aria-hidden='true'>
-      <Burst className='burst-in absolute inset-0 h-full w-full text-hero-yellow' spikes={16} depth={66} />
-      <span class='title-ink absolute inset-0 flex -rotate-6 items-center justify-center text-8xl [--title:white] sm:text-9xl'>404!</span>
-    </div>
+    <p class='title-ink relative -rotate-6 text-8xl [--title:var(--color-paper)] sm:text-9xl' aria-hidden='true'>404!</p>
+    <StoryArt name='eaten' class='munch relative my-4 w-full max-w-md' />
     <h1 class='title-ink text-display-lg relative mb-5'>Page Not Found</h1>
     <p class='caption-box relative mb-8 max-w-md px-4 py-2 text-lg'>
-      This page is missing from the issue. It moved, or it never got drawn.
+      A bug ate this page. Or it moved to another issue.
     </p>
-    <a href='/' class='comic-button-secondary relative inline-flex h-14 items-center px-7 text-2xl'>Go to the home page</a>
+    <a href='/' class='comic-button comic-button-main comic-button-lg relative'>Go to the home page</a>
   </section>
 </MainLayout>

@@ -1,0 +1,25 @@
+---
+import { Social } from '@/components/social';
+import BookButton from './BookButton.astro';
+import StoryArt from './StoryArt.astro';
+---
+
+<section
+  aria-labelledby='next-issue'
+  class='panel reveal halftone-rise overflow-clip [--panel:var(--color-brand-orange)] [--title:var(--color-paper)]'
+>
+  <div class='speed-lines [--focus:55%_60%]' aria-hidden='true'></div>
+  <div class='relative grid items-center gap-x-8 gap-y-6 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_auto_auto]'>
+    <div>
+      <h2 id='next-issue' class='title-ink text-display-md mb-4'>To be continued…</h2>
+      <p class='caption-box inline-block px-3 py-1.5 text-base sm:text-lg'>
+        One bug got away. Got a problem worth teaming up on?
+      </p>
+    </div>
+    <StoryArt name='escape' class='tiptoe order-last mx-auto -mb-8 w-52 lg:order-none lg:w-60' />
+    <div class='flex flex-col items-center gap-4'>
+      <BookButton />
+      <Social />
+    </div>
+  </div>
+</section>

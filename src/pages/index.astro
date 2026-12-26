@@ -2,14 +2,14 @@
 import { getCollection } from 'astro:content';
 import LatestPosts from '@/components/blog/LatestPosts.astro';
 import Arsenal from '@/components/home/Arsenal.astro';
-import NextIssue from '@/components/home/NextIssue.astro';
+import Cover from '@/components/home/Cover.astro';
 import Origin from '@/components/home/Origin.astro';
 import TeamUps from '@/components/home/TeamUps.astro';
 import Topics from '@/components/home/Topics.astro';
-import { Profile } from '@/components/layout/profile';
 import MainLayout from '@/layouts/main-layout.astro';
 import { getSharedTags } from '@/lib/blog-utils';
 import { getPublishedPosts } from '@/lib/published-posts';
+import { siteData, toJsonLd } from '@/lib/structured-data';
 import { mergeAndSortPosts, normalizeFreeCodeCampPosts } from '@/lib/freecodecamp-utils';
 
 const localPosts = await getPublishedPosts();
@@ -19,15 +19,13 @@ const topics = getSharedTags(posts).slice(0, 12);
 ---
 
 <MainLayout variant='main' showHomeButton={false}>
-  <div class='grid grid-cols-1 gap-[inherit] lg:grid-cols-12'>
-    <div class='min-w-0 lg:col-span-12'>
-      <Profile client:visible />
-    </div>
+  <script type='application/ld+json' is:inline slot='head' set:html={toJsonLd(siteData())} />
+  <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-12'>
+    <Cover />
     {posts.length > 0 && <LatestPosts posts={posts.slice(0, 5)} total={posts.length} />}
     <Origin />
     <TeamUps />
     <Arsenal />
     <Topics tags={topics} />
-    <NextIssue />
   </div>
 </MainLayout>
