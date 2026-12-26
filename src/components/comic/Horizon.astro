@@ -1,0 +1,20 @@
+---
+interface Props {
+  name: 'dawn' | 'noon' | 'night';
+  class?: string;
+}
+
+/* Down the home page the day passes: a temple town, a flight, and a city where some towers are servers. */
+const heights = { dawn: 500, noon: 1000, night: 500 };
+const { name, class: className } = Astro.props;
+---
+
+<img
+  src={`/images/story/${name}.avif`}
+  alt=''
+  width={name === 'noon' ? 1000 : 1500}
+  height={heights[name]}
+  loading='lazy'
+  decoding='async'
+  class:list={['horizon pointer-events-none absolute -z-10 max-w-none select-none', className]}
+/>

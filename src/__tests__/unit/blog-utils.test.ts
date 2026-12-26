@@ -59,26 +59,45 @@ describe('Blog Utils', () => {
   ];
 
   describe('getTierSpan', () => {
-    it('repeats a splash panel, a tier of three, and a tier of two', () => {
-      const columns = spans(12).map((span) => /lg:col-span-(\d)/.exec(span.className)?.[1]);
-      expect(columns).toEqual(['6', '2', '2', '2', '3', '3', '6', '2', '2', '2', '3', '3']);
+    it('repeats a splash panel, a strip of three, and an uneven strip of two', () => {
+      const columns = spans(12).map((span) => /lg:col-span-(\d+)/.exec(span.className)?.[1]);
+      expect(columns).toEqual(['12', '4', '4', '4', '7', '5', '12', '4', '4', '4', '5', '7']);
       expect(spans(12).flatMap((span, index) => (span.isSplash ? [index] : []))).toEqual([0, 6]);
     });
 
     it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 15])('fills every row when there are %i posts', (total) => {
       for (const [breakpoint, width] of [
         ['sm', 2],
-        ['lg', 6]
+        ['lg', 12]
       ] as const) {
         let filled = 0;
         for (const { className } of spans(total)) {
-          const span = Number(new RegExp(`${breakpoint}:col-span-(\\d)`).exec(className)?.[1] ?? 1);
+          const span = Number(new RegExp(`${breakpoint}:col-span-(\\d+)`).exec(className)?.[1] ?? 1);
           expect((filled % width) + span).toBeLessThanOrEqual(width);
           filled += span;
         }
         expect(filled % width).toBe(0);
       }
     });
+
+    it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 15])(
+      'gives both sides of a separator the same slant with %i posts',
+      (total) => {
+        const cuts = spans(total).map(({ className }) => ({
+          end: /(?<!max-)(?:sm|lg):cut-end-(\w+)/.exec(className)?.[1],
+          start: /(?<!max-)(?:sm|lg):cut-start-(\w+)/.exec(className)?.[1],
+          bottom: /max-sm:cut-bottom-(\w+)/.exec(className)?.[1],
+          top: /max-sm:cut-top-(\w+)/.exec(className)?.[1]
+        }));
+        cuts.forEach((cut, index) => {
+          expect(cut.end).toBe(cuts[index + 1]?.start);
+          expect(cut.bottom).toBe(cuts[index + 1]?.top);
+        });
+        expect(cuts[0].start).toBeUndefined();
+        expect(cuts[0].top).toBeUndefined();
+        expect(cuts.filter((cut) => cut.bottom)).toHaveLength(total - 1);
+      }
+    );
   });
 
   describe('getAllTags', () => {

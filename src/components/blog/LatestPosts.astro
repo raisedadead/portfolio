@@ -1,27 +1,36 @@
 ---
 import { PostCard } from '@/components/blog/post-card';
+import StoryArt from '@/components/comic/StoryArt.astro';
+import { getTierSpan } from '@/lib/blog-utils';
 import type { LightweightPost } from '@/types/blog';
 
 interface Props {
   posts: Array<LightweightPost>;
   total: number;
+  visitor: 'sweeper' | 'snail' | 'mail';
 }
 
-const { posts, total } = Astro.props;
+const { posts, total, visitor } = Astro.props;
 ---
 
 <section aria-labelledby='latest-writing' class='comic-page border-0 bg-transparent p-0 lg:col-span-12'>
-  <div class='panel reveal flex flex-wrap items-center justify-between gap-4 px-5 py-5 [--panel:var(--color-caption)] sm:px-8'>
-    <h2 id='latest-writing' class='title-ink text-display-md'>Latest writing</h2>
-    <a href='/blog' class='comic-button comic-button-md'>All {total} posts</a>
+  <div class='slant cut-top-fall'>
+    <div class='slant-art halftone-flat relative flex flex-wrap items-center justify-between gap-4 px-5 pt-8 pb-5 [--panel:var(--color-brand-teal)] sm:px-8 lg:pt-11 lg:pb-6'>
+      <h2 id='latest-writing' class='title-ink text-display-md'>Latest writing</h2>
+      <a href='/blog' class='comic-button comic-button-md'>All {total} posts</a>
+      <StoryArt name={visitor} class='tiptoe absolute right-5 bottom-0 h-16 w-auto min-[380px]:max-sm:hidden sm:right-56 lg:h-20' />
+    </div>
   </div>
-  <ul class='m-0 grid list-none grid-cols-1 gap-(--gutter) p-0 sm:grid-cols-2 lg:grid-cols-4'>
+  <ul class='m-0 grid list-none grid-cols-1 gap-(--gutter) p-0 sm:grid-cols-2 lg:grid-cols-12'>
     {
-      posts.map((post, index) => (
-        <li class:list={['reveal min-w-0', index === 0 && 'sm:col-span-2 lg:row-span-2']}>
-          <PostCard post={post} heading='h3' size={index === 0 ? 'lead' : 'compact'} />
-        </li>
-      ))
+      posts.map((post, index) => {
+        const { className, isSplash } = getTierSpan(index, posts.length);
+        return (
+          <li class:list={['reveal pointer-events-none grid min-w-0', className]}>
+            <PostCard post={post} heading='h3' isSplash={isSplash} index={index} />
+          </li>
+        );
+      })
     }
   </ul>
 </section>

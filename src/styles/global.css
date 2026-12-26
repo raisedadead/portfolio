@@ -308,35 +308,92 @@
       0.06em 0.06em 0 var(--color-ink),
       0.08em 0.08em 0 var(--color-ink);
   }
+}
 
-  /* Two panels that share a diagonal gutter */
-  @media (width >= 64rem) {
-    .panel-slant {
-      --slant: 4rem;
-      border: 0;
-      padding: 3px;
-      background: var(--color-ink);
-      clip-path: var(--cut);
-    }
-
-    .panel-slant > .panel-art {
-      clip-path: var(--cut);
-    }
-
-    .panel-slant-start {
-      --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-    }
-
-    .panel-slant-end {
-      --cut: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
-      margin-left: -4rem;
+/*
+  A panel with slanted sides. `slant` is the ink, and the one `slant-art` inside it is the picture.
+  The `cut-*` classes pull a side inwards. Give both sides of a separator the same lean.
+*/
+@utility slant {
+  --cut: polygon(
+    var(--cut-tl, 0px) var(--cut-tl-y, 0px),
+    calc(100% - var(--cut-tr, 0px)) var(--cut-tr-y, 0px),
+    calc(100% - var(--cut-br, 0px)) calc(100% - var(--cut-br-y, 0px)),
+    var(--cut-bl, 0px) calc(100% - var(--cut-bl-y, 0px))
+  );
+  --cut-art: polygon(
+    calc(var(--cut-tl, 0px) + var(--cut-ring, 0px)) calc(var(--cut-tl-y, 0px) + var(--cut-ring, 0px)),
+    calc(100% - var(--cut-tr, 0px) - var(--cut-ring, 0px)) calc(var(--cut-tr-y, 0px) + var(--cut-ring, 0px)),
+    calc(100% - var(--cut-br, 0px) - var(--cut-ring, 0px)) calc(100% - var(--cut-br-y, 0px) - var(--cut-ring, 0px)),
+    calc(var(--cut-bl, 0px) + var(--cut-ring, 0px)) calc(100% - var(--cut-bl-y, 0px) - var(--cut-ring, 0px))
+  );
+  padding: 3px;
+  background: var(--color-ink);
+  clip-path: var(--cut);
+  @media (forced-colors: active) {
+    background: CanvasText;
+  }
+  /* The clip hides an outline, so a wider ink edge shows the focus. It covers the art and moves nothing. */
+  &:focus-visible,
+  a:focus-visible & {
+    --cut-ring: 4px;
+    background: var(--color-brand-teal);
+    outline: none;
+    @media (forced-colors: active) {
+      background: Highlight;
     }
   }
+}
 
-  .panel-art {
-    height: 100%;
-    background-color: var(--panel, var(--color-paper));
-  }
+@utility slant-art {
+  height: 100%;
+  background-color: var(--panel, var(--color-paper));
+  clip-path: var(--cut-art);
+}
+
+/* A caption box that stays clear of the slanted sides of its panel */
+@utility slant-caption {
+  --edge: 0.75rem;
+  /* A side that is cut at the top still leans in a little at the height of a tall caption. */
+  margin: 0 calc(var(--cut-br, 0px) + var(--cut-tr, 0px) * 0.35 + var(--edge))
+    calc(max(var(--cut-bl-y, 0px), var(--cut-br-y, 0px)) + var(--edge))
+    calc(var(--cut-bl, 0px) + var(--cut-tl, 0px) * 0.35 + var(--edge));
+}
+
+@utility cut-end-fwd {
+  --cut-br: var(--slant);
+}
+
+@utility cut-end-back {
+  --cut-tr: var(--slant);
+}
+
+@utility cut-start-fwd {
+  --cut-tl: var(--slant);
+  margin-left: calc(var(--slant) * -1);
+}
+
+@utility cut-start-back {
+  --cut-bl: var(--slant);
+  margin-left: calc(var(--slant) * -1);
+}
+
+@utility cut-bottom-rise {
+  --cut-br-y: var(--tilt);
+}
+
+@utility cut-bottom-fall {
+  --cut-bl-y: var(--tilt);
+}
+
+@utility cut-top-rise {
+  --cut-tl-y: var(--tilt);
+  margin-top: calc(var(--tilt) * -1);
+}
+
+@utility cut-top-fall {
+  --cut-tr-y: var(--tilt);
+  margin-top: calc(var(--tilt) * -1);
 }
 
 /* Rows of shrinking ink dots that rise from the lower edge */
@@ -446,6 +503,12 @@
   }
 }
 
+@keyframes horizon {
+  from {
+    translate: 0 14%;
+  }
+}
+
 @keyframes munch {
   50% {
     translate: 0 4px;
@@ -500,6 +563,12 @@
       animation: tiptoe steps(12) both;
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
+    }
+
+    .horizon {
+      animation: horizon linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
     }
 
     .lurk {
@@ -763,45 +832,28 @@ article[data-morph] {
   view-transition-name: post-card;
 }
 
-article[data-morph] [data-post-cover] {
-  view-transition-name: post-cover;
-}
-
-::view-transition-group(post-card),
-::view-transition-group(post-cover) {
+::view-transition-group(post-card) {
   animation-duration: 420ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-::view-transition-old(post-cover),
-::view-transition-new(post-cover) {
-  height: 100%;
-  object-fit: cover;
+@keyframes post-morph-panel {
+  from {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 3px transparent;
+  }
 }
 
-::view-transition-image-pair(post-cover) {
-  overflow: clip;
-}
-
-html:has(article[data-post])::view-transition-old(post-cover),
-html:not(:has(article[data-post]))::view-transition-new(post-cover) {
-  animation: none;
-  opacity: 0;
-}
-
-html:has(article[data-post])::view-transition-new(post-cover),
-html:not(:has(article[data-post]))::view-transition-old(post-cover) {
-  animation: none;
-  opacity: 1;
-}
-
-::view-transition-group(post-card) {
-  background: var(--color-paper);
-  box-shadow: inset 0 0 0 3px var(--color-ink);
-}
-
+/* The full panel fades in and out, because a card on a list has slanted sides. */
 ::view-transition-image-pair(post-card) {
   overflow: clip;
+  background-color: var(--color-paper);
+  box-shadow: inset 0 0 0 3px var(--color-ink);
+  animation: 160ms ease-out both post-morph-panel;
+}
+
+html:not(:has(article[data-post]))::view-transition-image-pair(post-card) {
+  animation: 160ms ease-in 260ms both post-morph-panel reverse;
 }
 
 ::view-transition-old(post-card),
@@ -811,12 +863,13 @@ html:not(:has(article[data-post]))::view-transition-old(post-cover) {
   object-position: left top;
 }
 
+/* The card and the article cross over, so the panel is never blank. */
 ::view-transition-old(post-card) {
-  animation: 120ms ease-out both post-morph-fade reverse;
+  animation: 240ms linear 60ms both post-morph-fade reverse;
 }
 
 ::view-transition-new(post-card) {
-  animation: 240ms ease-in 180ms both post-morph-fade;
+  animation: 240ms linear 60ms both post-morph-fade;
 }
 
 @keyframes card-in {
@@ -838,6 +891,15 @@ html:not(:has(article[data-post]))::view-transition-old(post-cover) {
   .comic-button,
   .comic-card {
     translate: none !important;
+  }
+}
+
+:root {
+  --slant: 2.25rem;
+  --tilt: 1.25rem;
+  @media (width >= 64rem) {
+    --slant: 3.75rem;
+    --tilt: 2.25rem;
   }
 }
 

@@ -7,31 +7,48 @@ type TierSpan = {
 
 const TIERS = [1, 3, 2];
 const CYCLE = TIERS.reduce((sum, size) => sum + size, 0);
-const SPLASH: TierSpan = { className: 'sm:col-span-2 lg:col-span-6', isSplash: true };
 
-const spanInTier = (position: number, filled: number): TierSpan => {
+/* `fwd` leans like a slash and `back` like a backslash. Both sides of a separator lean the same way. */
+const SPLASH = ['sm:col-span-2 lg:col-span-12'];
+const THREE = [
+  'lg:col-span-4 sm:cut-end-fwd',
+  'lg:col-span-4 sm:cut-start-fwd lg:cut-end-back',
+  'sm:col-span-2 lg:col-span-4 lg:cut-start-back'
+];
+const WIDE_FIRST = ['lg:col-span-7 sm:cut-end-back', 'lg:col-span-5 sm:cut-start-back'];
+const WIDE_LAST = ['lg:col-span-5 sm:cut-end-fwd', 'lg:col-span-7 sm:cut-start-fwd'];
+
+/* On a phone the panels stack, so the separators between them tilt instead. */
+const STACK_BOTTOM = ['max-sm:cut-bottom-rise', 'max-sm:cut-bottom-fall'];
+const STACK_TOP = ['max-sm:cut-top-rise', 'max-sm:cut-top-fall'];
+
+const panelsFor = (filled: number, cycle: number): Array<string> => {
   if (filled === 1) {
     return SPLASH;
   }
-  if (filled === 2) {
-    return { className: 'lg:col-span-3', isSplash: false };
+  if (filled === 3) {
+    return THREE;
   }
-  return { className: position === 2 ? 'sm:col-span-2 lg:col-span-2' : 'lg:col-span-2', isSplash: false };
+  return cycle % 2 === 0 ? WIDE_FIRST : WIDE_LAST;
 };
 
 /**
- * Lays posts out like a comic page: a splash panel, a tier of three, then a tier of two.
- * The panels of a short last tier widen, so no row has a hole.
+ * Lays posts out in comic strips with slanted separators: a splash panel, a strip of three, then a strip of two.
+ * The panels of a short last strip widen, so no row has a hole.
  */
 export function getTierSpan(index: number, total: number): TierSpan {
-  let start = index - (index % CYCLE);
+  const cycle = Math.floor(index / CYCLE);
+  const stack = [index > 0 ? STACK_TOP[(index - 1) % 2] : '', index < total - 1 ? STACK_BOTTOM[index % 2] : ''];
+  let start = cycle * CYCLE;
+  let panels = SPLASH;
   for (const size of TIERS) {
     if (index < start + size) {
-      return spanInTier(index - start, Math.min(size, total - start));
+      panels = panelsFor(Math.min(size, total - start), cycle);
+      break;
     }
     start += size;
   }
-  return SPLASH;
+  return { className: [panels[index - start], ...stack].filter(Boolean).join(' '), isSplash: panels === SPLASH };
 }
 
 /**

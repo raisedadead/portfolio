@@ -12,15 +12,37 @@ const tones = {
   mint: '[--panel:var(--color-brand-mint)] [--title:var(--color-paper)]',
   peach: '[--panel:var(--color-brand-peach)]'
 };
+const artTones = {
+  orange: '[--panel:var(--color-brand-aqua)]',
+  teal: '[--panel:var(--color-brand-orange)]',
+  mint: '[--panel:var(--color-brand-peach)]',
+  peach: '[--panel:var(--color-brand-mint)]'
+};
+const hasArt = Astro.slots.has('default');
 ---
 
-<header class:list={['panel halftone-rise overflow-clip', tones[tone]]}>
-  <div class='speed-lines [--focus:80%_60%]' aria-hidden='true'></div>
-  <div class='relative grid items-end gap-x-6 sm:grid-cols-[1fr_auto]'>
-    <div class='flex min-w-0 flex-col items-start gap-5 self-center px-5 py-8 sm:px-8 sm:py-10'>
-      <h1 class='title-ink text-display-lg max-w-full wrap-break-word'>{title}</h1>
-      {caption && <p class='caption-box m-0 px-3 py-1.5 text-base sm:text-lg'>{caption}</p>}
+<header class='flex flex-col gap-(--gutter) sm:flex-row'>
+  <div class:list={['slant min-w-0 grow', tones[tone], hasArt && 'sm:cut-end-fwd']}>
+    <div class='slant-art halftone-rise relative overflow-clip'>
+      <div class='speed-lines [--focus:80%_60%]' aria-hidden='true'></div>
+      <div
+        class:list={[
+          'relative flex h-full flex-col items-start justify-center gap-5 px-5 py-8 sm:px-8 sm:py-10',
+          hasArt && 'sm:pr-[calc(var(--slant)+0.75rem)]'
+        ]}
+      >
+        <h1 class='title-ink text-display-lg max-w-full wrap-break-word'>{title}</h1>
+        {caption && <p class='caption-box m-0 px-3 py-1.5 text-base sm:text-lg'>{caption}</p>}
+      </div>
     </div>
-    <slot />
   </div>
+  {
+    hasArt && (
+      <div class:list={['slant shrink-0 sm:cut-start-fwd', artTones[tone]]}>
+        <div class='slant-art halftone-flat relative flex items-end justify-center overflow-clip px-5 pt-5 sm:pl-16'>
+          <slot />
+        </div>
+      </div>
+    )
+  }
 </header>

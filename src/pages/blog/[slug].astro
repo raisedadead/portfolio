@@ -88,7 +88,7 @@ const pageImage = coverImageUrl;
     <!-- Cover Image or Fallback -->
     {
       coverImageUrl ? (
-        <div class='relative aspect-video w-full border-b-3 border-ink' data-post-cover>
+        <div class='relative aspect-video w-full border-b-3 border-ink'>
           <img
             src={coverImageUrl}
             alt={data.cover?.alt || data.title}
@@ -100,7 +100,7 @@ const pageImage = coverImageUrl;
           />
         </div>
       ) : (
-        <div class='aspect-video border-b-3 border-ink' data-post-cover>
+        <div class='aspect-video border-b-3 border-ink'>
           <CoverFallback />
         </div>
       )

@@ -1,6 +1,13 @@
 ---
+import Horizon from '@/components/comic/Horizon.astro';
+import StoryArt from '@/components/comic/StoryArt.astro';
 import { LinkCard } from '@/components/comic/link-card';
 
+interface Props {
+  visitor: 'gremlin' | 'storm' | 'slime';
+}
+
+const { visitor } = Astro.props;
 const gear = [
   { id: 'apple-macbook-pro-14-inch-2021', title: 'MacBook Pro 14"', text: 'M1 Pro, 32GB RAM. The daily driver.' },
   { id: 'deskpi-super6c-2022', title: 'DeskPi Super6C', text: 'Six Raspberry Pi modules, one homelab cluster.' },
@@ -11,11 +18,14 @@ const gear = [
 ];
 ---
 
-<section aria-labelledby='arsenal' class='panel reveal halftone-rise [--panel:var(--color-brand-teal)] lg:col-span-8'>
-  <div class='px-5 py-7 sm:px-8'>
-    <div class='mb-5 flex flex-wrap items-end justify-between gap-4'>
+<section aria-labelledby='arsenal' class='slant reveal lg:col-span-8 lg:cut-end-back'>
+  <div class='slant-art relative overflow-clip px-5 pt-7 pb-24 [--panel:var(--color-brand-teal)] sm:px-8 lg:pr-24 lg:pb-32'>
+    <Horizon name='night' class='bottom-0 left-0 h-44 w-auto min-w-full object-cover object-bottom opacity-45 lg:h-auto lg:w-full' />
+    <div class='relative mb-5 flex flex-wrap items-end justify-between gap-4'>
       <h2 id='arsenal' class='title-ink text-display-md'>Everyday carry</h2>
       <a href='/uses' class='comic-button comic-button-md'>See all the gear</a>
+      {/* Looks over the cards below, so it stands behind them */}
+      <StoryArt name={visitor} class='lurk absolute right-2 -bottom-7 -z-10 h-24 w-auto sm:right-48 max-[359px]:hidden lg:max-xl:hidden' />
     </div>
     <ul class='m-0 grid list-none gap-(--gutter) p-0 sm:grid-cols-2'>
       {

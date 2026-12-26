@@ -42,7 +42,7 @@ export default function PostGrid({ posts, initialCount = 6, postsPerLoad = 6 }: 
         {`${listedPosts.length} ${listedPosts.length === 1 ? 'post' : 'posts'}${scope}`}
       </p>
 
-      <div className='grid grid-cols-1 gap-(--gutter) sm:grid-cols-2 lg:grid-cols-6'>
+      <div className='grid grid-cols-1 gap-(--gutter) sm:grid-cols-2 lg:grid-cols-12'>
         {visiblePosts.map((post, index) => {
           const span = getTierSpan(index, visiblePosts.length);
           const isInitial = index < initialCount;
@@ -53,7 +53,8 @@ export default function PostGrid({ posts, initialCount = 6, postsPerLoad = 6 }: 
               key={post.id}
               post={post}
               heading='h2'
-              size={span.isSplash ? 'splash' : 'standard'}
+              isSplash={span.isSplash}
+              index={index}
               isPriority={index === 0}
               className={`${isInitial ? 'card-in' : 'card-in-late'} ${span.className}`}
               style={{ '--card-delay': `${order * 60}ms` }}

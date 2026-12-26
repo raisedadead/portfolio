@@ -4,15 +4,17 @@ import type { TagWithCount } from '@/lib/blog-utils';
 
 interface Props {
   tags: Array<TagWithCount>;
+  visitor: 'librarian' | 'token' | 'guard' | 'watch';
 }
 
-const { tags } = Astro.props;
+const { tags, visitor } = Astro.props;
 ---
 
 <section
   aria-labelledby='topics'
-  class='panel reveal relative flex flex-col items-start overflow-clip px-5 py-7 [--panel:white] sm:px-8 lg:col-span-4'
+  class='slant reveal lg:col-span-4 lg:cut-start-back'
 >
+  <div class='slant-art relative flex flex-col items-start overflow-clip px-5 py-7 [--panel:white] sm:px-8 lg:pl-24'>
   <h2 id='topics' class='title-ink text-display-md mb-5 [--title:var(--color-brand-mint)]'>Topics</h2>
   <ul class='m-0 mb-10 flex list-none flex-wrap gap-2 p-0'>
     {
@@ -27,5 +29,6 @@ const { tags } = Astro.props;
     }
   </ul>
   <a href='/blog/tags' class='comic-button comic-button-md mt-auto'>Browse all topics</a>
-  <StoryArt name='vulnerability' class='lurk absolute right-0 -bottom-3 w-24 max-[359px]:hidden sm:w-32 lg:w-20 xl:w-32' />
+  <StoryArt name={visitor} class='lurk absolute right-4 -bottom-1 h-24 w-auto max-[359px]:hidden sm:h-36 lg:right-3 lg:h-20 xl:right-5 xl:h-44' />
+  </div>
 </section>

@@ -1,17 +1,29 @@
 ---
-interface Props {
-  name: 'punch' | 'vulnerability' | 'escape' | 'maintainer' | 'writer' | 'eaten';
-  class?: string;
-}
-
 const sizes = {
   punch: [640, 419],
   vulnerability: [400, 410],
   escape: [480, 408],
   maintainer: [704, 462],
   writer: [704, 496],
-  eaten: [800, 631]
+  eaten: [800, 631],
+  // The crew: helpers with one job each
+  mail: [214, 300],
+  guard: [135, 300],
+  sweeper: [366, 300],
+  watch: [251, 300],
+  librarian: [152, 300],
+  // The rogues: everyday trouble
+  gremlin: [253, 300],
+  token: [181, 300],
+  storm: [271, 300],
+  slime: [301, 300],
+  snail: [355, 300]
 };
+
+interface Props {
+  name: keyof typeof sizes;
+  class?: string;
+}
 
 const { name, class: className } = Astro.props;
 const [width, height] = sizes[name];
@@ -24,5 +36,5 @@ const [width, height] = sizes[name];
   height={height}
   loading='lazy'
   decoding='async'
-  class:list={['pointer-events-none h-auto select-none', className]}
+  class:list={['pointer-events-none select-none', className]}
 />

@@ -5,8 +5,9 @@ import { Burst } from '@/components/comic/burst';
 
 <section
   aria-label='Introduction'
-  class='panel halftone-rise overflow-clip [--focus:50%_60%] [--panel:var(--color-brand-orange)] lg:col-span-12 lg:[--focus:74%_60%]'
+  class='slant cut-bottom-fall lg:col-span-12'
 >
+  <div class='slant-art halftone-rise relative overflow-clip [--focus:50%_60%] [--panel:var(--color-brand-orange)] lg:[--focus:74%_60%]'>
   <div class='speed-lines' aria-hidden='true'></div>
   <div class='relative px-5 sm:px-8'>
     <p class='caption-box -mt-[3px] -ml-[calc(1.25rem+3px)] inline-block px-3 py-1.5 text-sm sm:-ml-[calc(2rem+3px)] sm:text-base'>
@@ -15,7 +16,7 @@ import { Burst } from '@/components/comic/burst';
     <h1 class='title-ink text-display-xl mt-6 text-center leading-[0.95] [--title:var(--color-paper)]'>Mrugesh Mohapatra</h1>
 
     <div class='grid items-end lg:grid-cols-[1.1fr_1fr] lg:gap-8'>
-      <div class='relative z-10 order-2 flex flex-col items-start gap-5 pb-8 lg:order-1 lg:self-center lg:pb-8'>
+      <div class='relative z-10 order-2 flex flex-col items-start gap-5 pb-14 lg:order-1 lg:self-center lg:pb-16'>
         <div class='caption-box w-full px-4 py-3 sm:w-auto'>
           <p class='text-[clamp(1.125rem,5vw,2.25rem)] leading-tight text-ink'>dad • dev//ops • open-source</p>
           <p class='mt-1 text-base sm:text-lg'>
@@ -63,6 +64,7 @@ import { Burst } from '@/components/comic/burst';
         </picture>
       </div>
     </div>
+  </div>
   </div>
 </section>
 <script>

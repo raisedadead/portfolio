@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import GearPanel from '@/components/comic/GearPanel.astro';
+import LittleServer from '@/components/comic/LittleServer.astro';
 import PageTitle from '@/components/comic/PageTitle.astro';
 import StoryArt from '@/components/comic/StoryArt.astro';
 import { Email } from '@/components/email';
@@ -51,4 +52,5 @@ import MainLayout from '@/layouts/main-layout.astro';
       </GearPanel>
     </div>
   </div>
+  <LittleServer />
 </MainLayout>

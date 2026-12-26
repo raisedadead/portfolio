@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Story motion', () => {
-  for (const name of ['tiptoe', 'lurk', 'punch']) {
+  for (const name of ['tiptoe', 'lurk', 'punch', 'horizon']) {
     test(`the ${name} art moves with the scroll position`, async ({ page }) => {
       await page.goto('/');
-      const art = page.locator(`.${name}`);
+      const art = page.locator(`.${name}`).last();
       const translateAt = (offset: number) =>
         art.evaluate(async (element, distance) => {
           const top = element.getBoundingClientRect().top + window.scrollY;

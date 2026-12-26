@@ -57,7 +57,7 @@ test.describe('Navigation', () => {
   test('home lists the latest posts with a link to all posts', async ({ page }) => {
     await page.goto('/');
     const latest = page.getByRole('region', { name: 'Latest writing' });
-    await expect(latest.getByRole('listitem')).toHaveCount(5);
+    await expect(latest.getByRole('listitem')).toHaveCount(6);
     await latest.getByRole('link', { name: /^All \d+ posts/ }).click();
     await expect(page).toHaveURL(/\/blog\/?$/);
   });
@@ -208,11 +208,12 @@ test.describe('View Transitions', () => {
     await page.goto('/');
     await page.getByRole('link', { name: /blog/i }).first().click();
     await expect(page).toHaveURL(/\/blog/);
-    const cover = page.locator('[data-post-cover] img').first();
+    const cover = page.locator('article[data-blog-post-id] img').first();
     await expect(cover).toBeVisible();
     await expect
       .poll(() =>
         cover.evaluate((img) => {
+          img.scrollIntoView({ block: 'center', behavior: 'instant' });
           const box = img.getBoundingClientRect();
           const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
           return hit === img ? 'cover' : `${hit?.tagName} ${hit?.className}`;
