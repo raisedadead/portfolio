@@ -42,6 +42,7 @@ export default defineConfig(({ isPreview }) => {
       entrypoint: './src/worker.ts',
       workersDev: false,
       previewUrls: true,
+      cache: { enabled: true },
       assets: { runWorkerFirst: ['/api/*', '/_emdash/*'] },
       env: {
         PUBLIC_SENTRY_DSN: bindings.text(

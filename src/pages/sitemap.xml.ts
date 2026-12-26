@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
-import { getEmDashCollection } from 'emdash';
 import { getTagsWithCount } from '@/lib/blog-utils';
-import { normalizeEmdashPosts } from '@/lib/emdash-posts';
+import { getPublishedPosts } from '@/lib/published-posts';
 
 export const prerender = false;
 
@@ -25,8 +24,7 @@ function urlTag(loc: string, lastmod?: string): string {
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = (site ?? new URL('https://mrugesh.dev')).toString().replace(/\/$/, '');
-  const { entries } = await getEmDashCollection('posts', { status: 'published' });
-  const posts = normalizeEmdashPosts(entries);
+  const posts = await getPublishedPosts();
 
   const urls = [
     ...STATIC_PATHS.map((path) => urlTag(`${origin}${path}`)),

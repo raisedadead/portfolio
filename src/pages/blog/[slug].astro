@@ -1,6 +1,6 @@
 ---
 export const prerender = false;
-import { getEditMeta, getEmDashCollection, getEmDashEntry } from 'emdash';
+import { getEditMeta, getEmDashEntry } from 'emdash';
 import { PortableText } from 'emdash/ui';
 import MainLayout from '@/layouts/main-layout.astro';
 import PostBlock from '@/components/blog/PostBlock.astro';
@@ -15,20 +15,26 @@ import { cn } from '@/lib/utils';
 import {
   extractBrief,
   mediaValueToUrl,
-  normalizeEmdashPosts,
   readingTimeMinutes,
   termsToTags
 } from '@/lib/emdash-posts';
+import { getPublishedPosts } from '@/lib/published-posts';
 
-const { entry } = await getEmDashEntry('posts', Astro.params.slug as string);
+const { entry, error, cacheHint } = await getEmDashEntry('posts', Astro.params.slug as string);
+if (error) {
+  throw error;
+}
+if (Astro.cache.enabled) {
+  Astro.cache.set(cacheHint);
+}
 if (!entry) {
   return Astro.rewrite('/404');
 }
 
 const { data } = entry;
 
-const { entries: localPosts } = await getEmDashCollection('posts', { status: 'published' });
-const { newer, older } = getAdjacentPosts(mergeAndSortPosts(normalizeEmdashPosts(localPosts)), entry.id);
+const localPosts = await getPublishedPosts();
+const { newer, older } = getAdjacentPosts(mergeAndSortPosts(localPosts), entry.id);
 
 const isEditable = getEditMeta(data.content) !== undefined;
 const { content: anchoredContent, outline } = anchorHeadings(data.content ?? []);

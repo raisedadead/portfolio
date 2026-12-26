@@ -1,16 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
-import { getEmDashCollection } from 'emdash';
 import LatestPosts from '@/components/blog/LatestPosts.astro';
 import { Profile } from '@/components/layout/profile';
 import { Social } from '@/components/social';
 import MainLayout from '@/layouts/main-layout.astro';
-import { normalizeEmdashPosts } from '@/lib/emdash-posts';
+import { getPublishedPosts } from '@/lib/published-posts';
 import { mergeAndSortPosts, normalizeFreeCodeCampPosts } from '@/lib/freecodecamp-utils';
 
-const { entries: localPosts } = await getEmDashCollection('posts', { status: 'published' });
+const localPosts = await getPublishedPosts();
 const freecodecampPosts = await getCollection('freecodecamp');
-const posts = mergeAndSortPosts(normalizeEmdashPosts(localPosts), normalizeFreeCodeCampPosts(freecodecampPosts));
+const posts = mergeAndSortPosts(localPosts, normalizeFreeCodeCampPosts(freecodecampPosts));
 ---
 
 <MainLayout variant='main' showHomeButton={false}>

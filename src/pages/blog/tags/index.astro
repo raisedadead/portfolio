@@ -2,19 +2,18 @@
 export const prerender = false;
 // Tags index page - lists all unique tags from blog posts
 import { getCollection } from 'astro:content';
-import { getEmDashCollection } from 'emdash';
 import MainLayout from '@/layouts/main-layout.astro';
 import TagCard from '@/components/blog/TagCard';
 import { Social } from '@/components/social';
 import { getTagsWithCount } from '@/lib/blog-utils';
-import { normalizeEmdashPosts } from '@/lib/emdash-posts';
+import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 
-const { entries: localPosts } = await getEmDashCollection('posts', { status: 'published' });
+const localPosts = await getPublishedPosts();
 const freecodecampPosts = await getCollection('freecodecamp');
 
 const allPosts = mergeAndSortPosts(
-  normalizeEmdashPosts(localPosts),
+  localPosts,
   normalizeFreeCodeCampPosts(freecodecampPosts)
 );
 const tagsWithCount = getTagsWithCount(allPosts);

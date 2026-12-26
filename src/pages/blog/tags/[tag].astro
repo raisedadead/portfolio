@@ -2,21 +2,20 @@
 export const prerender = false;
 // Dynamic tag page - shows posts filtered by a specific tag
 import { getCollection } from 'astro:content';
-import { getEmDashCollection } from 'emdash';
 import MainLayout from '@/layouts/main-layout.astro';
 import BlogSearch from '@/components/blog/BlogSearch';
 import BentoGrid from '@/components/blog/BentoGrid';
 import { Social } from '@/components/social';
 import { getTagBySlug, filterPostsByTag } from '@/lib/blog-utils';
-import { normalizeEmdashPosts } from '@/lib/emdash-posts';
+import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 import type { LightweightPost } from '@/types/blog';
 
-const { entries: localPosts } = await getEmDashCollection('posts', { status: 'published' });
+const localPosts = await getPublishedPosts();
 const freecodecampPosts = await getCollection('freecodecamp');
 
 const allPosts = mergeAndSortPosts(
-  normalizeEmdashPosts(localPosts),
+  localPosts,
   normalizeFreeCodeCampPosts(freecodecampPosts)
 );
 

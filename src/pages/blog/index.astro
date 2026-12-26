@@ -1,19 +1,18 @@
 ---
 export const prerender = false;
 import { getCollection } from 'astro:content';
-import { getEmDashCollection } from 'emdash';
 import MainLayout from '@/layouts/main-layout.astro';
 import BlogSearch from '@/components/blog/BlogSearch';
 import BentoGrid from '@/components/blog/BentoGrid';
 import { Social } from '@/components/social';
-import { normalizeEmdashPosts } from '@/lib/emdash-posts';
+import { getPublishedPosts } from '@/lib/published-posts';
 import { normalizeFreeCodeCampPosts, mergeAndSortPosts } from '@/lib/freecodecamp-utils';
 
-const { entries: localPosts } = await getEmDashCollection('posts', { status: 'published' });
+const localPosts = await getPublishedPosts();
 const freecodecampPosts = await getCollection('freecodecamp');
 
 const lightweightPosts = mergeAndSortPosts(
-  normalizeEmdashPosts(localPosts),
+  localPosts,
   normalizeFreeCodeCampPosts(freecodecampPosts)
 );
 ---

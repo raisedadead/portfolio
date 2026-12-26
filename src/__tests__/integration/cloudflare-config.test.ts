@@ -60,6 +60,17 @@ describe('Cloudflare configuration — scheduled publishing', () => {
   });
 });
 
+describe('Cloudflare configuration — route cache', () => {
+  it('enables the Workers Cache that the Astro cache provider writes to', () => {
+    expect(worker.cache).toEqual({ enabled: true });
+    expect(astroConfig).toMatch(/provider: cacheCloudflare\(\)/);
+  });
+
+  it('sends every visitor the same HTML, with the edit button added in the browser', () => {
+    expect(astroConfig).toMatch(/toolbar: 'client'/);
+  });
+});
+
 describe('Cloudflare configuration — EmDash resources', () => {
   it('preserves the existing D1 database identity', () => {
     expect(worker.env.DB).toMatchObject({

@@ -2,11 +2,16 @@ import react from '@astrojs/react';
 import { defineConfig, envField, fontProviders } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
+import { cacheCloudflare } from '@astrojs/cloudflare/cache';
 
 import tailwindcss from '@tailwindcss/vite';
 import sentry from '@sentry/astro';
 import emdash from 'emdash/astro';
 import { d1, r2 } from '@emdash-cms/cloudflare';
+
+// EmDash purges these tags on publish. `maxAge` plus `swr` limits how long a page stays stale if a purge fails.
+// https://docs.emdashcms.com/deployment/route-caching/
+const cachedPosts = { maxAge: 3600, swr: 600, tags: ['posts', 'emdash:taxonomy:tag', 'all'] };
 
 export default defineConfig({
   site: 'https://mrugesh.dev',
@@ -17,6 +22,17 @@ export default defineConfig({
   prefetch: true,
 
   server: { port: 8787 },
+
+  cache: { provider: cacheCloudflare() },
+
+  routeRules: {
+    '/': cachedPosts,
+    '/blog': cachedPosts,
+    '/blog/[slug]': cachedPosts,
+    '/blog/tags': cachedPosts,
+    '/blog/tags/[tag]': cachedPosts,
+    '/sitemap.xml': cachedPosts
+  },
 
   env: {
     schema: {
@@ -54,7 +70,9 @@ export default defineConfig({
     emdash({
       // https://docs.emdashcms.com/deployment/database/#read-replicas
       database: d1({ binding: 'DB', session: 'auto', coalesce: true }),
-      storage: r2({ binding: 'MEDIA' })
+      storage: r2({ binding: 'MEDIA' }),
+      // Cached pages are the same for everyone, so a script adds the edit button for editors.
+      toolbar: 'client'
     })
   ],
 
