@@ -3,7 +3,7 @@ import { CustomLink as Link } from './custom-link';
 const iconButtonClasses = 'comic-button h-10 w-10 sm:h-11 sm:w-11';
 
 export const Social = () => (
-  <div className='mx-auto flex flex-row items-center justify-center gap-1.5 sm:gap-2.5'>
+  <div className='mx-auto flex flex-row flex-wrap items-center justify-center gap-1.5 sm:gap-2.5'>
     <Link
       href='https://twitter.com/raisedadead'
       aria-label='Twitter'
@@ -64,13 +64,7 @@ export const Social = () => (
         />
       </svg>
     </Link>
-    <Link
-      href='https://peerlist.io/mrugesh/signup'
-      aria-label='Peerlist'
-      className={iconButtonClasses}
-      rel='me'
-      type='button'
-    >
+    <Link href='https://peerlist.io/mrugesh' aria-label='Peerlist' className={iconButtonClasses} rel='me' type='button'>
       <span className='sr-only'>Peerlist</span>
       <svg fill='currentColor' viewBox='0 0 24 24' aria-hidden='true' className='h-6 w-6'>
         <path
