@@ -26,6 +26,28 @@ test.describe('Server-rendered pages', () => {
   }
 });
 
+test.describe('Prerendered pages', () => {
+  for (const route of ['/about', '/uses', '/terms', '/privacy', '/refunds']) {
+    test(`${route} is a static asset with security headers`, async ({ request }) => {
+      const response = await request.get(route, { maxRedirects: 0 });
+      expect(response.status()).toBe(200);
+      expect(response.headers()['server-timing']).toBeUndefined();
+      expect(response.headers()).toMatchObject({
+        'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+        'referrer-policy': 'same-origin',
+        'x-content-type-options': 'nosniff',
+        'x-frame-options': 'SAMEORIGIN'
+      });
+    });
+  }
+
+  test('a trailing slash redirects to the canonical URL', async ({ request }) => {
+    const response = await request.get('/about/', { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).toBe('/about');
+  });
+});
+
 test.describe('404 Page', () => {
   test('shows 404 for invalid routes', async ({ page }) => {
     const response = await page.goto('/this-page-does-not-exist-12345');

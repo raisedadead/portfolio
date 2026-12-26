@@ -43,7 +43,7 @@ export default defineConfig(({ isPreview }) => {
       workersDev: false,
       previewUrls: true,
       cache: { enabled: true },
-      assets: { runWorkerFirst: ['/api/*', '/_emdash/*'] },
+      assets: { runWorkerFirst: ['/api/*', '/_emdash/*'], htmlHandling: 'drop-trailing-slash' },
       env: {
         PUBLIC_SENTRY_DSN: bindings.text(
           'https://e8c88c11abffd1e5b5c581de57321642@o4507798912958464.ingest.us.sentry.io/4510267624128512'
