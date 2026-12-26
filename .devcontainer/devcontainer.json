@@ -2,9 +2,9 @@
   "name": "mrugesh-portfolio",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:26",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "forwardPorts": [4321],
+  "forwardPorts": [8787],
   "portsAttributes": {
-    "4321": {
+    "8787": {
       "label": "Website",
       "onAutoForward": "notify"
     }
