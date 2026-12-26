@@ -33,7 +33,7 @@ describe('Cloudflare configuration — existing Worker identity', () => {
   });
 
   it('preserves the runtime compatibility date and Node support', () => {
-    expect(worker.compatibilityDate).toBe('2026-02-24');
+    expect(worker.compatibilityDate).toBe('2026-12-22');
     expect(worker.compatibilityFlags).toContain('nodejs_compat');
   });
 

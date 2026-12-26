@@ -34,7 +34,7 @@ export default defineConfig(({ isPreview }) => {
     accountId: 'dee584c21793767c25eee4cebc062726',
     worker: {
       name: 'portfolio',
-      compatibilityDate: '2026-02-24',
+      compatibilityDate: '2026-12-22',
       compatibilityFlags: ['nodejs_compat'],
       entrypoint: '@astrojs/cloudflare/entrypoints/server',
       workersDev: false,
