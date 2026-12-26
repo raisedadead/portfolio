@@ -52,6 +52,14 @@ describe('Cloudflare configuration — existing Worker identity', () => {
   });
 });
 
+describe('Cloudflare configuration — scheduled publishing', () => {
+  it('runs the EmDash scheduled handler every minute in production', () => {
+    expect(worker.entrypoint).toBe('./src/worker.ts');
+    expect(worker.triggers).toEqual([{ type: 'scheduled', schedule: '* * * * *' }]);
+    expect(readFileSync(path.join(repoRoot, 'src/worker.ts'), 'utf8')).toMatch(/\bEmDashWorker\b/);
+  });
+});
+
 describe('Cloudflare configuration — EmDash resources', () => {
   it('preserves the existing D1 database identity', () => {
     expect(worker.env.DB).toMatchObject({
@@ -119,6 +127,7 @@ describe('Cloudflare configuration — Worker Previews', () => {
   it('leaves out settings a Preview upload rejects or must not claim', () => {
     expect(previewWorker.unsafe).toBeUndefined();
     expect(previewWorker.domains).toBeUndefined();
+    expect(previewWorker.triggers).toBeUndefined();
   });
 
   it('keeps the Worker identity and the encryption secret', () => {

@@ -1,12 +1,15 @@
-import { bindings, defineConfig } from 'cf/config';
+import { bindings, defineConfig, triggers } from 'cf/config';
 
 interface WorkerOverrides {
   domains?: Array<string>;
+  triggers?: Array<ReturnType<typeof triggers.scheduled>>;
   unsafe?: { metadata: { keep_bindings: Array<string> } };
 }
 
 const productionWorkerOverrides: WorkerOverrides = {
   domains: ['mrugesh.dev'],
+  // EmDash publishes scheduled posts and runs maintenance from this trigger.
+  triggers: [triggers.scheduled({ schedule: '* * * * *' })],
   unsafe: { metadata: { keep_bindings: ['secret_text', 'secret_key'] } }
 };
 
@@ -36,7 +39,7 @@ export default defineConfig(({ isPreview }) => {
       name: 'portfolio',
       compatibilityDate: '2026-12-22',
       compatibilityFlags: ['nodejs_compat'],
-      entrypoint: '@astrojs/cloudflare/entrypoints/server',
+      entrypoint: './src/worker.ts',
       workersDev: false,
       previewUrls: true,
       assets: { runWorkerFirst: ['/api/*', '/_emdash/*'] },
