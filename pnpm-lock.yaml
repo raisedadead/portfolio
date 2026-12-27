@@ -320,8 +320,8 @@ importers:
         specifier: 11.0.0
         version: 11.0.0
       marked:
-        specifier: 18.4.1
-        version: 18.4.1
+        specifier: 18.4.4
+        version: 18.4.4
       portless:
         specifier: 0.19.0
         version: 0.19.0
@@ -4138,8 +4138,8 @@ packages:
     engines: {node: '>= 20'}
     hasBin: true
 
-  marked@18.4.1:
-    resolution: {integrity: sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA==}
+  marked@18.4.4:
+    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -8950,7 +8950,7 @@ snapshots:
 
   marked@17.0.6: {}
 
-  marked@18.4.1: {}
+  marked@18.4.4: {}
 
   math-intrinsics@1.1.0: {}
 
