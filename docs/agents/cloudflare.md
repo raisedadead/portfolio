@@ -36,7 +36,8 @@ Do not follow a `wrangler` step in a guide. Use the `cf` equivalent from the [Wr
 - [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/index.md) and [its configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/index.md): the build and deploy commands.
 - [Previews](https://developers.cloudflare.com/workers/previews/index.md) and [preview resources](https://developers.cloudflare.com/workers/previews/resources/index.md): Worker Previews and their staging data.
 - [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/index.md): the `mrugesh.dev` domain.
-- [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/index.md): `EMDASH_ENCRYPTION_KEY`.
+- [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/index.md): `EMDASH_ENCRYPTION_KEY` and `METRICS_GITHUB_TOKEN`.
+- [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/index.md): the EmDash trigger and the GitHub numbers trigger, and how to run one locally.
 - [Compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/index.md): `nodejs_compat` and the compatibility date.
 
 ## Storage
@@ -47,6 +48,17 @@ Do not follow a `wrangler` step in a guide. Use the `cf` equivalent from the [Wr
 - [KV API](https://developers.cloudflare.com/kv/api/index.md): the `SESSION` binding.
 - [R2 Workers API](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/index.md): the `MEDIA` binding.
 - [R2 local development](https://developers.cloudflare.com/r2/local-development/index.md): local media state.
+
+## GitHub numbers
+
+The pages show numbers that grow, such as the contributions of each year. `src/lib/github-metrics.ts` owns them.
+
+- A page reads the numbers from KV. It never calls GitHub.
+- A daily cron asks GitHub only when the saved numbers are 14 days old. A failed run keeps the last good numbers and is repeated the next day.
+- `src/data/metrics.json` holds the numbers for a page before the first run, for local work, and for a preview.
+- To add a number, add it to the GitHub query, to `Metrics`, and to `metrics.json`. Add only a number that the operator changes with their own work on GitHub.
+- The job refuses a number that falls by more than 10%. When such a fall is real, or a wrong number is saved: correct `metrics.json`, deploy, and delete the KV key `github-metrics`. The next daily run saves new numbers.
+- `METRICS_GITHUB_TOKEN` is a fine-grained GitHub token with no permissions. It can read public data only.
 
 ## Observability
 
