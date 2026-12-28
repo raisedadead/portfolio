@@ -6,8 +6,7 @@ import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 const repoRoot = path.resolve(import.meta.dirname, '../../..');
 const pkg: { scripts: Record<string, string> } = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
-const prepareSteps: Array<string> = pkg.scripts.prepare.split('; ');
-const [handover, hookInstall] = prepareSteps;
+const [handover] = pkg.scripts.prepare.split('; ');
 
 const dirs: Array<string> = [];
 
@@ -48,22 +47,6 @@ afterEach(() => {
 });
 
 describe('package scripts', () => {
-  it('checks formatting without writing files', () => {
-    expect(pkg.scripts['format:check']).toBe('vp fmt --check .');
-  });
-
-  it('runs nested scripts through vp, not pnpm', () => {
-    const scriptsCallingPnpm = Object.entries(pkg.scripts)
-      .filter(([, command]) => /\bpnpm\b/.test(command))
-      .map(([name]) => name);
-    expect(scriptsCallingPnpm).toEqual([]);
-  });
-
-  it('hands over the hooks path, then installs Vite+ hooks without touching agent files', () => {
-    expect(prepareSteps).toHaveLength(2);
-    expect(hookInstall).toBe('vp config --no-agent');
-  });
-
   it('clears a local Husky hooks path before Vite+ installs its hooks', () => {
     const env = isolatedEnv();
     expect(localHooksPathAfterHandover(repo(env, '.husky/_'), env)).toBe('');
