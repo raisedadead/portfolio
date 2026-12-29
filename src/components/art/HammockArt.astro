@@ -1,0 +1,67 @@
+---
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='hammock' {...Astro.props}>
+  <Fragment slot='ink'>
+    <g class='wall'>
+      <path class='top' d='M-3000 511H1v24H-3000Z'></path>
+      <path class='side' d='M-3000 535H1v206H-3000Z'></path>
+      <path class='line' d='M-3000 512H1M-3000 534H1M-3000 698H1M-3000 737H1'></path>
+    </g>
+    <g class='dark'>
+      <path class='blink' d='M134 450h16v26H134ZM156 450h17v26H156Z'></path>
+      <path class='blink' d='M1184 474h20v26h-20ZM1224 474h26v22h-26Z'></path>
+      <path class='blink' d='M314 494h36v14H314Z'></path>
+    </g>
+    <circle class='snore' cx='632' cy='614' r='15'></circle>
+  </Fragment>
+</LiveArt>
+
+<style>
+  /* The wall of the terrace goes on behind the words. */
+  .top {
+    fill: #face9e;
+  }
+  .side {
+    fill: #fbbd90;
+  }
+  .line {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 4;
+  }
+  /* The city goes to bed, window by window. */
+  :global(.live-art) .dark > * {
+    --time: 2200ms;
+    --times: 1;
+    --wait: 600ms;
+    fill: #1c4950;
+    &:nth-child(2) {
+      --wait: 1400ms;
+    }
+    &:nth-child(3) {
+      --wait: 2200ms;
+    }
+  }
+  .snore {
+    fill: var(--color-brand-aqua);
+    fill-opacity: 0.75;
+    stroke: var(--color-ink);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: 0% 0%;
+    scale: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.live-art.playing) .snore {
+      animation: snore 1500ms ease-in-out 200ms 3;
+    }
+  }
+  @keyframes snore {
+    50%,
+    60% {
+      scale: 1;
+    }
+  }
+</style>

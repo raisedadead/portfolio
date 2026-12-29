@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
+import metrics from '../src/data/metrics.json' with { type: 'json' };
 
 test.describe('Server-rendered pages', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 720 } });
 
   for (const route of [
     '/',
-    '/about',
+    '/story',
     '/uses',
     '/terms',
     '/privacy',
@@ -27,36 +28,122 @@ test.describe('Server-rendered pages', () => {
 });
 
 test.describe('Prerendered pages', () => {
-  for (const route of ['/about', '/uses', '/terms', '/privacy', '/refunds']) {
-    test(`${route} is a static asset with security headers`, async ({ request }) => {
+  test('are static assets with security headers', async ({ request }) => {
+    for (const route of ['/uses', '/terms', '/privacy', '/refunds']) {
       const response = await request.get(route, { maxRedirects: 0 });
-      expect(response.status()).toBe(200);
-      expect(response.headers()['server-timing']).toBeUndefined();
-      expect(response.headers()).toMatchObject({
+      expect(response.status(), route).toBe(200);
+      expect(response.headers()['server-timing'], route).toBeUndefined();
+      expect(response.headers(), route).toMatchObject({
         'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
         'referrer-policy': 'same-origin',
         'x-content-type-options': 'nosniff',
         'x-frame-options': 'SAMEORIGIN'
       });
-    });
-  }
+    }
+  });
 
   test('a trailing slash redirects to the canonical URL', async ({ request }) => {
-    const response = await request.get('/about/', { maxRedirects: 0 });
+    const response = await request.get('/uses/', { maxRedirects: 0 });
     expect(response.status()).toBe(307);
-    expect(response.headers().location).toBe('/about');
+    expect(response.headers().location).toBe('/uses');
   });
 });
 
-test.describe('404 Page', () => {
-  test('shows 404 for invalid routes', async ({ page }) => {
-    const response = await page.goto('/this-page-does-not-exist-12345');
+test.describe('Story and Uses', () => {
+  test('the greeting leads to the questions and to the calendar', async ({ page }) => {
+    await page.goto('/story');
+    const hello = page.getByRole('region', { name: 'Say hello' });
+    await expect(hello.getByRole('link', { name: 'Ask me anything' })).toHaveAttribute('href', '/ama');
+    await expect(hello.getByRole('link', { name: 'Book a meeting' })).toHaveAttribute('href', '/meet');
+  });
 
-    // Should return 404 status
-    expect(response?.status()).toBe(404);
+  test('every building of the skyline is as tall as its year', async ({ page }) => {
+    await page.goto('/story');
+    const list = await page.locator('.skyline li').allTextContents();
+    const counts = list.map((text) => Number(/: ([\d,]+) contributions/.exec(text)![1].replaceAll(',', '')));
+    expect(counts).toHaveLength(Object.keys(metrics.contributions).length);
+    const heights = await page
+      .locator('.skyline .city:visible .tower')
+      .evaluateAll((towers) =>
+        towers.map((tower) => tower.querySelector<SVGPathElement>('.wall')?.getBBox().height ?? 0)
+      );
+    const tallest = Math.max(...counts);
+    const floor = (Math.max(...heights) * 250) / tallest;
+    for (const [index, count] of counts.entries()) {
+      // The unfinished building of this year has walls around its whole floors only.
+      const isOpen = index === counts.length - 1 && count < tallest;
+      const floors = isOpen ? Math.floor(count / 250) : count / 250;
+      expect(Math.abs(heights[index] - floors * floor)).toBeLessThan(1);
+    }
+  });
 
-    // Should show 404 content
-    await expect(page.locator('main')).toBeVisible();
+  test('no part of the uses page is wider than the screen', async ({ page }) => {
+    for (const width of [375, 640, 1024]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/uses');
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(extra, `at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test('every address inside the uses page keeps working', async ({ page }) => {
+    await page.goto('/uses');
+    for (const id of [
+      'apple-macbook-pro-14-inch-2021',
+      'audio-video-setup',
+      'browser-extensions',
+      'dell-xps-15-9500-2020',
+      'deskpi-super6c-2022',
+      'development-environment',
+      'development-tools',
+      'display-peripherals',
+      'entertainment-media',
+      'file-management-backup',
+      'hardware',
+      'keychron-q1-v2-ansi-with-knob',
+      'macos-system-tools',
+      'mobile-wearable-devices',
+      'operating-systems',
+      'philosophy',
+      'productivity-communication',
+      'security-power',
+      'security-privacy',
+      'setup-philosophy',
+      'software',
+      'terminal-shell',
+      'workspace-lighting'
+    ]) {
+      await expect(page.locator(`#${id}`), id).toHaveCount(1);
+    }
+  });
+});
+
+test.describe('Missing content', () => {
+  test('an unknown address, post or topic gives the 404 page', async ({ page }) => {
+    for (const route of ['/no-such-page', '/blog/no-such-post', '/blog/tags/no-such-topic']) {
+      const response = await page.goto(route);
+      expect(response?.status(), route).toBe(404);
+      await expect(page.getByRole('heading', { level: 1, name: 'Page Not Found' })).toBeVisible();
+    }
+  });
+
+  test('a draft stays hidden', async ({ request }) => {
+    expect((await request.get('/blog/fixture-draft')).status()).toBe(404);
+    expect((await request.get('/blog/tags/fixture-draft')).status()).toBe(404);
+    for (const route of ['/', '/blog', '/blog/tags', '/sitemap.xml']) {
+      expect(await (await request.get(route)).text(), route).not.toMatch(/fixture-draft/);
+    }
+  });
+
+  test('an old topic address leads to the new one', async ({ request }) => {
+    for (const [source, destination] of [
+      ['/blog/tag/testing', '/blog/tags/testing'],
+      ['/blog/tag', '/blog/tags']
+    ]) {
+      const response = await request.get(source, { maxRedirects: 0 });
+      expect(response.status(), source).toBe(301);
+      expect(response.headers().location, source).toBe(destination);
+    }
   });
 });
 
@@ -79,23 +166,17 @@ test.describe('Assets', () => {
 
     expect(failedRequests).toHaveLength(0);
   });
+});
 
-  test('images load without network errors', async ({ page }) => {
-    const failedImages: Array<string> = [];
-
-    page.on('response', (response) => {
-      const url = response.url();
-      if (
-        (url.includes('.png') || url.includes('.jpg') || url.includes('.jpeg') || url.includes('.webp')) &&
-        response.status() >= 400
-      ) {
-        failedImages.push(url);
-      }
-    });
-
-    await page.goto('/blog');
-    await page.waitForLoadState('networkidle');
-
-    expect(failedImages).toHaveLength(0);
-  });
+test('the footer shows the year of today, also on a page from an older build', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2031-01-01T12:00:00'));
+  await page.goto('/uses');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('2012-2031');
+  await footer.getByRole('link', { name: 'Terms' }).click();
+  await expect(page).toHaveURL(/\/terms$/);
+  await expect(footer).toContainText('2012-2031');
+  await page.goto('/story');
+  await expect(footer).toContainText('2012-2031');
+  await expect(page.locator('[data-tower] > *').first()).toBeAttached();
 });

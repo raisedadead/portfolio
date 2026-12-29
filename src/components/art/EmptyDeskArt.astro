@@ -1,0 +1,9 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='empty' {...Astro.props}>
+  <ArtPart art='empty' part='tip' pivot={[484, 128]} class='sway' style={{ '--far': '5deg', '--time': '900ms', '--times': '4' }} />
+  <ArtPart art='empty' part='foot' pivot={[4, 325]} class='sway' style={{ '--far': '4deg', '--time': '600ms', '--times': '4' }} />
+</LiveArt>

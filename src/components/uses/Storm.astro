@@ -1,0 +1,28 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+
+interface Props {
+  class?: string;
+}
+
+/* The clock and its hands turn around the fist that holds it. */
+const ring = { '--far': '7deg', '--time': '160ms', '--times': '10', '--wait': '1400ms' };
+---
+
+<LiveArt name='storm' class={Astro.props.class}>
+  <ArtPart art='storm' part='clock' pivot={[298, 222]} class='sway' style={ring} />
+  {/* Three in the morning, as on Home */}
+  <path slot='ink' class='hands sway' style={ring} d='M297 270v33h22'></path>
+</LiveArt>
+
+<style>
+  .hands {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-origin: 298px 222px;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='office' {...Astro.props}>
+  <Fragment slot='ink'>
+    <g class='rows'>
+      <path class='blink' d='M452 145l60-15'></path>
+      <path class='blink' d='M450 165l84-17'></path>
+      <path class='blink' d='M449 185l46-7'></path>
+      <path class='blink' d='M447 205l70-7'></path>
+    </g>
+  </Fragment>
+</LiveArt>
+
+<style>
+  /* He types, and the lines come one by one. */
+  :global(.live-art) .rows > * {
+    --time: 3600ms;
+    --times: 1;
+    --wait: 0ms;
+    fill: none;
+    stroke: var(--color-brand-teal);
+    stroke-width: 6;
+    stroke-linecap: round;
+    &:nth-child(2) {
+      --wait: 350ms;
+    }
+    &:nth-child(3) {
+      --wait: 700ms;
+    }
+    &:nth-child(4) {
+      --wait: 1050ms;
+    }
+  }
+</style>

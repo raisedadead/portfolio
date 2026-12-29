@@ -9,6 +9,6 @@ describe('getPublishedPosts', () => {
     const error = new Error('D1 is unavailable');
     vi.mocked(getEmDashCollection).mockResolvedValue({ entries: [], error, cacheHint: {} });
 
-    await expect(getPublishedPosts()).rejects.toBe(error);
+    await expect(getPublishedPosts({ hostname: 'localhost' })).rejects.toBe(error);
   });
 });

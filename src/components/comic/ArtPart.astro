@@ -1,0 +1,41 @@
+---
+import parts from '@/data/art-parts.json';
+import { ART_SIZES } from '@/data/art-sizes';
+
+/** A piece that was cut out of a picture, at its old place. It turns around `pivot`, a point in pixels of the picture. */
+interface Props {
+  art: keyof typeof parts;
+  part: string;
+  pivot?: readonly [number, number];
+  class?: string;
+  style?: Record<string, string>;
+  eager?: boolean;
+}
+
+const { art, part, pivot, class: className, style, eager = false } = Astro.props;
+const box = (parts[art] as Record<string, Array<number>>)[part];
+if (!box) {
+  throw new Error(`${art} has no part ${part}`);
+}
+const [left, top, width, height] = box;
+const [fullWidth, fullHeight] = ART_SIZES[art];
+const percent = (value: number, whole: number) => `${((value / whole) * 100).toFixed(3)}%`;
+---
+
+<img
+  src={`/images/story/${art}-${part}.avif`}
+  alt=''
+  {width}
+  {height}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding='async'
+  class:list={['art-part pointer-events-none max-w-none select-none', className]}
+  style={{
+    left: percent(left, fullWidth),
+    top: percent(top, fullHeight),
+    width: percent(width, fullWidth),
+    height: percent(height, fullHeight),
+    ...(pivot && { transformOrigin: `${percent(pivot[0] - left, width)} ${percent(pivot[1] - top, height)}` }),
+    ...style
+  }}
+/>

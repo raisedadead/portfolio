@@ -1,0 +1,44 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='track' {...Astro.props}>
+  <ArtPart art='track' part='hammer' pivot={[1437, 400]} class='hammer' />
+  <Fragment slot='ink'>
+    <clipPath id='track-windows'>
+      <rect x='32' y='88' width='318' height='246' rx='22'></rect>
+      <rect x='371' y='88' width='308' height='246' rx='22'></rect>
+      <path d='M722 88h268q66 34 116 218l-14 28H722q-20 0-20-20V108q0-20 20-20Z'></path>
+    </clipPath>
+    <g clip-path='url(#track-windows)'>
+      <path class='lamp' d='M-260 80h90l-90 260h-90ZM-130 80h30l-90 260h-30Z'></path>
+    </g>
+  </Fragment>
+</LiveArt>
+
+<style>
+  .lamp {
+    fill: var(--color-paper);
+    fill-opacity: 0.35;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.live-art.playing .hammer) {
+      animation: hammer 560ms cubic-bezier(0.5, 0, 0.9, 0.4) 300ms 7;
+    }
+    :global(.live-art.playing) .lamp {
+      animation: lamp 1200ms linear 200ms 3;
+    }
+  }
+  @keyframes hammer {
+    45% {
+      rotate: -24deg;
+    }
+  }
+  /* The lamps of a tunnel pass from the nose to the tail. */
+  @keyframes lamp {
+    from {
+      translate: 1500px 0;
+    }
+  }
+</style>

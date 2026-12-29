@@ -1,0 +1,94 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+
+/** The bug that got away, at the end of each page. Each time something else about it moves. */
+interface Props {
+  art: 'escape' | 'reads' | 'stowaway' | 'jar';
+  class?: string;
+}
+
+const { art, class: className } = Astro.props;
+const twitch = (far: number, wait: number) => ({ '--far': `${far}deg`, '--time': '420ms', '--times': '2', '--wait': `${wait}ms` });
+---
+
+{
+  art === 'escape' && (
+    <LiveArt name='escape' class={className}>
+      <ArtPart art='escape' part='bag' pivot={[70, 106]} class='sway' style={{ '--far': '7deg', '--time': '1100ms', '--times': '3', '--wait': '300ms' }} />
+    </LiveArt>
+  )
+}
+{
+  art === 'reads' && (
+    <LiveArt name='reads' class={className}>
+      <ArtPart art='reads' part='left' pivot={[277, 74]} class='sway' style={twitch(5, 700)} />
+      <ArtPart art='reads' part='right' pivot={[306, 86]} class='sway' style={twitch(-5, 900)} />
+    </LiveArt>
+  )
+}
+{
+  art === 'stowaway' && (
+    <LiveArt name='stowaway' class={className}>
+      <g slot='ink' class='blink look'>
+        <path class='white' d='M215 132.500C205 134 199 143 200.500 152L212 152 218 140ZM271 131C264 137 264 147 268.500 153L276 149V135Z' />
+        <path class='pupil' d='M247 137C240 130 231 137 233 145 234 153 243 156 248 152ZM305 131C298 124 290 130 291 138 292 145 300 148 306 146Z' />
+      </g>
+    </LiveArt>
+  )
+}
+{
+  art === 'jar' && (
+    <LiveArt name='jar' class={className}>
+      <g slot='ink'>
+        {[250, 303, 358].map((x) => (
+          <path class='puff' d={`M${x} 14c-12 0-14-14-3-16-2-12 15-15 19-5 11-3 16 11 6 16 0 6-12 9-22 5Z`} />
+        ))}
+      </g>
+    </LiveArt>
+  )
+}
+
+<style>
+  .puff {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+  :global(.live-art) .look {
+    --time: 2100ms;
+    --times: 2;
+  }
+  .white {
+    fill: #fbf4ea;
+  }
+  .pupil {
+    fill: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.live-art.playing) .puff {
+      animation: puff 1100ms ease-out 600ms 2;
+      &:nth-child(2) {
+        animation-delay: 850ms;
+      }
+      &:nth-child(3) {
+        animation-delay: 1100ms;
+      }
+    }
+  }
+  /* It is not happy in there. */
+  @keyframes puff {
+    0% {
+      opacity: 1;
+      translate: 0 14px;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      translate: 5px -30px;
+    }
+  }
+</style>

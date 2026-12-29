@@ -1,0 +1,57 @@
+---
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='eaten' {...Astro.props}>
+  <g slot='ink'>
+    <path class='crumb' d='M640 300l16-8 8 12-12 12Z'></path>
+    <path class='crumb' d='M668 316l12-10 12 8-6 12Z'></path>
+    <path class='crumb' d='M620 306l10-6 8 10-12 8Z'></path>
+  </g>
+</LiveArt>
+
+<style>
+  .crumb {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 5;
+    stroke-linejoin: round;
+    opacity: 0;
+    &:nth-child(1) {
+      --x: 90px;
+    }
+    &:nth-child(2) {
+      --x: 130px;
+      animation-delay: 230ms;
+    }
+    &:nth-child(3) {
+      --x: 50px;
+      animation-delay: 460ms;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.live-art.playing) .crumb {
+      animation-name: crumb;
+      animation-duration: 700ms;
+      animation-timing-function: linear;
+      animation-iteration-count: 6;
+    }
+  }
+  /* Up out of the bite, and down in front of the sheet */
+  @keyframes crumb {
+    0% {
+      opacity: 1;
+      transform: none;
+    }
+    35% {
+      transform: translate(calc(var(--x) * 0.5), -90px) rotate(90deg);
+    }
+    70% {
+      transform: translate(var(--x), -40px) rotate(180deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(calc(var(--x) * 1.3), 120px) rotate(270deg);
+    }
+  }
+</style>

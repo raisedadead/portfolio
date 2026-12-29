@@ -1,0 +1,19 @@
+---
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='auto' {...Astro.props}>
+  <g slot='ink' class='signal'>
+    <path class='blink' d='M553 241h29v15h-29Z'></path>
+    <path class='blink' d='M58 370h19v11H58Z'></path>
+  </g>
+</LiveArt>
+
+<style>
+  :global(.live-art) .signal > * {
+    --time: 700ms;
+    --times: 5;
+    --wait: 200ms;
+    fill: var(--color-caption);
+  }
+</style>

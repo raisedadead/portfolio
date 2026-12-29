@@ -1,0 +1,112 @@
+---
+/** The small drawings of the city, once for all three layouts. Vehicles stand on y = 0 and their front is at x = 0. */
+---
+
+<svg class='city-parts' width='0' height='0' aria-hidden='true'>
+  <defs>
+    <g id='city-auto'>
+      <path class='part-beam' d='M2 -13L-36 -21V-1Z'></path>
+      <path fill='var(--color-ink)' d='M9 -30H38V-10H9Z'></path>
+      <path fill='#a8623a' stroke-width='1.5' d='M16.5 -20V-26.500A4.5 4.5 0 0 1 25.5 -26.500V-20Z'></path>
+      <path fill='var(--color-paper)' stroke-width='1.5' d='M14 -8V-17Q14 -21 21 -21T27 -16V-8Z'></path>
+      <path fill='var(--color-brand-mint)' d='M1 -7V-13Q2 -20 7 -21H12L15 -12H25V-20H41V-7Z'></path>
+      <path fill='none' stroke-width='2.5' d='M6 -21L11 -33'></path>
+      <path fill='var(--color-brand-orange)' d='M9 -31Q10 -38 17 -38H36Q42 -38 42 -31V-19H37V-30Z'></path>
+      <path fill='none' stroke='var(--color-caption)' stroke-width='1.5' d='M15 -35H35'></path>
+      <circle fill='var(--color-caption)' stroke-width='1.5' cx='4' cy='-14' r='2.2'></circle>
+      <circle class='part-tyre' cx='8' cy='-5' r='4.5'></circle>
+      <circle class='part-tyre' cx='33' cy='-5' r='4.5'></circle>
+    </g>
+    <g id='city-car'>
+      <path class='part-beam' d='M2 -13L-46 -22V-1Z'></path>
+      <path fill='var(--paint)' d='M1 -6V-13Q2 -18 12 -19L20 -28Q21 -29 23 -29H42Q44 -29 45 -28L52 -19Q59 -18 59 -12V-6Z'></path>
+      <path class='part-glass' d='M16 -19L22.5 -26H30V-19ZM33 -19V-26H42L48 -19Z'></path>
+      <path fill='none' stroke-width='1.5' d='M31.5 -19V-8M34 -15H38M52 -14H59'></path>
+      <circle fill='var(--color-caption)' stroke-width='1.5' cx='4.5' cy='-13' r='2.2'></circle>
+      <circle class='part-tyre' cx='14' cy='-6' r='5.5'></circle>
+      <circle class='part-tyre' cx='46' cy='-6' r='5.5'></circle>
+    </g>
+    <g id='city-bus'>
+      <path class='part-beam' d='M2 -13L-54 -24V0Z'></path>
+      <path fill='var(--color-brand-teal)' d='M1 -7V-41Q1 -47 7 -47H107Q111 -47 111 -43V-7Z'></path>
+      <path fill='var(--color-paper)' stroke-width='1.5' d='M1 -21H111V-16H1Z'></path>
+      <path class='part-glass' d='M4 -40H11V-25H2V-38ZM32 -40H44V-26H32ZM47 -40H59V-26H47ZM62 -40H74V-26H62ZM77 -40H89V-26H77ZM92 -40H106V-26H92Z'></path>
+      <path fill='var(--color-ink)' d='M15 -40H28V-8H15Z'></path>
+      <path fill='none' stroke='var(--color-brand-aqua)' stroke-width='1.5' d='M21.5 -38V-10'></path>
+      <path class='part-sign' d='M34 -45H62V-42H34Z'></path>
+      <circle fill='var(--color-caption)' stroke-width='1.5' cx='4.5' cy='-12' r='2.2'></circle>
+      <circle class='part-tyre' cx='38' cy='-7' r='6'></circle>
+      <circle class='part-tyre' cx='91' cy='-7' r='6'></circle>
+    </g>
+    <g id='city-scooter'>
+      <path class='part-beam' d='M5 -18L-30 -25V-2Z'></path>
+      <path fill='none' stroke-width='4.5' d='M19 -13L14 -6M20 -14L13 -15'></path>
+      <path fill='var(--color-brand-orange)' d='M14 -6H22L20 -13H31Q34 -10 32 -5H12L8 -20H11Z'></path>
+      <path fill='var(--paint)' d='M17 -14Q16 -26 21 -27T28 -14Z'></path>
+      <path fill='none' stroke='var(--color-ink)' stroke-width='3' d='M21 -23L11 -20'></path>
+      <circle fill='var(--color-caption)' cx='20.5' cy='-31' r='5'></circle>
+      <path fill='var(--color-ink)' stroke='none' d='M15.5 -32H20V-28.500H16Z'></path>
+      <circle class='part-tyre' cx='6.5' cy='-4.5' r='4'></circle>
+      <circle class='part-tyre' cx='28' cy='-4.5' r='4'></circle>
+    </g>
+    <g id='city-lorry'>
+      <path class='part-beam' d='M2 -13L-50 -23V-1Z'></path>
+      <path fill='var(--color-ink)' d='M34 -12H232V-6H34Z'></path>
+      <path fill='var(--color-brand-orange)' d='M1 -6V-20L6 -39Q7 -42 11 -42H37V-6Z'></path>
+      <path class='part-glass' d='M5 -23L9 -37H20V-23ZM23 -37H32V-23H23Z'></path>
+      <path fill='var(--color-brand-peach)' stroke-width='1.5' d='M7 -42Q9 -50 18 -51H37V-42Z'></path>
+      <path fill='none' stroke-width='1.5' d='M21.5 -23V-8M25 -18H30'></path>
+      <circle fill='var(--color-caption)' stroke-width='1.5' cx='4.5' cy='-13' r='2.2'></circle>
+      <path fill='var(--color-brand-mint)' d='M42 -11V-54H235V-11Z'></path>
+      <path fill='none' stroke='var(--color-brand-orange)' stroke-width='3' d='M43.500 -15H233.500'></path>
+      <path fill='none' stroke-width='1.5' d='M42 -17.500H235M56 -54V-17.500M221 -54V-17.500'></path>
+      <text class='part-words' x='138.5' y='-24.500'>node_modules</text>
+      <circle class='part-tyre' cx='17' cy='-6' r='6'></circle>
+      <circle class='part-tyre' cx='58' cy='-6' r='6'></circle>
+      <circle class='part-tyre' cx='73' cy='-6' r='6'></circle>
+      <circle class='part-tyre' cx='191' cy='-6' r='6'></circle>
+      <circle class='part-tyre' cx='206' cy='-6' r='6'></circle>
+      <circle class='part-tyre' cx='221' cy='-6' r='6'></circle>
+    </g>
+    <g id='city-snail' stroke-width='2'>
+      <path fill='var(--color-brand-peach)' d='M4 -8Q3 -1 8 0H31Q27 -4 22 -5L11 -4Q11 -9 9 -11Z'></path>
+      <path fill='none' stroke-width='1.8' d='M5.500 -9L2 -16M8 -10L8.500 -17'></path>
+      <circle fill='var(--color-paper)' stroke-width='1.3' cx='1.8' cy='-17' r='2.4'></circle>
+      <circle fill='var(--color-paper)' stroke-width='1.3' cx='8.5' cy='-18' r='2.4'></circle>
+      <circle fill='var(--color-brand-orange)' cx='18.5' cy='-10' r='8.500'></circle>
+      <path fill='none' stroke-width='1.6' d='M18.500 -10A2.500 2.500 0 0 1 23 -11.500A5 5 0 1 1 13.500 -12'></path>
+    </g>
+    <g id='city-tank'>
+      <path fill='none' d='M-10 0V-8M10 0V-8M-10 0L10 -8M10 0L-10 -8'></path>
+      <path fill='var(--color-brand-teal)' d='M-13 -9V-26Q-13 -31 -5 -32V-35H5V-32Q13 -31 13 -26V-9Z'></path>
+      <path fill='none' stroke-width='1.5' d='M-13 -14.500H13M-13 -20H13M-13 -25.500H13'></path>
+      <path fill='none' stroke='var(--color-brand-mint)' stroke-width='2.5' d='M-8 -12V-25'></path>
+    </g>
+    <g id='city-dish'>
+      <path fill='none' stroke-width='3' d='M0 0V-12M-6 0H6'></path>
+      <path fill='var(--color-paper)' d='M-12 -26A14 14 0 0 0 10 -8Z'></path>
+      <path fill='var(--color-brand-peach)' d='M-12 -26Q4 -24 10 -8Q-6 -10 -12 -26Z'></path>
+      <path fill='none' stroke-width='2' d='M-1 -17L8 -25'></path>
+      <circle fill='var(--color-brand-orange)' cx='9' cy='-26' r='2.5'></circle>
+    </g>
+    <g id='city-mast'>
+      <path fill='none' stroke-width='2.5' d='M-7 0L0 -40L7 0M-5.5 -9H5.500L-4 -18H4L-2.5 -27H2.5'></path>
+      <circle class='part-lamp' cx='0' cy='-42' r='3.5'></circle>
+    </g>
+    <g id='city-garden'>
+      <path fill='var(--color-brand-mint)' d='M-32 -4Q-37 -14 -27 -17Q-23 -26 -14 -20Q-6 -27 1 -19Q8 -30 18 -22Q27 -26 28 -16Q36 -13 32 -4Z'></path>
+      <path fill='none' stroke-width='1.5' d='M-22 -12Q-18 -16 -14 -12M2 -13Q7 -18 12 -13M20 -10Q23 -13 26 -10'></path>
+      <path fill='var(--color-brand-orange)' d='M-35 0V-6H35V0Z'></path>
+    </g>
+    <g id='city-cloud'>
+      <path fill='var(--cloud)' d='M4 0Q-6 -12 8 -17Q10 -32 27 -29Q38 -44 55 -31Q73 -35 75 -18Q92 -15 84 0Z'></path>
+      <path fill='none' stroke-width='2' d='M24 -14Q30 -21 38 -15M52 -20Q60 -26 66 -18'></path>
+    </g>
+    <g id='city-plane'>
+      <path fill='var(--color-brand-orange)' d='M4 -8L-2 -20H5L13 -9Z'></path>
+      <path fill='var(--color-paper)' d='M2 -4Q4 -11 14 -11H42Q53 -10 55 -4Q53 1 44 1H12Q4 1 2 -4Z'></path>
+      <path fill='var(--color-brand-teal)' d='M24 -3H36L24 9H17Z'></path>
+      <path fill='none' stroke-width='2' stroke-dasharray='2 3' d='M16 -6.500H42'></path>
+    </g>
+  </defs>
+</svg>

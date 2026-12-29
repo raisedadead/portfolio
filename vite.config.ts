@@ -41,11 +41,7 @@ const accessibilityRules = [
   'tabindex-no-positive'
 ];
 
-const filesWhereWorkersTypesBreakDomAppend = [
-  'src/__tests__/unit/consent.test.ts',
-  'src/components/blog/BentoGrid.tsx',
-  'src/lib/utils.ts'
-];
+const filesWhereWorkersTypesBreakDomAppend = ['src/__tests__/unit/consent.test.ts', 'src/lib/utils.ts'];
 
 export default defineConfig({
   plugins: [react()],

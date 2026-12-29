@@ -1,0 +1,334 @@
+---
+export const prerender = false;
+import Skyline from '@/components/story/Skyline.astro';
+import StoryPanel from '@/components/story/StoryPanel.astro';
+import AutoArt from '@/components/art/AutoArt.astro';
+import BoxesArt from '@/components/art/BoxesArt.astro';
+import CrowdArt from '@/components/art/CrowdArt.astro';
+import DoctorArt from '@/components/art/DoctorArt.astro';
+import EmptyDeskArt from '@/components/art/EmptyDeskArt.astro';
+import KidsArt from '@/components/art/KidsArt.astro';
+import OfficeArt from '@/components/art/OfficeArt.astro';
+import TrackArt from '@/components/art/TrackArt.astro';
+import UniverseArt from '@/components/art/UniverseArt.astro';
+import { PageLink } from '@/components/comic/page-link';
+import StoryArt from '@/components/comic/StoryArt.astro';
+import MainLayout from '@/layouts/main-layout.astro';
+import { readMetrics } from '@/lib/github-metrics';
+import { env } from 'cloudflare:workers';
+
+const { contributions } = await readMetrics(env.SESSION);
+---
+
+<MainLayout
+  pageTitle='The Origin Story'
+  pageDescription='How Mrugesh Mohapatra got from borrowed computers to building big systems and keeping them running at freeCodeCamp.org. A comic.'
+  pageImage='/images/og/story.jpg'
+  pageImageAlt='The superhero of mrugesh.dev and his little daughter sit on a rooftop at sunset and watch a small plane'
+  nextIssue='story'
+>
+  <header class='slant cut-bottom-fall'>
+    <div class='slant-art relative flex flex-col overflow-clip [--panel:var(--color-brand-peach)] lg:min-h-85'>
+      <picture>
+        <source media='(min-width: 40rem)' srcset='/images/story/rooftop-1400.avif 1400w, /images/story/rooftop.avif 2400w' sizes='(min-width: 80rem) 74rem, 93vw' width='2400' height='1034' />
+        <img
+          src='/images/story/rooftop-close.avif'
+          srcset='/images/story/rooftop-close-760.avif 760w, /images/story/rooftop-close.avif 1100w'
+          sizes='88vw'
+          alt='The hero off duty: tea in hand on a rooftop at sunset, he and his little daughter watch a small plane over a green city'
+          width='1100'
+          height='877'
+          fetchpriority='high'
+          class='block w-full border-ink max-lg:border-b-3 lg:absolute lg:inset-0 lg:h-full lg:object-cover lg:object-right-top'
+        />
+      </picture>
+      <div class='relative flex max-w-140 flex-col items-start gap-6 px-5 pt-5 pb-14 sm:px-8 lg:w-[45%] lg:pt-10'>
+        <h1 class='title-ink text-display-lg [--title:var(--color-paper)]'>The origin story</h1>
+        <p class='balloon tail-right max-lg:tail-up max-w-full text-lg'>
+          I build big systems and keep them running, these days at freeCodeCamp.org. On a good day, nobody notices.
+        </p>
+      </div>
+    </div>
+  </header>
+  <section aria-labelledby='so-far' class='story'>
+    <h2 id='so-far' class='sr-only'>The story so far</h2>
+    <div class='story-start'>
+      <div class='story-row md:grid-cols-[1fr_1.08fr]'>
+        <StoryPanel
+          when='Long ago…'
+          title='Five more minutes!'
+          beside='end'
+          look='[--art:49%] halftone-rise [--panel:var(--color-brand-aqua)] [--title:var(--color-paper)]'
+          class='cut-top-fall md:cut-end-fwd md:[--cut-tr-y:calc(var(--tilt)*0.5)] lg:mt-0 lg:[--cut-tr-y:calc(var(--tilt)*0.38)]'
+        >
+          I had no computer. So I used everybody else’s.
+          <div slot='art' class='story-art mx-auto mt-17 max-w-78 beside:m-0 beside:max-w-none'>
+            <p class='balloon balloon-sm bottom-[calc(97%+1.6rem)] left-[calc(9%-1.75rem)] [--tail:1.75rem]'>It is <em>my</em> computer.</p>
+            <KidsArt class='-mb-1 w-full' />
+          </div>
+        </StoryPanel>
+        <StoryPanel
+          when='Some years later…'
+          title='The mild-mannered engineer'
+          beside='end'
+          look='[--art:47%] halftone-rise [--panel:var(--color-brand-orange)] [--title:var(--color-paper)]'
+          class='md:cut-start-fwd md:cut-top-fall md:[--cut-tl-y:calc(var(--tilt)*0.5)] lg:mt-0 lg:[--cut-tl-y:calc(var(--tilt)*0.38)] lg:[--cut-tr-y:calc(var(--tilt)*0.76)]'
+        >
+          A good degree, a good job, an ironed shirt. Perfectly normal.
+          <div slot='art' class='story-art mx-auto mt-14 max-w-76 beside:m-0 beside:max-w-none'>
+            <p class='balloon balloon-sm bottom-[calc(90%+1.6rem)] left-[max(-0.75rem,min(56%-1.5rem,100%-10.25rem))] [--tail:1.5rem]'>Nothing to see here.</p>
+            <OfficeArt class='-mb-1 w-full' />
+          </div>
+        </StoryPanel>
+      </div>
+      <div class='story-row md:grid-cols-[1.08fr_1fr]'>
+        <StoryPanel
+          when='One evening in 2015…'
+          title='It started with a typo'
+          beside='end'
+          look='[--art:46%] halftone-rise [--panel:var(--color-brand-mint)] [--title:var(--color-paper)]'
+          class='md:cut-end-back md:max-lg:cut-bottom-fall md:max-lg:[--cut-br-y:calc(var(--tilt)*0.5)]'
+        >
+          I fixed <a href='https://github.com/freeCodeCamp/freeCodeCamp/pull/5367' class='panel-link'>one line</a> on
+          freeCodeCamp. They said thank you. I was hooked.
+          <div slot='art' class='story-art mt-8 mr-[4%] ml-auto max-w-60 max-[22rem]:max-w-48 lg:max-xl:max-w-52 beside:m-0 beside:max-w-none'>
+            <p class='balloon balloon-sm bottom-[calc(71%+1.6rem)] left-[max(17%-4.6rem,-36px)] [--tail:4.6rem] beside:bottom-[calc(95%+1rem)] beside:left-[36%] beside:[--tail:28%]'>Just this once.</p>
+            <StoryArt name='typo' class='-mb-1 h-auto w-full' />
+          </div>
+        </StoryPanel>
+        <StoryPanel
+          when='June 2018…'
+          title='Out of office'
+          beside='start'
+          look='[--art:62%] halftone-rise [--panel:var(--color-brand-peach)]'
+          class='max-lg:cut-bottom-fall md:cut-start-back md:max-lg:[--cut-bl-y:calc(var(--tilt)*0.5)]'
+        >
+          I left the good job to look after freeCodeCamp full time.
+          <div slot='art' class='story-art story-art-flush mt-4 max-w-98 beside:max-w-none'>
+            <p class='balloon balloon-sm bottom-[calc(53%+1.3rem)] left-[max(var(--start)+0.75rem,min(43%-1rem,100%-9.5rem))] [--tail:1rem]'>My desk now.</p>
+            <EmptyDeskArt class='-mb-1 w-full' />
+          </div>
+        </StoryPanel>
+      </div>
+    </div>
+    <Skyline {contributions} />
+  </section>
+  <div class='story-next'>
+    <div class='story-row md:grid-cols-[1fr_1.55fr]'>
+      <StoryPanel
+        when='My first day…'
+        title='Hop in!'
+        look='halftone-rise [--panel:var(--color-brand-aqua)] [--title:var(--color-paper)]'
+        class='md:cut-end-back'
+      >
+        The whole site ran on a couple of small computers. They gave me the keys.
+        <div slot='art' class='story-art mx-auto mt-13 max-w-76 lg:max-w-60'>
+          <p class='balloon balloon-sm right-0 bottom-[calc(88%+1.6rem)] [--tail:40%]'>What could go wrong?</p>
+          <AutoArt class='-mb-1 w-full' />
+        </div>
+      </StoryPanel>
+      <StoryPanel
+        when='Then word got around…'
+        title='Room for one more!'
+        look='halftone-rise [--panel:var(--color-brand-orange)] [--title:var(--color-paper)]'
+        class='md:cut-start-back'
+      >
+        More and more people came to learn. It held together. Mostly.*
+        <a
+          slot='note'
+          href='https://www.freecodecamp.org/news/freecodecamp-servers-update-october-2019/'
+          class='editor-note comic-focus z-10 mt-3 xl:-mb-14 xl:max-w-34'>* It fell over once. –Ed.</a
+        >
+        <div slot='art' class='story-art story-art-bleed mx-auto mt-17 max-w-124 lg:max-w-104 xl:mt-2'>
+          <p class='balloon balloon-sm right-0 bottom-[calc(92%+1.6rem)] [--tail:35%] xl:right-auto xl:bottom-[calc(76%+1.6rem)] xl:left-[min(86%-2.5rem,50%+50cqw-10.5rem)] xl:[--tail:2.5rem]'>Everybody lean left!</p>
+          <CrowdArt class='-mb-1 w-full' />
+        </div>
+      </StoryPanel>
+    </div>
+    <div class='story-row md:grid-cols-[1.65fr_1fr]'>
+      <StoryPanel
+        when='In 2026…'
+        title='A small universe'
+        tools={['k3s', 'go', 'cloudflare']}
+        look='halftone-rise [--panel:var(--color-brand-mint)] [--title:var(--color-paper)]'
+        class='md:cut-end-fwd'
+      >
+        One command, and anybody on the team could put an app online. I built{' '}
+        <a href='https://github.com/freeCodeCamp-Universe' class='panel-link'>the machine</a> behind it.
+        <div slot='art' class='story-art story-art-bleed mx-auto mt-16 max-w-148 md:max-lg:mt-14 lg:mt-4'>
+          <p class='balloon balloon-sm bottom-[calc(75%+1.5rem)] left-1 [--tail:35%] md:left-[max(9%-6.75rem,50%-50cqw-0.75rem)] md:[--tail:62%]'>That was it?</p>
+          <UniverseArt class='-mb-1 w-full' />
+        </div>
+      </StoryPanel>
+      <StoryPanel
+        when='Most weeks…'
+        title='This may tickle'
+        tools={['renovate', 'ansible']}
+        look='halftone-rise [--panel:var(--color-brand-peach)]'
+        class='md:cut-start-fwd'
+      >
+        People <a href='https://contribute.freecodecamp.org/security/' class='panel-link'>report holes</a>. I find out which
+        ones are real, and we close the worst first.
+        <div slot='art' class='story-art mx-auto mt-14 max-w-94'>
+          <p class='balloon balloon-sm right-0 bottom-[calc(94%+1.2rem)] [--tail:45%]'>Is it bad, doctor?</p>
+          <DoctorArt class='-mb-1 w-full' />
+        </div>
+      </StoryPanel>
+    </div>
+    <div class='story-row md:grid-cols-[1fr_1.65fr]'>
+      <StoryPanel
+        when='Time to tidy up…'
+        title='Packed light'
+        tools={['docker']}
+        look='halftone-rise [--panel:var(--color-brand-orange)] [--title:var(--color-paper)]'
+        class='md:cut-end-back'
+      >
+        Every language of the site had its own big machines. I packed them all into{' '}
+        <a href='https://github.com/freeCodeCamp/freeCodeCamp/pull/71771' class='panel-link'>small boxes</a>.
+        <div slot='art' class='story-art mx-auto mt-10 max-w-84'>
+          <p class='balloon balloon-sm bottom-[calc(88%+0.6rem)] left-[23%] [--tail:12%]'>But I live here!</p>
+          <BoxesArt class='-mb-1 w-full' />
+        </div>
+      </StoryPanel>
+      <StoryPanel
+        when='Moving day…'
+        title='Nobody had to get off'
+        tools={['terraform', 'ansible', 'cloudflare']}
+        look='text-paper [--panel:color-mix(in_oklab,var(--color-brand-teal)_45%,var(--color-ink))]'
+        class='md:cut-start-back'
+      >
+        I moved the whole site to a new home while people were using it.
+        <div slot='art' class='story-art story-art-wide mt-16 md:mt-10'>
+          <p class='balloon balloon-sm bottom-[calc(98%+1.1rem)] left-[max(-0.5rem,min(52%,100%-9rem))] text-ink [--tail:30%]'>Are we moving?</p>
+          <TrackArt class='-mb-1 w-full' />
+        </div>
+      </StoryPanel>
+    </div>
+  </div>
+  <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-12'>
+    <section aria-labelledby='side-quests' class='slant max-lg:cut-bottom-rise lg:col-span-8 lg:cut-end-back'>
+      <div class='slant-art halftone-rise relative grid gap-x-8 overflow-clip px-5 pt-8 [--panel:var(--color-brand-mint)] lg:pt-6 sm:grid-cols-[minmax(0,1fr)_min(15rem,45%)] sm:px-8 lg:grid-cols-[minmax(0,1fr)_min(13rem,45%)] lg:gap-x-6 lg:pr-18'>
+        <div class='grid content-start gap-x-7 gap-y-3 pb-6 xl:grid-cols-2'>
+          <h2 id='side-quests' class='title-ink text-display-md xl:col-span-2 [--title:var(--color-paper)]'>Side quests</h2>
+          <p>
+            I help run the <a href='https://aaif.io' class='panel-link'>Agentic AI Foundation</a> community in Bengaluru,{' '}
+            <a href='https://www.credly.com/badges/20a8d3b1-5fca-4ac8-9e07-9e9ac7cd620b' class='panel-link'>badge</a>{' '}
+            included.
+          </p>
+          <p>
+            <a href='https://github.com/freeCodeCamp/agent-scaffold' class='panel-link'>Agent Scaffold</a> starts a new
+            project so that coding agents make less of a mess.
+          </p>
+          <p>
+            <a href='https://rupeefund.org' class='panel-link'>The Rupee Fund</a> is getting ready to back open source from
+            India. I help build it.
+          </p>
+          <p>
+            I gave learners <a href='https://github.com/freeCodeCamp/freeCodeCamp/pull/62547' class='panel-link'>an eraser</a>:
+            start one part again, keep the rest.
+          </p>
+          <p>
+            <a href='https://github.com/raisedadead/Communi-Con' class='panel-link'>Communi-Con</a> lets a crowd vote
+            from their phones during a talk.
+          </p>
+          <p>
+            freeCodeCamp published my{' '}
+            <a href='https://www.freecodecamp.org/news/how-to-become-an-expert-in-ai-assisted-coding-a-handbook-for-developers/' class='panel-link'>handbook on coding with AI</a>.
+          </p>
+          <p class='lettering text-xl xl:col-span-2'>The main quest: I am a dad who still looks up when a plane goes by.</p>
+        </div>
+        <div class='flex flex-col items-center self-end'>
+          <p class='balloon mb-7 [--tail:45%]'>I said yes to one thing.</p>
+          <StoryArt name='pile' class='-mb-1 h-auto w-full max-w-38 lg:max-w-42' />
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby='contact' class='slant max-lg:cut-top-rise lg:col-span-4 lg:cut-start-back'>
+      <div class='slant-art halftone-rise relative flex flex-col items-start gap-5 overflow-clip px-5 pt-12 pb-32 [--panel:var(--color-brand-orange)] sm:px-8 sm:max-lg:pb-14 lg:pt-8 lg:pl-20'>
+        <h2 id='contact' class='title-ink text-display-md [--title:var(--color-paper)]'>Say hello</h2>
+        <ul class='m-0 mt-3 grid list-none gap-5 p-0 sm:max-lg:grid-cols-2'>
+          <li><PageLink href='/ama' data-astro-reload data-astro-prefetch='false' tag='I have a question!' label='Ask me anything' className='w-full' /></li>
+          <li><a href='/meet' data-astro-reload data-astro-prefetch='false' class='comic-button comic-button-main comic-button-lg w-full'>Book a meeting</a></li>
+        </ul>
+        <StoryArt name='mail' class='lurk absolute right-6 -bottom-2 h-32 w-auto lg:right-10 lg:h-44' />
+      </div>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+  }
+  .story-start,
+  .story-next,
+  .story-row {
+    display: grid;
+    gap: var(--gutter);
+  }
+  .story-start,
+  .story-next {
+    --slant: 2.25rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-art {
+    position: relative;
+    width: 100%;
+    & > .balloon {
+      position: absolute;
+      z-index: 1;
+      /* Large text wraps before it reaches the side of the panel. */
+      max-width: min(15rem, 100% + 0.75rem);
+    }
+  }
+  /* These pictures go on past the edge of their panel. */
+  .story-art-flush {
+    width: calc(100% + 1.75rem);
+    margin-left: -1.25rem;
+  }
+  .story-art-wide {
+    width: 165%;
+    margin-left: calc(-65% + 0.5rem);
+  }
+  @media (width < 48rem) {
+    .story-art-bleed {
+      width: calc(100% + 2rem);
+      margin-left: -1rem;
+    }
+  }
+  @media (width >= 48rem) {
+    .story-art-flush {
+      width: 100%;
+      margin-left: calc(var(--slant) * -0.8);
+    }
+    .story-art-wide {
+      width: calc(100% + 1.25rem + var(--slant) * 0.8);
+      margin-left: calc(-1.25rem - var(--slant) * 0.8);
+    }
+  }
+  @media (width >= 64rem) {
+    /* The first four panels lie on the corner of one large panel. The tower of the last year stands free beside them. */
+    .story {
+      position: relative;
+      margin-top: calc(var(--tilt) * -1);
+      /* The street and its buildings grow with the width, so their room does too. */
+      padding-bottom: 26%;
+    }
+    .story-start {
+      z-index: 1;
+      width: calc(100% - max(min(19rem, 33%), 25.8%));
+      padding: 0 var(--gutter) var(--gutter) 0;
+      border: solid var(--color-ink);
+      border-width: 0 3px 3px 0;
+      background: var(--color-paper);
+      clip-path: polygon(0 0, 100% calc(var(--tilt) * 0.76), 100% 100%, 0 100%);
+    }
+    .story > :global(.skyline) {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+    }
+  }
+</style>

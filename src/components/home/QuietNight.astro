@@ -1,0 +1,27 @@
+---
+import HammockArt from '@/components/art/HammockArt.astro';
+import { PageLink } from '@/components/comic/page-link';
+---
+
+<div class='slant reveal cut-top-fall max-lg:cut-bottom-rise'>
+  <div class='slant-art relative grid grid-cols-1 overflow-clip text-paper [--panel:color-mix(in_oklab,var(--color-brand-teal)_45%,var(--color-ink))] lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)] lg:items-end'>
+    <svg viewBox='-200 0 300 100' class='absolute right-[36%] top-10 hidden h-26 w-auto lg:block' aria-hidden='true'>
+      <circle cx='50' cy='50' r='46' class='fill-paper stroke-ink' stroke-width='3'></circle>
+      <path class='fill-brand-peach' d='M25 38a9 9 0 1 0 18 0 9 9 0 1 0-18 0ZM49 62a13 13 0 1 0 26 0 13 13 0 1 0-26 0ZM60 28a6 6 0 1 0 12 0 6 6 0 1 0-12 0Z'></path>
+      <path class='fill-paper' d='M-70 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3ZM-190 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM-20 84l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z'></path>
+    </svg>
+    <div class='relative z-10 flex flex-col items-start gap-4 px-5 pb-6 sm:px-8 lg:self-start lg:pr-0 lg:pb-12'>
+      <p class='caption-box -mt-[3px] -ml-[3px] px-3 pt-4 pb-1.5'>Bengaluru, 3 a.m.</p>
+      <h2 id='meanwhile' class='title-ink text-display-lg'>Nobody is calling.</h2>
+      <p class='max-w-md text-lg'>
+        Right now, people all over the world learn to code for free on <a href='https://www.freecodecamp.org' class='panel-link'>freeCodeCamp.org</a>. When it breaks, <a href='https://changelog.com/podcast/369' class='panel-link'>they call me</a>.
+      </p>
+      <p class='text-lg'>It was not always this quiet.</p>
+      <PageLink href='/story' tag='Years earlier…' label='The origin story' className='mt-3' />
+    </div>
+    <div class='relative mt-10 ml-auto w-full max-w-184 lg:mt-28'>
+      <p class='balloon balloon-sm absolute bottom-[calc(84%+1.6rem)] left-[calc(70%-1.5rem)] z-10 text-ink [--tail:1.5rem]'>Zzz…</p>
+      <HammockArt class='-mb-1 w-full' />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const sizes = '(min-width: 64rem) 28rem, (min-width: 40rem) 24rem, 19rem';
+const srcset = (type: string) => [450, 640, 900].map((width) => `/images/hero/hero-${width}.${type} ${width}w`).join(', ');
+---
+
+{/* The raised fist is a piece of its own. It is small and loads with the picture, so no visitor sees the arm without it. */}
+<div class:list={['live-art relative aspect-900/1125', className]} data-live-art>
+  <picture>
+    <source type='image/avif' srcset={srcset('avif')} {sizes} />
+    <img
+      src='/images/hero/hero-900.webp'
+      srcset={srcset('webp')}
+      {sizes}
+      alt='Mrugesh drawn as a superhero dad with glasses, a beard, a teal suit, and an orange cape. On his arm, his daughter in a pink onesie and a cape strikes the better hero pose.'
+      width='900'
+      height='1125'
+      fetchpriority='high'
+      class='relative block size-full'
+    />
+  </picture>
+  <img src='/images/hero/hero-fist.webp' alt='' width='124' height='162' fetchpriority='high' class='art-part fist sway' />
+  <svg viewBox='0 0 900 1125' aria-hidden='true'>
+    <g class='blink eyes'>
+      <path class='skin' d='M596 223Q604 203 622 201 640 202 647 219L642 223 611 231Z'></path>
+      <path class='skin' d='M679 212Q685 195 701 192 716 195 723 208L713 219 683 217Z'></path>
+      <path class='lash' d='M598 221Q622 234 644 219M602 224l-7 5M609 228l-5 6M681 212Q702 223 719 208M716 211l8 3M710 215l6 6'></path>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .fist {
+    top: 9.6%;
+    left: 85.333%;
+    width: 13.778%;
+    height: 14.4%;
+    max-width: none;
+    /* The middle of her sleeve */
+    transform-origin: 29% 86%;
+  }
+  .live-art .fist {
+    --far: 7deg;
+    --time: 480ms;
+    --times: 3;
+    --wait: 1100ms;
+  }
+  .live-art .eyes {
+    --time: 700ms;
+    --times: 2;
+    --wait: 2900ms;
+  }
+  .skin {
+    fill: #fc913f;
+  }
+  .lash {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+</style>

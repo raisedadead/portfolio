@@ -1,0 +1,40 @@
+---
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='meetup' {...Astro.props}>
+  <Fragment slot='ink'>
+    <path class='blink beam' d='M675 333L612 225 540 222 508 258 666 352Z'></path>
+    <g class='blink wink'>
+      <path class='face' d='M534 162h78v24h-78Z'></path>
+      <path class='eyes' d='M540 178h17M584 178h17'></path>
+      <circle class='ball' cx='570' cy='107' r='9.500'></circle>
+    </g>
+  </Fragment>
+</LiveArt>
+
+<style>
+  :global(.live-art) .beam {
+    --time: 220ms;
+    --wait: 200ms;
+    fill: var(--color-paper);
+    fill-opacity: 0.45;
+  }
+  :global(.live-art) .wink {
+    --time: 800ms;
+    --times: 1;
+    --wait: 1500ms;
+  }
+  .face {
+    fill: #045b5e;
+  }
+  .eyes {
+    fill: none;
+    stroke: var(--color-paper);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .ball {
+    fill: var(--color-brand-mint);
+  }
+</style>

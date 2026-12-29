@@ -1,0 +1,17 @@
+---
+import CapeArt from '@/components/art/CapeArt.astro';
+import { PageLink } from '@/components/comic/page-link';
+---
+
+<section aria-labelledby='arsenal' class='slant reveal lg:col-span-12'>
+  <div
+    class='slant-art relative flex flex-col gap-y-3 overflow-clip px-5 pt-5 [--focus:62%_70%] [--panel:var(--color-brand-aqua)] sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:gap-x-10 lg:pt-6'
+  >
+    <div class='speed-lines -z-10' aria-hidden='true'></div>
+    <div class='flex flex-wrap items-center justify-between gap-x-3 gap-y-2 lg:mb-auto lg:flex-col lg:items-start lg:gap-y-5 lg:pt-4'>
+      <h2 id='arsenal' class='title-ink text-display-md [--title:var(--color-paper)]'>Everyday carry</h2>
+      <PageLink href='/uses' tag='Under the cape…' label='All my gear' className='mt-3' />
+    </div>
+    <CapeArt class='-mx-3 w-[calc(100%+1.5rem)] max-w-none sm:mx-auto sm:w-full sm:max-w-180 lg:mx-0 lg:max-w-200 lg:min-w-0 lg:flex-1' />
+  </div>
+</section>

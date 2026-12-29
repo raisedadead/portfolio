@@ -1,0 +1,55 @@
+---
+import { TOOLS } from '@/data/tools';
+import type { Tool } from '@/data/tools';
+
+/** The logos of the tools of a panel, each on a badge like the one of the hero. */
+interface Props {
+  tools: ReadonlyArray<Tool>;
+}
+
+const { tools } = Astro.props;
+---
+
+<ul class='badges' aria-label='Tools'>
+  {
+    tools.map((tool) => (
+      <li>
+        <svg viewBox='0 0 52 48' role='img' aria-label={TOOLS[tool].name}>
+          <title>{TOOLS[tool].name}</title>
+          <path class='badge' d='M15 3h22l12 21-12 21H15L3 24Z' />
+          {/* The word of Go is wide and low, so it needs more room to be read. */}
+          <path transform={`translate(26 24) scale(${tool === 'go' ? 1.5 : 1.15}) translate(-12 -12)`} d={TOOLS[tool].logo} />
+        </svg>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li:nth-child(odd) {
+    rotate: -4deg;
+  }
+  li:nth-child(even) {
+    rotate: 3deg;
+  }
+  svg {
+    display: block;
+    width: 3.25rem;
+    height: 3rem;
+    fill: var(--color-ink);
+  }
+  .badge {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+</style>

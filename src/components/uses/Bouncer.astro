@@ -1,0 +1,20 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+
+interface Props {
+  class?: string;
+}
+---
+
+<div class={Astro.props.class}>
+  <LiveArt name='bouncer'>
+    <ArtPart
+      art='bouncer'
+      part='palm'
+      pivot={[548, 376]}
+      class='sway'
+      style={{ '--far': '4deg', '--time': '1000ms', '--wait': '600ms' }}
+    />
+  </LiveArt>
+</div>

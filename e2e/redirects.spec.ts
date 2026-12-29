@@ -15,7 +15,7 @@ test('every short address leads to its page', async ({ request, baseURL }) => {
 });
 
 test('the addresses that people know keep working', async ({ request }) => {
-  for (const source of ['/meet', '/ama', '/contact', '/links', '/admin', '/blog/admin']) {
+  for (const source of ['/meet', '/ama', '/links', '/admin', '/blog/admin']) {
     // A browser keeps a permanent redirect for ever, so these stay temporary.
     expect((await request.get(source, { maxRedirects: 0 })).status(), source).toBe(302);
   }

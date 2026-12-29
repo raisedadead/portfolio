@@ -1,0 +1,17 @@
+---
+import type { ComponentProps } from 'astro/types';
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+
+type Props = Omit<ComponentProps<typeof LiveArt>, 'name'>;
+
+const { eager } = Astro.props;
+const tap = (wait: number) => ({ '--far': '9%', '--time': '200ms', '--times': '7', '--wait': `${wait}ms` });
+const fly = { '--far': '5deg', '--time': '1900ms', '--times': '2', '--wait': '200ms' };
+---
+
+<LiveArt name='typing' {...Astro.props}>
+  <ArtPart {eager} art='typing' part='one' class='bob' style={tap(300)} />
+  <ArtPart {eager} art='typing' part='two' class='bob' style={tap(410)} />
+  <ArtPart {eager} art='typing' part='high' pivot={[600, 90]} class='sway' style={fly} />
+</LiveArt>

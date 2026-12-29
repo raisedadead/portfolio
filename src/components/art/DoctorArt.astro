@@ -1,0 +1,28 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='doctor' {...Astro.props}>
+  <ArtPart art='doctor' part='icebag' pivot={[62, 121]} class='sway' style={{ '--far': '5deg', '--time': '1200ms', '--times': '3', '--wait': '400ms' }} />
+  <g slot='ink' class='blink lids'>
+    <circle cx='640' cy='93' r='18'></circle>
+    <circle cx='684' cy='98' r='19'></circle>
+    <path d='M625 98q15 8 30 2M669 104q15 8 30 2'></path>
+  </g>
+</LiveArt>
+
+<style>
+  :global(.live-art) .lids {
+    --time: 900ms;
+    --times: 3;
+    --wait: 700ms;
+    fill: #04696a;
+    stroke: var(--color-ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    & path {
+      fill: none;
+    }
+  }
+</style>

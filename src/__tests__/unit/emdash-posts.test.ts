@@ -111,7 +111,7 @@ describe('normalizeEmdashPosts', () => {
         terms: { tag: [{ slug: 'dns', label: 'Dns' }] }
       }
     };
-    expect(normalizeEmdashPosts([entry])).toEqual([
+    expect(normalizeEmdashPosts([entry], 'localhost')).toEqual([
       {
         id: 'my-post',
         data: {
@@ -128,11 +128,17 @@ describe('normalizeEmdashPosts', () => {
     ]);
   });
 
+  it('gives a cover smaller sizes on the live site', () => {
+    const cover = { id: 'C', width: 1280, height: 720, meta: { storageKey: 'C.webp' } };
+    const [post] = normalizeEmdashPosts([{ id: 'p', data: { title: 'P', date: '2023-01-01', cover } }], 'mrugesh.dev');
+    expect(post.data.coverImage?.srcSet).toContain(`${MEDIA_FILE_ROUTE}/C.webp 720w`);
+  });
+
   it('omits coverImage when the media value is unusable', () => {
     const entry: EmdashPostEntry = {
       id: 'p',
       data: { title: 'P', date: '2023-01-01', cover: { id: 'bad key!' } }
     };
-    expect(normalizeEmdashPosts([entry])[0].data.coverImage).toBeUndefined();
+    expect(normalizeEmdashPosts([entry], 'localhost')[0].data.coverImage).toBeUndefined();
   });
 });

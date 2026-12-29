@@ -1,0 +1,63 @@
+---
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='cape' {...Astro.props}>
+  <Fragment slot='ink'>
+    <defs>
+      <clipPath id='gear-shapes'>
+        <path
+          d='M116 340L319 331 324 468 350 535 106 550 124 480ZM362 424L537 405 552 440 594 524 381 542ZM1231 394L1322 400 1312 538H1215ZM1530 415H1675L1712 520 1690 540 1650 500H1555L1515 540 1494 520ZM1718 415L1790 410 1800 388H1860L1872 412 1905 420 1918 500 1890 540 1730 530Z'
+        ></path>
+      </clipPath>
+    </defs>
+    <g clip-path='url(#gear-shapes)'>
+      <path class='gleam' d='M-120 560L-20 320H40L-60 560ZM-40 560L60 320H80L-20 560Z'></path>
+    </g>
+    <path class='flash' d='M1858 395Q1866 467 1938 475 1866 483 1858 555 1850 483 1778 475 1850 467 1858 395Z'></path>
+  </Fragment>
+</LiveArt>
+
+<style>
+  .gleam {
+    fill: var(--color-paper);
+    fill-opacity: 0.6;
+  }
+  .flash {
+    transform-origin: 1858px 475px;
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 6;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.live-art.playing) .gleam {
+      animation: gleam 1900ms ease-in-out 500ms;
+    }
+    :global(.live-art.playing) .flash {
+      animation: flash 420ms ease-out 2300ms;
+    }
+  }
+  @keyframes gleam {
+    to {
+      transform: translateX(2050px);
+    }
+  }
+  @keyframes flash {
+    0% {
+      opacity: 1;
+      scale: 0.2;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.25;
+      rotate: 20deg;
+    }
+    100% {
+      opacity: 1;
+      scale: 0;
+      rotate: 45deg;
+    }
+  }
+</style>

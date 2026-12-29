@@ -1,0 +1,25 @@
+---
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='kids' {...Astro.props}>
+  <Fragment slot='ink'>
+    <path class='blink flash' d='M465 268l1-60q1-30 9-54l49-19-13 127Z'></path>
+    <path class='blink lids' d='M565 329a6.500 9 0 1 0 13 0 6.500 9 0 1 0-13 0ZM576 330a7 9 0 1 0 14 0 7 9 0 1 0-14 0Z'></path>
+  </Fragment>
+</LiveArt>
+
+<style>
+  :global(.live-art) .flash {
+    --time: 260ms;
+    --times: 5;
+    --wait: 300ms;
+    fill: var(--color-paper);
+  }
+  :global(.live-art) .lids {
+    --time: 700ms;
+    --times: 2;
+    --wait: 1800ms;
+    fill: #0b8a83;
+  }
+</style>

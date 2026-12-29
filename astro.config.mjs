@@ -27,6 +27,7 @@ export default defineConfig({
 
   routeRules: {
     '/': cachedPosts,
+    '/story': { maxAge: 3600, swr: 600, tags: ['all'] },
     '/blog': cachedPosts,
     '/blog/[slug]': cachedPosts,
     '/blog/tags': cachedPosts,
@@ -107,10 +108,8 @@ export default defineConfig({
 
   image: {
     // EmDash media streams from /_emdash/api/media/file/* under the same
-    // origin (`mrugesh.dev`). The freeCodeCamp covers render via raw
-    // <img> tags from the RSS feed, so they do not need an entry here —
-    // `image.remotePatterns` only governs Astro's <Image> component,
-    // not bare <img> elements.
+    // origin (`mrugesh.dev`). It is the only remote source for Astro's
+    // <Image> component.
     remotePatterns: [
       {
         protocol: 'https',
@@ -122,9 +121,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      weights: ['100 900'],
+      name: 'Bangers',
+      cssVariable: '--font-bangers',
+      weights: [400],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: []
@@ -136,6 +135,15 @@ export default defineConfig({
       weights: ['300 700'],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
+      fallbacks: []
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Comic Neue',
+      cssVariable: '--font-comic-neue',
+      weights: [700],
+      styles: ['normal'],
+      subsets: ['latin'],
       fallbacks: []
     },
     {

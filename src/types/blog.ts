@@ -1,13 +1,10 @@
 export interface CoverImage {
   url: string;
+  /** The same cover in smaller sizes. */
+  srcSet?: string;
   alt?: string;
   width?: number;
   height?: number;
-}
-
-export interface Author {
-  name: string;
-  profilePicture?: string;
 }
 
 export interface Tag {
@@ -17,10 +14,7 @@ export interface Tag {
 
 export type PostSource = 'local' | 'freecodecamp';
 
-/**
- * Common interface for posts with tags - used by utility functions
- * Both BlogPost and LightweightPost satisfy this interface
- */
+/** What the helpers for tags need of a post. */
 export interface PostWithTags {
   id: string;
   data: {
@@ -28,32 +22,7 @@ export interface PostWithTags {
   };
 }
 
-export interface BlogPost {
-  id: string;
-  data: {
-    slug: string;
-    title: string;
-    brief: string;
-    content: {
-      html: string;
-    };
-    coverImage?: CoverImage;
-    author: Author;
-    tags: Array<Tag>;
-    publishedAt: Date;
-    readingTime: number;
-    externalUrl?: string;
-    seo?: {
-      title?: string;
-      description?: string;
-    };
-  };
-}
-
-/**
- * Lightweight version of BlogPost for blog listing pages
- * Omits heavy fields like content.html to reduce serialization overhead
- */
+/** A post in a list, without its body. */
 export interface LightweightPost {
   id: string;
   data: {
@@ -67,4 +36,15 @@ export interface LightweightPost {
     source: PostSource;
     externalUrl?: string;
   };
+}
+
+/** The search needs no cover, and the grid shows no excerpt. Both go to the browser, so each gets only what it reads. */
+export interface SearchPost {
+  id: string;
+  data: Pick<LightweightPost['data'], 'slug' | 'title' | 'brief' | 'tags' | 'source' | 'externalUrl'>;
+}
+
+export interface GridPost {
+  id: string;
+  data: Omit<LightweightPost['data'], 'brief'>;
 }

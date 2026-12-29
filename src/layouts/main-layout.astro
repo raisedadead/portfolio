@@ -1,8 +1,9 @@
 ---
-import Background from '@/components/background/index';
+import NextIssue from '@/components/comic/NextIssue.astro';
+import PageTitle from '@/components/comic/PageTitle.astro';
+import ScrollTop from '@/components/comic/ScrollTop.astro';
 import { Footer } from '@/components/layout/footer';
 import { Nav } from '@/components/layout/nav';
-import { ScrollButton } from '@/components/scroll-button';
 import Container from '@/components/ui/container';
 import { cn } from '@/lib/utils';
 import BaseLayout from './base-layout.astro';
@@ -10,67 +11,67 @@ import BaseLayout from './base-layout.astro';
 export interface Props {
   pageTitle?: string;
   pageDescription?: string;
-  pageUrl?: string;
   pageImage?: string;
-  setCanonicalBlogBaseURL?: boolean;
-  blogSlug?: string;
+  pageImageAlt?: string;
+  publishedAt?: Date;
   showHomeButton?: boolean;
-  variant?: 'main' | 'prose' | 'legal';
+  /** `legal` puts plain text in a white panel under a title. */
+  variant?: 'legal';
+  /** The date shown under the title of a legal page. */
+  updated?: string;
+  /** The scene that closes the page, or false for none. */
+  nextIssue?: 'home' | 'blog' | 'uses' | 'story' | 'asleep' | false;
 }
 
-const { showHomeButton = true, variant = 'main', ...baseProps } = Astro.props;
+const { showHomeButton = true, variant, updated, nextIssue = false, ...baseProps } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
-<BaseLayout {...baseProps} showHomeButton={showHomeButton}>
+<BaseLayout {...baseProps}>
   <slot name='head' slot='head' />
   <div class='container'>
-    <div class='fixed inset-0 -z-10' aria-hidden='true' transition:persist='background'>
-      <Background client:idle />
-    </div>
-    <Container size='full' className='my-2 py-8'>
-      <main>
-        <Nav
-          className='z-20 my-2 max-h-none pt-2'
-          showHomeButton={showHomeButton}
-          currentPath={Astro.url.pathname}
-          client:load
-        />
-        <div class='px-3 pt-20 pb-5 sm:px-5' data-page-content>
+    <div class='comic-backdrop fixed inset-0 -z-10' aria-hidden='true'></div>
+    <Container className='py-3 sm:py-5'>
+      <Nav
+        className='relative z-20 mb-3 sm:mb-4'
+        showHomeButton={showHomeButton}
+        currentPath={Astro.url.pathname}
+      />
+      <main class='comic-page' data-page-content>
           {
             variant === 'legal' ? (
+              <>
+              <PageTitle title={baseProps.pageTitle ?? ''} caption={`Last updated: ${updated}`} tone='peach' />
               <div
                 class={cn(
-                  'prose prose-sm max-w-none p-8',
-                  'bg-white',
-                  'prose-p:text-gray-700',
-                  'prose-p:my-2 prose-p:leading-relaxed',
-                  'prose-strong:text-gray-900',
-                  'prose-headings:font-display',
-                  'prose-headings:font-bold',
-                  'prose-headings:text-gray-900',
-                  'prose-ul:list-none',
-                  'prose-li:text-gray-800',
-                  'prose-a:text-blue-600',
-                  'shadow-brutal-lg',
-                  'border-2 border-black',
-                  'prose-a:no-underline prose-a:hover:underline'
+                  'panel [--panel:white]',
+                  'prose max-w-none p-5 *:mx-auto *:max-w-3xl sm:p-10',
+                  'prose-p:my-2 prose-p:leading-relaxed prose-p:text-ink',
+                  'prose-headings:text-ink prose-headings:font-normal',
+                  'prose-strong:text-ink prose-li:text-ink prose-li:marker:text-ink',
+                  'prose-a:text-brand-teal prose-a:underline'
                 )}
               >
                 <slot />
               </div>
-            ) : variant === 'main' ? (
-              <div class='mx-auto'>
-                <slot />
-              </div>
+              </>
             ) : (
               <slot />
             )
           }
-        </div>
-        <Footer currentYear={currentYear} isDefault={true} className='p-2' />
-        <ScrollButton className='fixed right-4 bottom-4 z-20' client:visible />
+          {nextIssue && <NextIssue scene={nextIssue} />}
       </main>
+      <Footer currentYear={currentYear} className='mt-4' />
+      <ScrollTop />
     </Container>
   </div>
 </BaseLayout>
+
+<script>
+  /* A prerendered page keeps the year of its build, so the browser puts in the year of today. */
+  document.addEventListener('astro:page-load', () => {
+    for (const element of document.querySelectorAll('[data-current-year]')) {
+      element.textContent = String(new Date().getFullYear());
+    }
+  });
+</script>

@@ -1,0 +1,45 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='boxes' {...Astro.props}>
+  <ArtPart art='boxes' part='bundle' pivot={[93, 20]} class='sway' style={{ '--far': '7deg', '--time': '1300ms', '--times': '3', '--wait': '300ms' }} />
+  <g slot='ink'>
+    {[0, 1, 2].map(() => <path class='smoke' d='M326 196c-14 0-17-17-4-20-2-15 19-19 24-6 14-4 20 14 7 20 0 8-15 11-27 6Z' />)}
+  </g>
+</LiveArt>
+
+<style>
+  .smoke {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.live-art.playing) .smoke {
+      animation: smoke 1500ms ease-out 300ms 2;
+      &:nth-child(2) {
+        animation-delay: 800ms;
+      }
+      &:nth-child(3) {
+        animation-delay: 1300ms;
+      }
+    }
+  }
+  /* The small boat is ready to leave. */
+  @keyframes smoke {
+    from {
+      opacity: 1;
+      translate: 0 8px;
+    }
+    70% {
+      opacity: 1;
+    }
+    to {
+      translate: -26px -62px;
+    }
+  }
+</style>

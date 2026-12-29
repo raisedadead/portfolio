@@ -1,0 +1,25 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+{/* The sign goes in the slot. It gives the picture the class `stamping` when its number moves on. */}
+<LiveArt name='counter' {...Astro.props}>
+  <ArtPart art='counter' part='stamp' pivot={[985, 104]} class='stamp' />
+  <ArtPart art='counter' part='antenna' pivot={[234, 558]} class='sway' style={{ '--far': '11deg', '--time': '640ms', '--times': '3', '--wait': '1900ms' }} />
+  <slot />
+</LiveArt>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    .live-art.stamping .stamp {
+      animation: stamp 560ms ease-in;
+    }
+  }
+  @keyframes stamp {
+    50%,
+    62% {
+      rotate: -17deg;
+    }
+  }
+</style>

@@ -1,29 +1,14 @@
-import { CustomLink as Link } from './custom-link';
-
-const iconButtonClasses =
-  'inline-flex items-center justify-center h-10 w-10 border-2 border-black bg-orange-200 p-2 text-black shadow-brutal-md transition-all duration-100 hover:bg-orange-50 hover:shadow-brutal-lg brutalist-focus active:bg-black active:text-white active:shadow-none';
+const iconButtonClasses = 'comic-button h-10 w-10 sm:h-11 sm:w-11';
 
 export const Social = () => (
-  <div className='mx-auto mt-2 mb-1 flex flex-row items-center justify-center space-y-0 space-x-3'>
-    <Link
-      href='https://twitter.com/raisedadead'
-      aria-label='Twitter'
-      className={iconButtonClasses}
-      rel='me'
-      type='button'
-    >
+  <div className='mx-auto flex flex-row flex-wrap items-center justify-center gap-1.5 sm:gap-2.5'>
+    <a href='https://twitter.com/raisedadead' className={iconButtonClasses} rel='me'>
       <span className='sr-only'>Twitter</span>
       <svg fill='currentColor' viewBox='0 0 24 24' aria-hidden='true' className='h-6 w-6'>
         <path d='M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z' />
       </svg>
-    </Link>
-    <Link
-      href='https://github.com/raisedadead'
-      aria-label='Github'
-      className={iconButtonClasses}
-      rel='me'
-      type='button'
-    >
+    </a>
+    <a href='https://github.com/raisedadead' className={iconButtonClasses} rel='me'>
       <span className='sr-only'>GitHub</span>
       <svg fill='currentColor' viewBox='0 0 24 24' aria-hidden='true' className='h-6 w-6'>
         <path
@@ -32,14 +17,8 @@ export const Social = () => (
           clipRule='evenodd'
         />
       </svg>
-    </Link>
-    <Link
-      href='https://instagram.com/raisedadead'
-      aria-label='Instagram'
-      className={iconButtonClasses}
-      rel='me'
-      type='button'
-    >
+    </a>
+    <a href='https://instagram.com/raisedadead' className={iconButtonClasses} rel='me'>
       <span className='sr-only'>Instagram</span>
       <svg fill='currentColor' viewBox='0 0 24 24' aria-hidden='true' className='h-6 w-6'>
         <path
@@ -48,14 +27,8 @@ export const Social = () => (
           clipRule='evenodd'
         />
       </svg>
-    </Link>
-    <Link
-      href='https://linkedin.com/in/mrugeshm'
-      aria-label='LinkedIn'
-      className={iconButtonClasses}
-      rel='me'
-      type='button'
-    >
+    </a>
+    <a href='https://linkedin.com/in/mrugeshm' className={iconButtonClasses} rel='me'>
       <span className='sr-only'>LinkedIn</span>
       <svg fill='currentColor' viewBox='0 0 24 24' aria-hidden='true' className='h-6 w-6'>
         <path
@@ -64,14 +37,8 @@ export const Social = () => (
           clipRule='evenodd'
         />
       </svg>
-    </Link>
-    <Link
-      href='https://peerlist.io/mrugesh/signup'
-      aria-label='Peerlist'
-      className={iconButtonClasses}
-      rel='me'
-      type='button'
-    >
+    </a>
+    <a href='https://peerlist.io/mrugesh' className={iconButtonClasses} rel='me'>
       <span className='sr-only'>Peerlist</span>
       <svg fill='currentColor' viewBox='0 0 24 24' aria-hidden='true' className='h-6 w-6'>
         <path
@@ -80,6 +47,6 @@ export const Social = () => (
           clipRule='evenodd'
         />
       </svg>
-    </Link>
+    </a>
   </div>
 );

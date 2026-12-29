@@ -1,4 +1,6 @@
+import { curlQuotes } from '@/lib/quotes';
 import type { LightweightPost, Tag } from '@/types/blog';
+import { coverSrcset } from './cover-srcset';
 
 export interface EmdashMediaValue {
   id?: string;
@@ -101,7 +103,7 @@ export function readingTimeMinutes(data: EmdashPostData): number {
   return Math.max(1, Math.ceil(portableTextWordCount(data.content) / 200));
 }
 
-export function normalizeEmdashPosts(entries: Array<EmdashPostEntry>): Array<LightweightPost> {
+export function normalizeEmdashPosts(entries: Array<EmdashPostEntry>, hostname: string): Array<LightweightPost> {
   return entries.map((entry) => {
     const { data } = entry;
     const coverUrl = mediaValueToUrl(data.cover);
@@ -109,10 +111,16 @@ export function normalizeEmdashPosts(entries: Array<EmdashPostEntry>): Array<Lig
       id: entry.id,
       data: {
         slug: entry.id,
-        title: data.title,
-        brief: extractBrief(data.brief, data.content),
+        title: curlQuotes(data.title),
+        brief: curlQuotes(extractBrief(data.brief, data.content)),
         coverImage: coverUrl
-          ? { url: coverUrl, alt: data.cover?.alt, width: data.cover?.width, height: data.cover?.height }
+          ? {
+              url: coverUrl,
+              srcSet: coverSrcset(coverUrl, data.cover?.width, hostname),
+              alt: data.cover?.alt,
+              width: data.cover?.width,
+              height: data.cover?.height
+            }
           : undefined,
         tags: termsToTags(data.terms),
         publishedAt: new Date(data.date),

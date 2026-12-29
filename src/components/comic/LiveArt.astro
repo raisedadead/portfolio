@@ -1,0 +1,110 @@
+---
+import { ART_SIZES } from '@/data/art-sizes';
+import type { ArtName } from '@/data/art-sizes';
+import StoryArt from './StoryArt.astro';
+
+/**
+ * A picture with small moving details. Put `ArtPart` pieces in the default slot, and SVG in the slot `ink`: its units are
+ * pixels of the picture. The details play when the visitor sees the picture, and again when the pointer comes to its
+ * panel. Every animation must end in under five seconds, in the pose of the picture. Give the picture no padding, because
+ * the pieces are placed from its edge.
+ */
+interface Props {
+  name: ArtName;
+  class?: string;
+  eager?: boolean;
+}
+
+const { name, class: className, eager } = Astro.props;
+const [width, height] = ART_SIZES[name];
+---
+
+<div class:list={['live-art', className]} style={{ aspectRatio: `${width} / ${height}` }} data-live-art>
+  <StoryArt {name} {eager} class='size-full max-w-none' />
+  <slot />
+  {
+    Astro.slots.has('ink') && (
+      <svg viewBox={`0 0 ${width} ${height}`} aria-hidden='true'>
+        <slot name='ink' />
+      </svg>
+    )
+  }
+</div>
+
+<script>
+  import { installLiveArt } from '@/lib/live-art';
+  installLiveArt();
+</script>
+
+<style is:global>
+  .live-art {
+    /* Its pieces are placed from its own edge, and a class can still give it another position. */
+    contain: layout;
+    pointer-events: none;
+    &.partial > * {
+      visibility: hidden;
+    }
+    & > svg,
+    & > .art-part {
+      position: absolute;
+    }
+    & > svg {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    /* Each detail says how far, how long, how often and how late with these four. */
+    & .sway,
+    & .bob,
+    & .blink {
+      --far: 4deg;
+      --time: 600ms;
+      --times: 3;
+      --wait: 0ms;
+    }
+    & svg .sway,
+    & svg .bob {
+      transform-box: view-box;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-art.playing {
+      & .sway {
+        animation: art-sway var(--time) ease-in-out var(--wait) var(--times);
+      }
+      & .bob {
+        animation: art-bob var(--time) ease-in-out var(--wait) var(--times);
+      }
+      & .blink {
+        animation: art-blink var(--time) steps(1) var(--wait) var(--times);
+      }
+    }
+  }
+  /* There and back past the middle, so the end is the pose of the picture. */
+  @keyframes art-sway {
+    25% {
+      rotate: calc(var(--far) * -1);
+    }
+    75% {
+      rotate: var(--far);
+    }
+  }
+  @keyframes art-bob {
+    50% {
+      translate: 0 var(--far);
+    }
+  }
+  /* For a thing that the picture does not have, such as a closed eye: it shows for the middle of the time. */
+  .live-art .blink {
+    opacity: 0;
+  }
+  @keyframes art-blink {
+    40% {
+      opacity: 1;
+    }
+    60% {
+      opacity: 0;
+    }
+  }
+</style>

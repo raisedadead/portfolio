@@ -4,7 +4,7 @@ import { getPublishedPosts } from '@/lib/published-posts';
 
 export const prerender = false;
 
-const STATIC_PATHS = ['/', '/about', '/uses', '/blog', '/blog/tags'];
+const STATIC_PATHS = ['/', '/story', '/uses', '/blog', '/blog/tags'];
 
 const XML_ESCAPES = new Map([
   ['&', '&amp;'],
@@ -22,9 +22,9 @@ function urlTag(loc: string, lastmod?: string): string {
   return `<url><loc>${escapeXml(loc)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
 }
 
-export const GET: APIRoute = async ({ site }) => {
+export const GET: APIRoute = async ({ site, url }) => {
   const origin = (site ?? new URL('https://mrugesh.dev')).toString().replace(/\/$/, '');
-  const posts = await getPublishedPosts();
+  const posts = await getPublishedPosts(url);
 
   const urls = [
     ...STATIC_PATHS.map((path) => urlTag(`${origin}${path}`)),

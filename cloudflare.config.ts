@@ -15,7 +15,7 @@ const productionWorkerOverrides: WorkerOverrides = {
   triggers: [
     // EmDash publishes scheduled posts and runs maintenance from this trigger.
     triggers.scheduled({ schedule: '* * * * *' }),
-    // Refreshes the GitHub numbers on Home and About. `METRICS_CRON` in src/lib/github-metrics.ts has the same text.
+    // Refreshes the GitHub numbers on Home and Story. `METRICS_CRON` in src/lib/github-metrics.ts has the same text.
     triggers.scheduled({ schedule: '17 3 * * *' })
   ],
   unsafe: { metadata: { keep_bindings: ['secret_text', 'secret_key'] } }

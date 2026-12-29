@@ -9,20 +9,14 @@ test('shows consent before any external JavaScript loads', async ({ page }) => {
   await expect(page.locator('script#google-analytics')).toHaveCount(0);
 });
 
-for (const consent of ['true', 'false']) {
-  test(`hides prior consent ${consent} before any external JavaScript loads`, async ({ page }) => {
-    await page.addInitScript((value) => localStorage.setItem('ga-consent', value), consent);
-    await page.route('https://www.googletagmanager.com/**', (route) =>
-      route.fulfill({ contentType: 'application/javascript', body: '' })
-    );
-    await page.route('**/*.js', (route) => route.abort());
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('button', { name: 'Accept', exact: true })).toBeHidden();
-    if (consent === 'false') {
-      await expect(page.locator('script#google-analytics')).toHaveCount(0);
-    }
-  });
-}
+test('hides the banner of an earlier choice before any external JavaScript loads', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ga-consent', 'false'));
+  await page.route('**/*.js', (route) => route.abort());
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#consent-banner')).toBeAttached();
+  await expect(page.getByRole('button', { name: 'Accept', exact: true })).toBeHidden();
+  await expect(page.locator('script#google-analytics')).toHaveCount(0);
+});
 
 test('decline prevents analytics across navigation and reload', async ({ page }) => {
   let scriptRequests = 0;

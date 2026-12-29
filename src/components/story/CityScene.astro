@@ -1,0 +1,313 @@
+---
+import { chanceOf, farPath, litPath, panePath, planCity, STREET } from '@/lib/city';
+import type { LayoutName } from '@/lib/city';
+import { hourAt, lightsAt } from '@/lib/city-sky';
+import { hasSnail, openRoad, skyMarks, snailPlace, vehiclePlace } from '@/lib/city-stage';
+import { minutesAt, waitText } from '@/lib/city-traffic';
+
+interface Props {
+  name: LayoutName;
+  contributions: Record<string, number>;
+  now: number;
+}
+
+const { name, contributions, now } = Astro.props;
+const city = planCity(contributions, name);
+const { width, unit, pane, site, sky, towers } = city;
+const isBig = name !== 'phone';
+const share = lightsAt(hourAt(now));
+const marks = skyMarks(city, now);
+const road = openRoad(city, hourAt(now));
+/** The road sign stands at the foot of the building of last year, where the wall is wide. */
+const signAt = (towers.at(-2)?.x ?? 0) / unit + 9;
+const line = isBig ? 3 * Math.max(unit, 0.85) : 2;
+const roadWidth = width / unit;
+const cable = `M${site.anchor.x} ${site.anchor.y}L${site.hook.x} ${site.hook.y}`;
+const low = towers.slice(0, -2);
+const tipY = -Math.max(...low.map(({ height }) => height)) - 34 * unit;
+
+/** Words as high as the board, or as wide. All numbers have five or six characters. */
+const sizeOf = (board: { width: number; height: number }) => Math.min(board.height * 0.92, board.width / 2.5);
+
+const stars = Array.from({ length: isBig ? 46 : 26 }, (_, index) => {
+  const x = sky.left - 20 + chanceOf(index + 200) * (sky.right - sky.left + 40);
+  const y = -(sky.low * 0.7 + chanceOf(index + 300) * (sky.high * 1.25 - sky.low * 0.7));
+  return `M${x.toFixed(0)} ${y.toFixed(0)}h0`;
+}).join('');
+
+/** Rows of dots that grow towards the ground, as dashes with round ends. */
+const glow = Array.from({ length: 9 }, (_, row) => ({ y: -(9 - row) * 13 * unit - 60 * unit, size: (2 + row * 1.5) * unit }));
+---
+
+<svg
+  class:list={['city', `city-${name}`]}
+  viewBox={`0 ${-city.top} ${width} ${city.top + city.bottom}`}
+  data-city={name}
+  stroke-width={line}
+  aria-hidden='true'
+>
+  <g class='far-away'>
+    <path class='stars' d={stars} stroke-width={3 * unit + 0.8}></path>
+    <g data-sun transform={marks.sun} style={marks.hasSun ? undefined : 'display:none'}>
+      <circle class='halo' r={sky.disc * 0.82}></circle>
+      <circle class='sun' r={sky.disc * 0.6}></circle>
+    </g>
+    <g data-moon transform={marks.moon} style={marks.hasMoon ? undefined : 'display:none'}>
+      <circle class='moon-dark' r={sky.disc}></circle>
+      <path class='moon' d={marks.moonPath}></path>
+      <path class='craters' transform={`scale(${sky.disc / 100})`} d='M-38 -30a14 14 0 1 0 1 0ZM26 -52a9 9 0 1 0 1 0ZM8 14a19 19 0 1 0 1 0ZM-46 34a8 8 0 1 0 1 0ZM52 6a7 7 0 1 0 1 0Z'></path>
+    </g>
+    <g class='glow'>
+      {glow.map(({ y, size }, row) => (
+        <path d={`M${row % 2 ? 7 * unit : 0} ${y}H${width}`} stroke-width={size} stroke-dasharray={`0 ${14 * unit}`} />
+      ))}
+      <path d={`M0 0V${-68 * unit}H${width}V0Z`} class='glow-base'></path>
+    </g>
+    <g stroke-width={line * 0.8}>
+      {marks.clouds.map((place) => <use href='#city-cloud' data-cloud transform={place} />)}
+    </g>
+    <use href='#city-plane' data-plane transform={`translate(-999 0)`} stroke-width='2.500'></use>
+    <path class='far' d={farPath(city)}></path>
+  </g>
+
+  {
+    towers.map((tower, index) => {
+      const { blocks, rows, sign, wall, x, width: wide, height } = tower;
+      const isSteel = tower.roof === 'steel';
+      const built = isSteel ? tower.floors * city.floorHeight : height;
+      const roofBlock = (blocks.at(-1) ?? blocks[0]);
+      const middle = roofBlock.x + roofBlock.width / 2;
+      const isRoomy = roofBlock.width / unit > 65;
+      const body = isSteel ? [{ x, width: wide, from: 0, to: built }] : blocks;
+      return (
+        <g class={`tower wall-${wall}`} data-tower data-middle={x + wide / 2} data-year={tower.year} data-count={tower.count}>
+          {isSteel && height > built && (
+            <path
+              class='steel'
+              stroke-width={line * 0.8}
+              d={`M${x + 2} ${-built}V${-height}H${x + wide - 2}V${-built}${[0.25, 0.5, 0.75].map((part) => `M${x + wide * part} ${-built}V${-height}`).join('')}M${x + 2} ${-built}L${x + wide * 0.25} ${-height}M${x + wide * 0.75} ${-height}L${x + wide - 2} ${-built}`}
+            />
+          )}
+          {built > 0 && (
+            <>
+              <path class='wall' d={body.map((b) => `M${b.x} ${-b.from}V${-b.to}H${b.x + b.width}V${-b.from}`).join('')} />
+              <path
+                class='shade'
+                d={body.map((b) => `M${b.x + b.width - line / 2} ${-b.from}V${-b.to + line / 2}h${-b.width * 0.2}V${-b.from}Z`).join('')}
+              />
+              {isBig && (
+                <path
+                  class='dots'
+                  stroke-width={3.4 * unit}
+                  stroke-dasharray={`0 ${5.2 * unit}`}
+                  d={body.map((b) => `M${b.x + b.width * 0.8 - 1} ${-b.from - 3}V${-b.to + 4}`).join('')}
+                />
+              )}
+              {rows.length > 0 && (
+                <>
+                  {pane.frame > 0 && (
+                    <path
+                      class='frames'
+                      d={panePath(rows, pane, true)}
+                      stroke-width={pane.height + 2 * pane.frame}
+                      stroke-dasharray={`${pane.width + 2 * pane.frame} ${pane.pitch - pane.width - 2 * pane.frame}`}
+                    />
+                  )}
+                  <path
+                    class='panes'
+                    d={panePath(rows, pane)}
+                    stroke-width={pane.height}
+                    stroke-dasharray={`${pane.width} ${pane.pitch - pane.width}`}
+                  />
+                  <path
+                    class='lights'
+                    data-lights={index}
+                    d={litPath(rows, pane, (at) => chanceOf(at + index * 997) < share)}
+                    stroke-width={pane.height}
+                  />
+                </>
+              )}
+              {isBig && tower.floors > 0 && (
+                <path class='door' stroke-width={1.5} d={`M${x + wide / 2 - 9 * unit} 0v${-city.floorHeight * 0.9}h${18 * unit}V0`} />
+              )}
+              {isBig && tower.floors > 10 && (
+                <path
+                  class='ledges'
+                  stroke-width={3.5 * unit}
+                  d={Array.from({ length: Math.floor((tower.floors - 1) / 10) }, (_, ledge) => `M${x} ${-(ledge + 1) * 10 * city.floorHeight}h${wide}`).join('')}
+                />
+              )}
+              <path
+                class='roof-edge'
+                stroke-width={line}
+                d={body.map((b) => `M${b.x - 2 * unit} ${-b.to}h${b.width + 4 * unit}`).join('')}
+              />
+            </>
+          )}
+          {isSteel && built > 0 && (
+            <path
+              class='bars'
+              stroke-width={Math.max(1.2, 2 * unit)}
+              d={[0.04, 0.09, 0.25, 0.5, 0.75, 0.91, 0.96].map((part) => `M${x + wide * part} ${-height}v${-9 * unit}`).join('')}
+            />
+          )}
+          {sign && (
+            <>
+              <rect class='sign' stroke-width={line * 0.7} {...sign} />
+              <text class='sign-words' data-count-up x={sign.x + sign.width / 2} y={sign.y + sign.height / 2 + sizeOf(sign) * 0.36} font-size={sizeOf(sign)}>
+                {tower.count.toLocaleString('en')}
+              </text>
+            </>
+          )}
+          {!isSteel && (
+            <g transform={`translate(${middle} ${-height}) scale(${unit})`} stroke-width={2.5}>
+              {tower.roof === 'flag' && (
+                <g transform='translate(-12)'>
+                  <path data-flag class='flag' d='M0 -44C9 -48 14 -40 28 -44V-27C14 -23 9 -31 0 -27Z' />
+                  <path fill='none' stroke-width='3' d='M0 0V-46' />
+                </g>
+              )}
+              {tower.roof === 'laundry' && (
+                <>
+                  <path fill='none' stroke-width='3' d={isRoomy ? 'M-38 0V-30M38 0V-30' : 'M-17 0V-26M17 0V-26'} />
+                  <path fill='none' stroke-width='1.500' d={isRoomy ? 'M-38 -29Q0 -23 38 -29' : 'M-17 -25Q0 -21 17 -25'} />
+                  {isRoomy && <path data-cloth class='cape' transform='translate(-22 -26.500)' d='M-9 0H9L12 19Q6 16 3 20Q-1 16 -5 20Q-8 16 -12 19Z' />}
+                  <path data-cloth class='onesie' transform={isRoomy ? 'translate(2 -25)' : 'translate(0 -23)'} d='M-4 0H4L10 4L8 9L5 7V12L7 19H2L0 14L-2 19H-7L-5 12V7L-8 9L-10 4Z' />
+                  {isRoomy && <path data-cloth class='towel' transform='translate(24 -26.500)' d='M-8 0H8V17H-8ZM-8 12H8' />}
+                </>
+              )}
+              {['tank', 'dish', 'mast', 'garden'].includes(tower.roof) && (
+                <use
+                  href={`#city-${tower.roof}`}
+                  transform={tower.roof === 'garden' ? `scale(${Math.min(1, roofBlock.width / unit / 76)})` : `translate(${isRoomy ? roofBlock.width * 0.22 : 0})`}
+                />
+              )}
+              {tower.roof === 'tank' && isRoomy && (
+                <>
+                  <path class='hut' d='M-34 0V-20H-8V0' />
+                  <path fill='var(--color-ink)' d='M-26 0V-13H-17V0' />
+                </>
+              )}
+            </g>
+          )}
+          {tower.roof === 'sleeper' && (
+            <image
+              data-sleeper
+              href='/images/story/roof.avif'
+              width={wide + 22 * unit}
+              height={(wide + 22 * unit) * 0.495}
+              x={x - 7 * unit}
+              y={-height - (wide + 22 * unit) * 0.495 * 0.527}
+            />
+          )}
+          {!isBig && <rect class='touch' x={x - city.gap / 2} y={-height - 20} width={wide + city.gap} height={height + 20} />}
+        </g>
+      );
+    })
+  }
+
+  {
+    site.stage !== 'done' && (
+      <g data-site>
+        {site.hasPlank && (
+          <rect
+            class='plank'
+            stroke-width={line * 0.8}
+            x={site.thief.x - 6 * unit}
+            y={-site.height - 7 * unit}
+            width={site.plankEnd - site.thief.x}
+            height={7 * unit}
+          />
+        )}
+        <image href='/images/story/thief.avif' x={site.thief.x} y={site.thief.y} width={site.thief.size} height={site.thief.size} />
+        {(site.stage === 'stuck' || site.stage === 'hanging') && (
+          <>
+            <path data-cable class='cable-ink' d={cable} stroke-width={site.snail.width * 0.078} />
+            <path data-cable class='cable' d={cable} stroke-width={site.snail.width * 0.046} />
+          </>
+        )}
+        <g data-robot class='robot' transform={`translate(${site.hook.x} ${site.hook.y})`}>
+          <image
+            href='/images/story/hung.avif'
+            x={-site.robot.width * 0.497}
+            y={-site.robot.height * 0.07}
+            width={site.robot.width}
+            height={site.robot.height}
+          />
+        </g>
+        {site.stage === 'stuck' && (
+          <g transform={`translate(${site.hook.x} 0) scale(${site.robot.width / 62})`} stroke-width={2.5}>
+            <path class='mud' d='M-46 1Q-51 -9 -41 -13Q-38 -23 -27 -20Q-20 -27 -11 -20Q-3 -14 4 -19Q14 -27 23 -20Q34 -24 38 -14Q55 -15 58 1Z' />
+            <path class='mud-shade' d='M-45 0Q-30 -8 -14 -3T22 -5T57 0Z' />
+            <path fill='none' stroke-width='1.500' d='M-34 -12Q-30 -17 -25 -13M-6 -11Q-1 -15 4 -11M18 -14Q23 -18 28 -13M40 -8Q44 -11 48 -7' />
+          </g>
+        )}
+        {(site.stage === 'stuck' || site.stage === 'hanging') && (
+          <g data-snail>
+            <image href='/images/story/climber.avif' {...site.snail} />
+          </g>
+        )}
+      </g>
+    )
+  }
+
+  <g transform={`scale(${unit})`} stroke-width='2.500'>
+    <path class='road' d={`M0 0H${roadWidth}V${STREET.end}H0Z`}></path>
+    <path class='kerb' d={`M0 ${STREET.kerb / 2}H${roadWidth}`} stroke-width={STREET.kerb}></path>
+    <path class='kerb-dark' d={`M0 ${STREET.kerb / 2}H${roadWidth}`} stroke-width={STREET.kerb} stroke-dasharray='16 16'></path>
+    <path class='kerb-line' d={`M0 0H${roadWidth}M0 ${STREET.kerb}H${roadWidth}`}></path>
+    <path
+      class='zebra'
+      d={[0, 1, 2].map((stripe) => `M${city.crossing / unit - 17 + stripe * 11} ${STREET.end}l5 ${STREET.kerb - STREET.end}h5l-5 ${STREET.end - STREET.kerb}Z`).join('')}
+    ></path>
+    <g data-light={road.light} class='light' transform={`translate(${city.crossing / unit} ${STREET.kerb})`}>
+      <path fill='none' stroke-width='5' d='M0 0V-52'></path>
+      <rect x='-7' y='-80' width='14' height='33' rx='3'></rect>
+      <circle cy='-73' r='3.800' class='red'></circle>
+      <circle cy='-63.500' r='3.800' class='amber'></circle>
+      <circle cy='-54' r='3.800' class='green'></circle>
+    </g>
+    {isBig && (
+      <g class='road-sign' data-street transform={`translate(${signAt} 0)`} stroke-width='2.500'>
+        <path fill='none' stroke-width='4' d='M12 5V-52M66 5V-52'></path>
+        <rect y='-103' width='78' height='53' rx='4'></rect>
+        <path class='road-sign-edge' d='M4.500 -98.500H73.500V-54.500H4.500Z'></path>
+        <text x='39' y='-86'>Silk Board</text>
+        <text x='39' y='-73.500'>2 km</text>
+        <text x='39' y='-59' class='road-sign-wait' data-wait>{waitText(minutesAt(road.pace))}</text>
+      </g>
+    )}
+    <use href='#city-snail' data-walker data-street transform={hasSnail(hourAt(now)) ? snailPlace(city, roadWidth * 0.62) : 'translate(-999)'}></use>
+    {
+      Array.from({ length: road.room + road.scooters }, (_, id) => {
+        const vehicle = road.vehicles.find((item) => item.id === id);
+        return (
+          <use
+            data-vehicle
+            data-street
+            class={`paint-${id % 4}`}
+            href={vehicle && `#city-${vehicle.kind}`}
+            transform={vehicle ? vehiclePlace(city, vehicle) : 'translate(-999)'}
+          />
+        );
+      })
+    }
+    <path class='band' d={`M0 ${STREET.end - 0.5}H${roadWidth}V${STREET.total + 2}H0Z`}></path>
+  </g>
+  {
+    towers.map((tower) => (
+      <text class='year' data-label x={tower.x + tower.width / 2} y={city.bottom - 11 * unit - (isBig ? 0 : 3)} font-size={isBig ? 21 * Math.max(unit, 0.9) : 11.5}>
+        ’{tower.year % 100}
+      </text>
+    ))
+  }
+  {
+    !isBig &&
+      towers.map(({ x, width: wide, year, count }) => (
+        <g class='tip' data-tip={year} transform={`translate(${Math.min(Math.max(x + wide / 2, 27), width - 27)} ${tipY})`}>
+          <rect x='-24' y='-19' width='48' height='22' stroke-width='2' />
+          <text y='-3'>{count.toLocaleString('en')}</text>
+        </g>
+      ))
+  }
+</svg>
