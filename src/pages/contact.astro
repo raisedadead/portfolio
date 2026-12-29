@@ -1,0 +1,30 @@
+---
+export const prerender = true;
+import { Email } from '@/components/email';
+import MainLayout from '@/layouts/main-layout.astro';
+---
+
+<MainLayout pageTitle='Contact' pageDescription='How to reach Mrugesh Mohapatra Co.: email, registered office, and a link to book a meeting.' variant='legal' updated='Dec 29, 2026'>
+  <h2>Email</h2>
+  <p>
+    For services, invoices, refunds and privacy requests, write to <Email />.
+  </p>
+
+  <h2>Registered Office</h2>
+  <p>
+    Mrugesh Mohapatra Co.<br />
+    2nd Floor (Proworks), 235, 13th Cross Rd<br />
+    Indira Nagar II Stage, Bengaluru<br />
+    Karnataka, India - 560038
+  </p>
+
+  <h2>Meetings</h2>
+  <p>
+    <a href='/meet' data-astro-reload data-astro-prefetch='false'>Book a meeting</a> at a time that suits you.
+  </p>
+
+  <h2>Questions</h2>
+  <p>
+    For anything that can be public, <a href='/ama' data-astro-reload data-astro-prefetch='false'>ask me anything</a> on GitHub.
+  </p>
+</MainLayout>

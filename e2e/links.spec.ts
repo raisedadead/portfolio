@@ -5,6 +5,8 @@ test('every link inside the site leads to a page and to a place on it', async ({
   for (const route of [
     '/',
     '/story',
+    '/about',
+    '/contact',
     '/uses',
     '/terms',
     '/privacy',

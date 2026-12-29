@@ -7,6 +7,8 @@ it('links to the legal pages and to the contact details', () => {
   expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
     '/terms',
     '/privacy',
-    '/refunds'
+    '/refunds',
+    '/about',
+    '/contact'
   ]);
 });

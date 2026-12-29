@@ -7,6 +7,8 @@ test.describe('Server-rendered pages', () => {
   for (const route of [
     '/',
     '/story',
+    '/about',
+    '/contact',
     '/uses',
     '/terms',
     '/privacy',
@@ -29,7 +31,7 @@ test.describe('Server-rendered pages', () => {
 
 test.describe('Prerendered pages', () => {
   test('are static assets with security headers', async ({ request }) => {
-    for (const route of ['/uses', '/terms', '/privacy', '/refunds']) {
+    for (const route of ['/about', '/contact', '/uses', '/terms', '/privacy', '/refunds']) {
       const response = await request.get(route, { maxRedirects: 0 });
       expect(response.status(), route).toBe(200);
       expect(response.headers()['server-timing'], route).toBeUndefined();
@@ -46,6 +48,20 @@ test.describe('Prerendered pages', () => {
     const response = await request.get('/uses/', { maxRedirects: 0 });
     expect(response.status()).toBe(307);
     expect(response.headers().location).toBe('/uses');
+  });
+});
+
+test.describe('About and Contact', () => {
+  test('both pages show who runs the business and how to reach it, with no click', async ({ page }) => {
+    for (const [route, name] of [
+      ['/about', 'About'],
+      ['/contact', 'Contact']
+    ]) {
+      await page.goto(route);
+      await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+      await expect(page.locator('main .email-rtl').first(), route).toBeVisible();
+      await expect(page.getByText('Registered Office').first(), route).toBeVisible();
+    }
   });
 });
 
@@ -170,7 +186,7 @@ test.describe('Assets', () => {
 
 test('the footer shows the year of today, also on a page from an older build', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2031-01-01T12:00:00'));
-  await page.goto('/uses');
+  await page.goto('/about');
   const footer = page.getByRole('contentinfo');
   await expect(footer).toContainText('2012-2031');
   await footer.getByRole('link', { name: 'Terms' }).click();

@@ -4,7 +4,7 @@ import { getPublishedPosts } from '@/lib/published-posts';
 
 export const prerender = false;
 
-const STATIC_PATHS = ['/', '/story', '/uses', '/blog', '/blog/tags'];
+const STATIC_PATHS = ['/', '/story', '/uses', '/blog', '/blog/tags', '/about', '/contact'];
 
 const XML_ESCAPES = new Map([
   ['&', '&amp;'],

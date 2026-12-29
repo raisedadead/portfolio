@@ -23,6 +23,14 @@ export const Footer: React.FC<FooterProps> = ({ currentYear, className }) => {
           <a href='/refunds' className={anchorClass}>
             Refunds
           </a>
+          <span className='max-sm:hidden'>•</span>
+          <a href='/about' className={anchorClass}>
+            About
+          </a>
+          <span className='max-sm:hidden'>•</span>
+          <a href='/contact' className={anchorClass}>
+            Contact
+          </a>
         </p>
       </div>
     </footer>
