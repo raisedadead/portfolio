@@ -11,6 +11,7 @@ import KidsArt from '@/components/art/KidsArt.astro';
 import OfficeArt from '@/components/art/OfficeArt.astro';
 import TrackArt from '@/components/art/TrackArt.astro';
 import UniverseArt from '@/components/art/UniverseArt.astro';
+import BookButton from '@/components/comic/BookButton.astro';
 import { PageLink } from '@/components/comic/page-link';
 import StoryArt from '@/components/comic/StoryArt.astro';
 import MainLayout from '@/layouts/main-layout.astro';
@@ -248,7 +249,7 @@ const { contributions } = await readMetrics(env.SESSION);
         <h2 id='contact' class='title-ink text-display-md [--title:var(--color-paper)]'>Say hello</h2>
         <ul class='m-0 mt-3 grid list-none gap-5 p-0 sm:max-lg:grid-cols-2'>
           <li><PageLink href='/ama' data-astro-reload data-astro-prefetch='false' tag='I have a question!' label='Ask me anything' className='w-full' /></li>
-          <li><a href='/meet' data-astro-reload data-astro-prefetch='false' class='comic-button comic-button-main comic-button-lg w-full'>Book a meeting</a></li>
+          <li><BookButton class='w-full' /></li>
         </ul>
         <StoryArt name='mail' class='lurk absolute right-6 -bottom-2 h-32 w-auto lg:right-10 lg:h-44' />
       </div>

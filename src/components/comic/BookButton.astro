@@ -1,16 +1,15 @@
 ---
 interface Props {
-  size?: 'md' | 'lg';
   class?: string;
 }
 
-const { size = 'lg', class: className } = Astro.props;
+const { class: className } = Astro.props;
 ---
 
 <button
   type='button'
   data-book-meeting
-  class:list={['comic-button comic-button-main', size === 'lg' ? 'comic-button-lg' : 'comic-button-md', className]}
+  class:list={['comic-button comic-button-main comic-button-lg', className]}
 >
   <slot>Book a meeting</slot>
 </button>

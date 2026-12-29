@@ -70,7 +70,7 @@ test.describe('Story and Uses', () => {
     await page.goto('/story');
     const hello = page.getByRole('region', { name: 'Say hello' });
     await expect(hello.getByRole('link', { name: 'Ask me anything' })).toHaveAttribute('href', '/ama');
-    await expect(hello.getByRole('link', { name: 'Book a meeting' })).toHaveAttribute('href', '/meet');
+    await expect(hello.getByRole('button', { name: 'Book a meeting' })).toHaveAttribute('data-book-meeting');
   });
 
   test('every building of the skyline is as tall as its year', async ({ page }) => {
