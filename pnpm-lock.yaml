@@ -269,8 +269,8 @@ importers:
         specifier: 0.2.1
         version: 0.2.1
       '@cloudflare/oxlint-config':
-        specifier: ^0.2.0
-        version: 0.2.0(oxlint@1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0)(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))
+        specifier: ^0.4.0
+        version: 0.4.0(oxlint@1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0)(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))
       '@cloudflare/workers-types':
         specifier: 5.20261217.1
         version: 5.20261217.1
@@ -535,6 +535,7 @@ packages:
 
   '@atcute/mst@1.1.1':
     resolution: {integrity: sha512-QWoW69Pg5RWrc0B98Cp5K4UjeXI+2vzBrWmoBUW4nSR51LsamOnG9HsWovcOoCRhnj1ZYAMlnAc5Eh8+gJFoSA==}
+    deprecated: use atcute/repo instead
     peerDependencies:
       '@atcute/cbor': ^2.0.0
       '@atcute/cid': ^2.5.0
@@ -731,12 +732,12 @@ packages:
       zod:
         optional: true
 
-  '@cloudflare/oxlint-config@0.2.0':
-    resolution: {integrity: sha512-HENc8yIzCuIPvUyQbX47UKv2kgA26iZt1XRsrlQXayJG6cWmBNlnHXfPy7oNCghqWpTBcbFRdGwsHd1Ahe3zhw==}
+  '@cloudflare/oxlint-config@0.4.0':
+    resolution: {integrity: sha512-rwL8PcJF0pXlkCiy0j0LTKP08yYzy7npX4wELgRUPLoLjHIOMwCbQVdGfuxZR/5Pz7uXzTxLpmQCbeI5wK1s7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
     peerDependencies:
       oxlint: ^1.94.0
-      tsrs: '>=7.1.0-beta.tsrs2'
+      tsrs: ^7.1.0
       vite-plus: '>=1.7.0'
     peerDependenciesMeta:
       oxlint:
@@ -1499,8 +1500,8 @@ packages:
       eslint:
         optional: true
 
-  '@nkzw/oxlint-config@4.1.0':
-    resolution: {integrity: sha512-uFJxSqD8LPGe+uYVh+EC9BwndUGr3h7+aHQhKcdUANNSV4c1vvRoOqqHUTlML5RnHtvABtapW1ZyY4gkz6sKOA==}
+  '@nkzw/oxlint-config@4.2.1':
+    resolution: {integrity: sha512-I3AV7Bq8Ix4VoOj/u4BdBQOVcpEaKQe/jl/8djZXG5KYLG6/P9/eSQADKinj5NyAL6Eo9DRvU7frJi8jx47t6w==}
     peerDependencies:
       eslint-plugin-perfectionist: ^5.14.0
       oxlint: '>=1.94.0'
@@ -5694,9 +5695,9 @@ snapshots:
       - '@types/react'
       - date-fns
 
-  '@cloudflare/oxlint-config@0.2.0(oxlint@1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0)(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))':
+  '@cloudflare/oxlint-config@0.4.0(oxlint@1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0)(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))':
     dependencies:
-      '@nkzw/oxlint-config': 4.1.0(oxlint@1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0)(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))
+      '@nkzw/oxlint-config': 4.2.1(oxlint@1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0)(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))
     optionalDependencies:
       oxlint: 1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))
       tsrs: 7.1.0
@@ -6551,7 +6552,7 @@ snapshots:
 
   '@nkzw/eslint-plugin@3.0.0': {}
 
-  '@nkzw/oxlint-config@4.1.0(oxlint@1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0)(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))':
+  '@nkzw/oxlint-config@4.2.1(oxlint@1.99.0(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tsrs@7.1.0)(vite-plus@1.12.0(@astrojs/compiler-rs@0.6.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))':
     dependencies:
       '@nkzw/eslint-plugin': 3.0.0
       eslint-plugin-no-only-tests: 3.4.0
