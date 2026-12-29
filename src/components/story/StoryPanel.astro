@@ -1,0 +1,93 @@
+---
+import ToolBadges from '@/components/comic/ToolBadges.astro';
+import type { Tool } from '@/data/tools';
+
+/**
+ * One panel of the origin story: a caption, a title, a few words, and a picture on the ground.
+ * The picture goes in the slot `art`. A balloon beside it stands on a point of the picture, so it stays there at every width.
+ */
+interface Props {
+  when: string;
+  title: string;
+  /** The colours of the panel. */
+  look: string;
+  /** The classes that cut its sides. */
+  class?: string;
+  /** The tools behind the work, shown as logos. */
+  tools?: ReadonlyArray<Tool>;
+  /** On a wide screen, the side of the picture beside the words. Without it, the picture stands below them. */
+  beside?: 'start' | 'end';
+}
+
+const { when, title, look, class: cuts, tools, beside } = Astro.props;
+---
+
+<div class:list={['slant [container:story/inline-size]', cuts]}>
+  <div class:list={['slant-art story-panel relative flex flex-col items-start overflow-clip', look, beside && `beside beside-${beside}`]}>
+    <p class='caption-box when mb-2.5 px-3 pt-2 pb-1.5'>{when}</p>
+    <h3 class='title-ink mb-1.5 text-[clamp(1.6rem,2.35vw,2.1rem)]'>{title}</h3>
+    <p class='words max-w-136 leading-normal'><slot /></p>
+    {
+      tools && (
+        <div class='mt-3'>
+          <ToolBadges {tools} />
+        </div>
+      )
+    }
+    <slot name='note' />
+    <div class='art @container mt-auto w-full'>
+      <slot name='art' />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* The words stay clear of a slanted side. */
+  .story-panel {
+    --start: max(var(--cut-tl, 0px), var(--cut-bl, 0px));
+    --end: max(var(--cut-tr, 0px), var(--cut-br, 0px));
+    padding: 0 calc(1.25rem + var(--end) * 0.6) 0 calc(1.25rem + var(--start) * 0.8);
+  }
+  /* The caption hangs in the corner of the panel, or stands free where a side of the corner leans. */
+  .when {
+    --fall: var(--cut-tr-y, 0px);
+    margin-top: calc(var(--fall) - 3px);
+    margin-left: calc(min(1.25rem, (var(--start) + var(--fall)) * 10) - 1.25rem - 3px);
+  }
+  /* With large text, the panel is too narrow for two columns. */
+  @media (width >= 80rem) {
+    @container story (width >= 19rem) {
+      .beside {
+        display: grid;
+        grid-template: auto auto 1fr / minmax(0, 1fr) var(--art, 50%);
+        column-gap: 1rem;
+        /* The city behind the panels grows with the width, and its tower needs the sky above it. */
+        min-height: clamp(18.75rem, 24.5vw, 21.5rem);
+        & > .when,
+        & > h3 {
+          grid-column: 1 / -1;
+          justify-self: start;
+        }
+        & > .art {
+          grid-area: 3 / 2;
+          align-self: end;
+        }
+      }
+      .beside-start {
+        grid-template-columns: var(--art, 50%) minmax(0, 1fr);
+        & > .when {
+          grid-row: 1;
+        }
+        & > h3 {
+          grid-row: 2;
+        }
+        & > .words {
+          grid-area: 3 / 2;
+        }
+        & > .art {
+          grid-area: 1 / 1 / -1;
+        }
+      }
+    }
+  }
+</style>

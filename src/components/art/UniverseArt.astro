@@ -1,0 +1,27 @@
+---
+import ArtPart from '@/components/comic/ArtPart.astro';
+import LiveArt from '@/components/comic/LiveArt.astro';
+---
+
+<LiveArt name='universe' {...Astro.props}>
+  <ArtPart art='universe' part='rays' pivot={[222, 98]} class='rays' />
+  <ArtPart art='universe' part='dizzy' pivot={[1050, 125]} class='sway' style={{ '--far': '14deg', '--time': '1100ms', '--times': '3', '--wait': '900ms' }} />
+</LiveArt>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.live-art.playing .rays) {
+      animation: rays 700ms ease-out 200ms 4 backwards;
+    }
+  }
+  /* The new planet lights up. */
+  @keyframes rays {
+    from {
+      opacity: 0;
+      scale: 0.75;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+</style>

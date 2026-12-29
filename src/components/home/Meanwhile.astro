@@ -1,0 +1,56 @@
+---
+import { PageLink } from '@/components/comic/page-link';
+import CounterSign from '@/components/home/CounterSign.astro';
+import QuietNight from '@/components/home/QuietNight.astro';
+import CounterArt from '@/components/art/CounterArt.astro';
+import MeetupArt from '@/components/art/MeetupArt.astro';
+import { readMetrics } from '@/lib/github-metrics';
+import { env } from 'cloudflare:workers';
+
+const metrics = await readMetrics(env.SESSION);
+---
+
+<section aria-labelledby='meanwhile' class='grid gap-(--gutter) lg:col-span-12'>
+  <QuietNight />
+  <div class='grid grid-cols-1 gap-(--gutter) lg:grid-cols-[1.25fr_1fr]'>
+    <div class='slant reveal max-lg:cut-top-rise max-lg:cut-bottom-fall lg:cut-end-fwd lg:[--cut-bl-y:var(--tilt)] lg:[--cut-br-y:calc(var(--tilt)*0.44)]'>
+      <div class='slant-art scene relative overflow-clip px-5 [--panel:var(--color-brand-aqua)] max-lg:pt-12 sm:px-8'>
+        <div>
+          <p class='caption-box px-3 py-1.5 lg:-mt-[3px] lg:-ml-[calc(2rem+3px)]'>On any other day…</p>
+          <h3 class='title-ink text-display-md [--title:var(--color-paper)]'>Next, please!</h3>
+          <p class='max-w-md'>
+            Open source is mostly other people’s pull requests. I read them, so that their fixes land.
+          </p>
+        </div>
+        <div>
+          <CounterArt class='relative mx-auto w-full max-w-170 lg:-mt-4'>
+            <CounterSign number={metrics.reviewedPullRequests + 1} />
+          </CounterArt>
+        </div>
+      </div>
+    </div>
+    <div class='slant reveal max-lg:cut-top-fall lg:cut-start-fwd cut-bottom-fall lg:[--cut-bl-y:calc(var(--tilt)*0.44)]'>
+      <div class='slant-art scene relative overflow-clip px-5 [--panel:var(--color-brand-peach)] max-lg:pt-12 sm:px-8 lg:pl-[calc(var(--slant)+0.75rem)]'>
+        <div>
+          <p class='caption-box px-3 py-1.5 lg:-mt-[3px]'>Saturday morning…</p>
+          <div class='w-full'>
+            <a href='https://www.credly.com/badges/20a8d3b1-5fca-4ac8-9e07-9e9ac7cd620b' class='comic-focus float-right mb-1 ml-4 w-[min(6rem,34%)] lg:w-[min(8rem,34%)] rotate-6 rounded-full transition-[rotate] duration-150 [shape-outside:circle()] hover:rotate-0 motion-reduce:hover:rotate-6'>
+              <img src='/images/story/badge.avif' alt='My badge: Agentic AI Foundation Community Organizer 2026' width='320' height='320' loading='lazy' decoding='async' class='h-auto w-full' />
+            </a>
+            <h3 class='title-ink text-display-md mb-4'>Team-up!</h3>
+            <p class='max-w-lg'>
+              I co-organize the <a href='https://aaif.io' class='panel-link'>Agentic AI Foundation</a> community in
+              Bengaluru. <a href='https://luma.com/8ie7u3c8' class='panel-link'>Hundreds of people</a> signed up for one
+              Agentic Saturday.
+            </p>
+            <PageLink href='https://luma.com/aaif-bengaluru' tag='Save me a seat!' label='Join the next meetup' className='mt-7 mb-6' />
+          </div>
+        </div>
+        <div>
+          <p class='balloon tail-right mr-[8%] ml-auto'>Next slide!</p>
+          <MeetupArt class='mx-auto -mb-1 w-full max-w-170' />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

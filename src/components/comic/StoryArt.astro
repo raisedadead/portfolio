@@ -1,0 +1,25 @@
+---
+import { ART_SIZES } from '@/data/art-sizes';
+import type { ArtName } from '@/data/art-sizes';
+
+interface Props {
+  name: ArtName;
+  class?: string;
+  /** For the picture that a visitor sees first. */
+  eager?: boolean;
+}
+
+const { name, class: className, eager = false } = Astro.props;
+const [width, height] = ART_SIZES[name];
+---
+
+<img
+  src={`/images/story/${name}.avif`}
+  alt=''
+  width={width}
+  height={height}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding='async'
+  class:list={['pointer-events-none select-none', className]}
+/>

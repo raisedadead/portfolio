@@ -1,0 +1,475 @@
+---
+import CityParts from './CityParts.astro';
+import CityScene from './CityScene.astro';
+import { FLOOR } from '@/lib/city';
+import { skyAt } from '@/lib/city-sky';
+
+interface Props {
+  contributions: Record<string, number>;
+}
+
+const { contributions } = Astro.props;
+const years = Object.entries(contributions);
+const newest = String(Math.max(...years.map(([year]) => Number(year))));
+const now = Date.now();
+---
+
+<div class='skyline slant cut-top-fall' data-skyline data-mood={skyAt(now).mood}>
+  <figure class='slant-art'>
+    <figcaption>
+      <div class='skyline-now'>
+        <p class='caption-box'>Bengaluru, <span data-clock>right now</span></p>
+        <button type='button' class='comic-focus' data-pause aria-pressed='false' aria-label='Pause the city' hidden>
+          <svg viewBox='0 0 24 24' aria-hidden='true'>
+            <path class='icon-pause' d='M7 5h3.500v14H7ZM13.500 5H17v14h-3.500Z'></path>
+            <path class='icon-play' d='M8 5l11 7-11 7Z'></path>
+          </svg>
+        </button>
+      </div>
+      <p class='caption-box'>
+        My <a href='https://github.com/raisedadead' class='panel-link'>GitHub contributions</a>, one floor for every {FLOOR}.
+      </p>
+    </figcaption>
+    <ul class='sr-only' aria-label='One building for each year, as tall as my GitHub contributions'>
+      {
+        years.map(([year, count]) => (
+          <li>
+            {year}: {count.toLocaleString('en')} contributions{year === newest && ' so far'}
+          </li>
+        ))
+      }
+    </ul>
+    <CityParts />
+    <CityScene name='phone' {contributions} {now} />
+    <CityScene name='tablet' {contributions} {now} />
+    <CityScene name='desktop' {contributions} {now} />
+  </figure>
+</div>
+
+<script>
+  import { installCity } from '@/lib/city-life';
+  installCity();
+</script>
+
+<style is:global>
+  .skyline {
+    --deep: color-mix(in oklab, var(--color-brand-teal) 45%, var(--color-ink));
+    --sky: var(--color-brand-teal);
+    --far: color-mix(in oklab, var(--color-brand-teal) 70%, var(--color-ink));
+    --glow: color-mix(in oklab, var(--color-brand-teal) 82%, var(--color-ink));
+    --cloud: color-mix(in oklab, var(--color-brand-teal) 70%, var(--color-brand-aqua));
+    --glass: var(--color-ink);
+    --glass-car: var(--color-caption);
+    /* How much ink the night puts on a wall */
+    --dim: 9%;
+    --sun: var(--color-brand-orange);
+    --beam: 0.75;
+    --star: 1;
+    position: relative;
+
+    &[data-mood='day'] {
+      --sky: var(--color-brand-aqua);
+      --far: color-mix(in oklab, var(--color-brand-aqua) 55%, var(--color-brand-teal));
+      --glow: color-mix(in oklab, var(--color-brand-aqua) 72%, var(--color-brand-teal));
+      --cloud: var(--color-paper);
+      --glass: color-mix(in oklab, var(--color-brand-teal) 70%, var(--color-brand-aqua));
+      --glass-car: color-mix(in oklab, var(--color-brand-aqua) 60%, var(--color-paper));
+      --dim: 0%;
+      --beam: 0;
+      --star: 0;
+    }
+    &[data-mood='dawn'] {
+      --sky: var(--color-brand-peach);
+      --far: color-mix(in oklab, var(--color-brand-orange) 45%, var(--color-brand-peach));
+      --glow: color-mix(in oklab, var(--color-brand-orange) 65%, var(--color-brand-peach));
+      --cloud: var(--color-paper);
+      --glass: var(--deep);
+      --dim: 0%;
+      --beam: 0.3;
+      --star: 0;
+    }
+    &[data-mood='dusk'] {
+      --sky: var(--color-brand-orange);
+      --far: color-mix(in oklab, var(--color-brand-orange) 40%, var(--color-brand-peach));
+      --glow: color-mix(in oklab, var(--color-brand-orange) 70%, var(--color-brand-peach));
+      --cloud: var(--color-caption);
+      --glass: var(--color-ink);
+      --dim: 4%;
+      --sun: var(--color-caption);
+      --beam: 0.6;
+      --star: 0;
+    }
+  }
+  .skyline > figure {
+    --panel: var(--sky);
+    position: relative;
+    margin: 0;
+    padding-top: 8.5rem;
+    overflow: clip;
+    @media (width >= 32rem) {
+      padding-top: 2.5rem;
+    }
+    @media (width >= 64rem) {
+      height: 100%;
+      padding-top: 0;
+    }
+  }
+  .skyline figcaption {
+    position: absolute;
+    z-index: 1;
+    top: 1.25rem;
+    left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    max-width: calc(100% - 2.5rem);
+    & p {
+      padding: 0.375rem 0.75rem;
+    }
+    @media (width >= 32rem) {
+      top: 2rem;
+      left: 2rem;
+      max-width: min(17rem, 54%);
+    }
+    @media (width >= 64rem) {
+      inset: calc(var(--tilt) + 1.25rem) 1.25rem auto auto;
+      width: 15.5rem;
+    }
+  }
+  .skyline-now {
+    display: flex;
+    & button {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      margin-left: -3px;
+      border: 3px solid var(--color-ink);
+      background: var(--color-paper);
+      cursor: pointer;
+      &:hover {
+        background: var(--color-brand-peach);
+      }
+      &[hidden] {
+        display: none;
+      }
+    }
+    & svg {
+      width: 1.25rem;
+      fill: var(--color-ink);
+    }
+  }
+  .skyline:not(.paused) .icon-play,
+  .skyline.paused .icon-pause {
+    display: none;
+  }
+
+  .city-parts {
+    position: absolute;
+  }
+  .city {
+    display: none;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    stroke: var(--color-ink);
+    stroke-linejoin: round;
+    user-select: none;
+    @media (width >= 64rem) {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+  }
+  /*
+    The city builds itself when the visitor comes to it, so it waits below the ground until then. Without JavaScript, on
+    paper, and with less motion, it stands from the start. If the script never comes, the city shows after some seconds.
+  */
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .skyline:not([data-build]) .city :is([data-tower], [data-site], [data-label], [data-street]) {
+      visibility: hidden;
+      animation: city-stands 0s 8s forwards;
+    }
+    .skyline[data-build='waits'] .city :is([data-tower], [data-site], [data-label], [data-street]) {
+      visibility: hidden;
+    }
+  }
+  /* On paper, a city that did not build yet stands too. */
+  @media print {
+    .city :is([data-tower], [data-site], [data-sleeper], [data-label], [data-street]) {
+      visibility: visible !important;
+    }
+    .city [data-sleeper] {
+      transform: none;
+    }
+  }
+  @keyframes city-stands {
+    to {
+      visibility: visible;
+    }
+  }
+  .city-phone {
+    @media (width < 32rem) {
+      display: block;
+    }
+  }
+  .city-tablet {
+    @media (32rem <= width < 64rem) {
+      display: block;
+    }
+  }
+  .city-desktop {
+    @media (width >= 64rem) {
+      display: block;
+    }
+  }
+
+  .city {
+    .stars {
+      stroke: var(--color-caption);
+      stroke-linecap: round;
+      opacity: var(--star);
+    }
+    .halo {
+      fill: none;
+      stroke: var(--color-paper);
+      stroke-width: 4;
+      stroke-dasharray: 1 11;
+      stroke-linecap: round;
+    }
+    .sun {
+      fill: var(--sun);
+    }
+    .moon-dark {
+      fill: var(--glow);
+    }
+    .moon {
+      fill: var(--color-caption);
+    }
+    .craters {
+      fill: var(--color-brand-peach);
+      stroke: none;
+      opacity: 0.8;
+    }
+    .glow {
+      stroke: var(--glow);
+      stroke-linecap: round;
+    }
+    .glow-base {
+      fill: var(--glow);
+      stroke: none;
+    }
+    .far {
+      fill: var(--far);
+      stroke: none;
+    }
+
+    .wall-0 {
+      --wall: var(--deep);
+      --shadow: color-mix(in oklab, var(--deep) 55%, var(--color-ink));
+      --lit: var(--color-brand-peach);
+    }
+    .wall-1 {
+      --wall: var(--color-brand-orange);
+      --shadow: #d86f1c;
+      --lit: var(--color-caption);
+    }
+    .wall-2 {
+      --wall: var(--color-brand-mint);
+      --shadow: color-mix(in oklab, var(--color-brand-mint) 45%, var(--color-brand-teal));
+      --lit: var(--color-paper);
+    }
+    .wall-3 {
+      --wall: var(--color-brand-peach);
+      --shadow: color-mix(in oklab, var(--color-brand-peach) 45%, var(--color-brand-orange));
+      --lit: var(--color-paper);
+    }
+    .wall,
+    .hut {
+      fill: color-mix(in oklab, var(--wall), var(--color-ink) var(--dim));
+    }
+    .shade {
+      fill: color-mix(in oklab, var(--shadow), var(--color-ink) var(--dim));
+      stroke: none;
+    }
+    .dots {
+      stroke: color-mix(in oklab, var(--shadow), var(--color-ink) var(--dim));
+      stroke-linecap: round;
+    }
+    .panes {
+      stroke: var(--glass);
+    }
+    .lights {
+      stroke: var(--lit);
+    }
+    .door {
+      fill: var(--color-ink);
+    }
+    .steel {
+      fill: none;
+      stroke: var(--color-ink);
+    }
+    .sign,
+    .tip rect {
+      fill: var(--color-caption);
+    }
+    .sign-words,
+    .tip text {
+      fill: var(--color-ink);
+      stroke: none;
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+      text-anchor: middle;
+    }
+    .tip {
+      visibility: hidden;
+      font-size: 15px;
+      pointer-events: none;
+      &.shown {
+        visibility: visible;
+      }
+    }
+    .touch {
+      fill: transparent;
+      stroke: none;
+    }
+    .flag,
+    .cape {
+      fill: var(--color-brand-orange);
+    }
+    .onesie {
+      fill: #ffc4d6;
+    }
+    .towel {
+      fill: var(--color-paper);
+    }
+
+    .plank {
+      fill: var(--color-brand-orange);
+    }
+    .cable-ink,
+    .cable {
+      fill: none;
+      stroke-linecap: round;
+    }
+    .cable {
+      stroke: var(--color-brand-teal);
+    }
+    .robot {
+      cursor: pointer;
+    }
+    .mud {
+      fill: var(--color-brand-peach);
+    }
+    .mud-shade {
+      fill: var(--color-brand-orange);
+      stroke: none;
+      opacity: 0.55;
+    }
+
+    .road {
+      fill: color-mix(in oklab, var(--color-ink) 84%, var(--color-paper));
+      stroke: none;
+    }
+    .kerb {
+      stroke: var(--color-caption);
+    }
+    .zebra {
+      fill: var(--color-caption);
+      stroke: none;
+    }
+    .ledges {
+      stroke: color-mix(in oklab, var(--wall) 55%, var(--color-brand-mint));
+    }
+    .band {
+      fill: var(--color-ink);
+      stroke: none;
+    }
+    .year {
+      fill: var(--color-paper);
+      stroke: none;
+      font-family: var(--font-lettering);
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .road-sign {
+      & rect {
+        fill: var(--color-brand-teal);
+      }
+      & text {
+        fill: var(--color-paper);
+        stroke: none;
+        font-family: var(--font-lettering);
+        font-size: 12.5px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+      & .road-sign-wait {
+        fill: var(--color-brand-peach);
+      }
+    }
+    .road-sign-edge {
+      fill: none;
+      stroke: var(--color-paper);
+      stroke-width: 1.5;
+    }
+    .light {
+      fill: var(--color-caption);
+      & circle {
+        fill: var(--color-ink);
+        stroke-width: 1;
+      }
+    }
+    .light[data-light='green'] .green {
+      fill: var(--color-brand-mint);
+    }
+    .light[data-light='amber'] .amber {
+      fill: var(--color-brand-peach);
+    }
+    .light[data-light='red'] .red {
+      fill: var(--color-brand-orange);
+    }
+    .paint-0 {
+      --paint: var(--color-paper);
+    }
+    .paint-1 {
+      --paint: var(--color-brand-orange);
+    }
+    .paint-2 {
+      --paint: var(--color-brand-aqua);
+    }
+    .paint-3 {
+      --paint: var(--color-brand-peach);
+    }
+  }
+  /* A copy of a part does not see the elements around the original, so these names stand alone. */
+  .part-tyre {
+    fill: var(--color-ink);
+    stroke: var(--color-caption);
+    stroke-width: 1.5;
+  }
+  .part-glass,
+  .part-sign {
+    fill: var(--glass-car);
+    stroke-width: 1.5;
+  }
+  .part-sign {
+    fill: var(--color-caption);
+  }
+  .part-beam {
+    fill: var(--color-caption);
+    stroke: none;
+    opacity: calc(var(--beam) * 0.32);
+  }
+  .part-lamp {
+    fill: var(--color-brand-orange);
+  }
+  .part-words {
+    fill: var(--color-ink);
+    stroke: none;
+    font-family: var(--font-lettering);
+    font-size: 24px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+</style>

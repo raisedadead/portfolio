@@ -26,6 +26,7 @@ export function installConsentBanner(): () => void {
   };
 
   const handleClick = (event: MouseEvent): void => {
+    // `originIn` would put this in a shared file, and the choice must work before any file loads.
     // eslint-disable-next-line @nkzw/no-instanceof
     if (!(event.target instanceof Element)) {
       return;

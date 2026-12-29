@@ -1,44 +1,36 @@
-import { CustomLink as Link } from '@/components/custom-link';
-
 type FooterProps = {
   currentYear: number;
-  isDefault?: boolean;
   className?: string;
 };
-export const Footer: React.FC<FooterProps> = (props: FooterProps) => {
-  const { currentYear, isDefault = false, className } = props;
-  const footerType = isDefault ? 'text-gray-700 text-sm text-center mx-8 md:mx-auto' : 'text-center';
-  const anchorClass = isDefault
-    ? 'text-gray-700 hover:text-black rounded-full hover:bg-orange-100 py-1 px-2 brutalist-focus transition-all duration-100'
-    : 'text-gray-500 hover:text-black rounded-full hover:bg-orange-100 py-1 px-2 no-underline brutalist-focus transition-all duration-100';
+export const Footer: React.FC<FooterProps> = ({ currentYear, className }) => {
+  const anchorClass =
+    'inline-block px-2 py-1 text-white no-underline transition-colors duration-100 hover:bg-brand-peach hover:text-ink comic-focus-inset';
   return (
     <footer className={className}>
-      <div className={footerType}>
-        <p>© 2012-{currentYear} Mrugesh Mohapatra Co. — All rights reserved.</p>
-        <p className='mt-2'>
-          {!isDefault && (
-            <>
-              <Link href='/' aria-label='Home' className={anchorClass}>
-                Home
-              </Link>
-              •
-            </>
-          )}
-          <Link href='/terms' aria-label='Terms & Conditions' className={anchorClass}>
+      <div className='lettering bg-ink py-4 pr-28 pl-4 text-sm text-white sm:pl-28 sm:text-center'>
+        <p>
+          © 2012-<span data-current-year>{currentYear}</span> Mrugesh Mohapatra Co. — All rights reserved.
+        </p>
+        <p className='mt-2 max-sm:-ml-2'>
+          <a href='/terms' className={anchorClass}>
             Terms
-          </Link>
-          •
-          <Link href='/privacy' aria-label='Privacy Policy' className={anchorClass}>
+          </a>
+          <span className='max-sm:hidden'>•</span>
+          <a href='/privacy' className={anchorClass}>
             Privacy
-          </Link>
-          •
-          <Link href='/refunds' aria-label='Refunds & Cancellation Policy' className={anchorClass}>
+          </a>
+          <span className='max-sm:hidden'>•</span>
+          <a href='/refunds' className={anchorClass}>
             Refunds
-          </Link>
-          •
-          <Link href='/about' aria-label='Contact Us' className={anchorClass}>
-            About & Contact
-          </Link>
+          </a>
+          <span className='max-sm:hidden'>•</span>
+          <a href='/about' className={anchorClass}>
+            About
+          </a>
+          <span className='max-sm:hidden'>•</span>
+          <a href='/contact' className={anchorClass}>
+            Contact
+          </a>
         </p>
       </div>
     </footer>

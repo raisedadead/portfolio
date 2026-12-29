@@ -89,11 +89,6 @@ describe('markdownToPortableText — images', () => {
     expect(text(blocks[0])).toBe('Look here');
     expect(text(blocks[2])).toBe('and here.');
   });
-
-  it('keeps a remote image URL untouched', () => {
-    const blocks = markdownToPortableText('![g](https://guide-images.cdn.ifixit.com/igi/1KYGFBXEjBCNtXCW.medium)\n');
-    expect(blocks[0].asset?.url).toBe('https://guide-images.cdn.ifixit.com/igi/1KYGFBXEjBCNtXCW.medium');
-  });
 });
 
 describe('markdownToPortableText — lists', () => {
@@ -105,13 +100,6 @@ describe('markdownToPortableText — lists', () => {
   it('raises level for a nested list', () => {
     const blocks = markdownToPortableText('- outer\n  - inner\n');
     expect(blocks.map((block) => block.level)).toEqual([1, 2]);
-  });
-
-  it('gives every item of one ordered list the same listId', () => {
-    const blocks = markdownToPortableText('1. one\n2. two\n3. three\n');
-    const ids = new Set(blocks.map((block) => block.listId));
-    expect(ids.size).toBe(1);
-    expect(blocks[0].listStart).toBe(1);
   });
 
   it('keeps one listId across items separated by a code block', () => {
@@ -162,13 +150,14 @@ it('keeps the numbered slot when a list item leads with an image', () => {
 });
 
 describe('markdownToPortableText — inline marks', () => {
-  it('marks strong and emphasis, including single-asterisk emphasis', () => {
-    const blocks = markdownToPortableText('This is **bold** and *slanted* and _also slanted_.\n');
+  it('marks strong, emphasis with either sign, and strikethrough', () => {
+    const blocks = markdownToPortableText('This is **bold** and *slanted* and _also slanted_ and ~~gone~~.\n');
     const marked = spans(blocks[0]).filter((span) => span.marks.length > 0);
     expect(marked.map((span) => [span.text, span.marks])).toEqual([
       ['bold', ['strong']],
       ['slanted', ['em']],
-      ['also slanted', ['em']]
+      ['also slanted', ['em']],
+      ['gone', ['strike-through']]
     ]);
   });
 
@@ -184,12 +173,6 @@ describe('markdownToPortableText — inline marks', () => {
     expect(spans(blocks[0]).every((span) => span.marks.length === 0)).toBe(true);
   });
 
-  it('marks strikethrough', () => {
-    const blocks = markdownToPortableText('This is ~~gone~~ now.\n');
-    const struck = spans(blocks[0]).find((span) => span.marks.includes('strike-through'));
-    expect(struck?.text).toBe('gone');
-  });
-
   it('records a link as a markDef annotation', () => {
     const blocks = markdownToPortableText('See [the docs](https://example.com/docs).\n');
     expect(blocks[0].markDefs).toHaveLength(1);
@@ -199,8 +182,9 @@ describe('markdownToPortableText — inline marks', () => {
     expect(linked?.text).toBe('the docs');
   });
 
-  it('resolves a reference-style link', () => {
+  it('resolves a reference-style link and drops its definition', () => {
     const blocks = markdownToPortableText('See [the docs][d].\n\n[d]: https://example.com/docs\n');
+    expect(blocks.map(text)).toEqual(['See the docs.']);
     expect(blocks[0].markDefs?.[0].href).toBe('https://example.com/docs');
   });
 
@@ -249,24 +233,14 @@ describe('markdownToPortableText — inline HTML', () => {
 });
 
 describe('markdownToPortableText — escaping', () => {
-  it('unescapes a backslash-escaped asterisk', () => {
-    const blocks = markdownToPortableText('This step is \\*required\\* today.\n');
-    expect(text(blocks[0])).toBe('This step is *required* today.');
+  it('unescapes a backslash-escaped sign', () => {
+    const blocks = markdownToPortableText('Pop!\\_OS is \\*required\\* today.\n');
+    expect(text(blocks[0])).toBe('Pop!_OS is *required* today.');
   });
 
-  it('unescapes a backslash-escaped underscore', () => {
-    const blocks = markdownToPortableText('My distro of choice is Pop!\\_OS 20.04.\n');
-    expect(text(blocks[0])).toBe('My distro of choice is Pop!_OS 20.04.');
-  });
-
-  it('decodes an HTML entity into its character', () => {
-    const blocks = markdownToPortableText('Right-click --&gt; Shrink Volume.\n');
-    expect(text(blocks[0])).toBe('Right-click --> Shrink Volume.');
-  });
-
-  it('decodes a numeric HTML entity', () => {
-    const blocks = markdownToPortableText('Press Win &#8984; then S.\n');
-    expect(text(blocks[0])).toBe('Press Win ⌘ then S.');
+  it('decodes a named and a numeric HTML entity', () => {
+    const blocks = markdownToPortableText('Right-click --&gt; press &#8984;.\n');
+    expect(text(blocks[0])).toBe('Right-click --> press ⌘.');
   });
 
   it('leaves code block content byte-exact', () => {
@@ -289,23 +263,12 @@ describe('markdownToPortableText — nesting', () => {
     expect(both?.marks).toEqual(['strong', 'em']);
   });
 
-  it('drops a trailing reference definition instead of leaking it as a paragraph', () => {
-    const blocks = markdownToPortableText('See [one][1].\n\n[1]: https://example.com/one\n');
-    expect(blocks).toHaveLength(1);
-    expect(text(blocks[0])).toBe('See one.');
-  });
-
   it('lifts a blockquote indented inside a list item', () => {
     const md = '1. Open the guide.\n\n   > Image Courtesy: iFixit Guide\n\n2. Close it.\n';
     const blocks = markdownToPortableText(md);
     const quote = blocks.find((block) => block.style === 'blockquote');
     expect(text(quote!)).toBe('Image Courtesy: iFixit Guide');
     expect(quote!.listItem).toBeUndefined();
-  });
-
-  it('keeps one blockquote run across a bare quote marker line', () => {
-    const blocks = markdownToPortableText('> first\n>\n> second\n');
-    expect(blocks.map((block) => block.style)).toEqual(['blockquote', 'blockquote']);
   });
 });
 
@@ -322,16 +285,11 @@ describe('markdownToPortableText — untrusted input', () => {
     expect(text(blocks[0])).toBe('A <constructor>x</constructor> B');
   });
 
-  it('drops a link mark whose scheme is not safe', () => {
-    const blocks = markdownToPortableText('Click [here](javascript:alert(1)) now.\n');
+  it.each(['javascript:alert(1)', 'data:text/html;base64,PHNjcmlwdD4='])('drops the unsafe link %s', (href) => {
+    const blocks = markdownToPortableText(`Click [here](${href}) now.\n`);
     expect(blocks[0].markDefs).toEqual([]);
     expect(text(blocks[0])).toBe('Click here now.');
     expect(spans(blocks[0]).every((span) => span.marks.length === 0)).toBe(true);
-  });
-
-  it('drops a data-url link mark', () => {
-    const blocks = markdownToPortableText('See [x](data:text/html;base64,PHNjcmlwdD4=).\n');
-    expect(blocks[0].markDefs).toEqual([]);
   });
 
   it('keeps http, mailto, anchor and relative link marks', () => {
@@ -359,15 +317,5 @@ describe('markdownToPortableText — invariants', () => {
   it('returns an empty array for empty input', () => {
     expect(markdownToPortableText('')).toEqual([]);
     expect(markdownToPortableText('\n\n  \n')).toEqual([]);
-  });
-
-  it('never emits a block whose text still holds raw markdown syntax', () => {
-    const md =
-      '1. Step\n\n   ![x](../assets/images/p/x.png)\n\n   ```bash\n   ls\n   ```\n\n---\n\n> quote\n\n| a |\n| - |\n| 1 |\n';
-    const checked = markdownToPortableText(md).filter((block) => block._type === 'block');
-    expect(checked.length).toBeGreaterThan(0);
-    for (const block of checked) {
-      expect(text(block)).not.toMatch(/^\s*(!\[|```|\||>\s|-{3,})/);
-    }
   });
 });

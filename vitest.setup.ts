@@ -1,6 +1,5 @@
 import { vi } from 'vite-plus/test';
 import '@testing-library/jest-dom/vitest';
-import 'jest-axe/extend-expect';
 
 // Mock global fetch for API testing
 global.fetch = vi.fn();
@@ -32,11 +31,3 @@ window.Animation.prototype.cancel = function cancelWithHandledFinished(this: Ani
   this.finished.catch(() => {});
   cancelAnimation.call(this);
 };
-
-// Mock clipboard API
-Object.defineProperty(navigator, 'clipboard', {
-  value: {
-    writeText: vi.fn().mockResolvedValue(undefined)
-  },
-  writable: true
-});

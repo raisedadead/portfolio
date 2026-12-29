@@ -1,10 +1,13 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { metrics } from '@sentry/astro';
 import { Input } from '@/components/forms/input';
-import type { LightweightPost } from '@/types/blog';
+import { straightenQuotes } from '@/lib/quotes';
+import type { SearchPost } from '@/types/blog';
+
+const NO_MATCH = 'No posts match your search';
 
 interface Props {
-  posts: Array<LightweightPost>;
+  posts: Array<SearchPost>;
 }
 
 export default function BlogSearch({ posts }: Props) {
@@ -20,12 +23,12 @@ export default function BlogSearch({ posts }: Props) {
       return [];
     }
 
-    const lowerQuery = searchQuery.toLowerCase();
+    const lowerQuery = straightenQuotes(searchQuery.toLowerCase());
 
     return posts
       .filter((post) => {
-        const titleMatch = post.data.title.toLowerCase().includes(lowerQuery);
-        const briefMatch = post.data.brief.toLowerCase().includes(lowerQuery);
+        const titleMatch = straightenQuotes(post.data.title.toLowerCase()).includes(lowerQuery);
+        const briefMatch = straightenQuotes(post.data.brief.toLowerCase()).includes(lowerQuery);
         const tagMatch = post.data.tags.some((tag) => tag.name.toLowerCase().includes(lowerQuery));
 
         return titleMatch || briefMatch || tagMatch;
@@ -64,6 +67,11 @@ export default function BlogSearch({ posts }: Props) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const chooseWithKeys = (index: number) => {
+    setSelectedIndex(index);
+    document.getElementById(`search-result-${index}`)?.scrollIntoView({ block: 'nearest' });
+  };
+
   // Handle keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (!isOpen || filteredPosts.length === 0) {
@@ -73,25 +81,16 @@ export default function BlogSearch({ posts }: Props) {
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        setSelectedIndex((prev) => (prev < filteredPosts.length - 1 ? prev + 1 : prev));
+        chooseWithKeys(Math.min(selectedIndex + 1, filteredPosts.length - 1));
         break;
       case 'ArrowUp':
         e.preventDefault();
-        setSelectedIndex((prev) => (prev > 0 ? prev - 1 : -1));
+        chooseWithKeys(Math.max(selectedIndex - 1, -1));
         break;
       case 'Enter':
         e.preventDefault();
         if (selectedIndex >= 0) {
-          const post = filteredPosts[selectedIndex];
-          const isExternal = post.data.source === 'freecodecamp' && post.data.externalUrl;
-          const url = isExternal ? post.data.externalUrl : `/blog/${post.data.slug}`;
-          if (isExternal) {
-            window.open(url, '_blank', 'noopener,noreferrer');
-          } else {
-            // Programmatically click the selected anchor for keyboard navigation
-            const selectedLink = document.querySelector<HTMLAnchorElement>(`[data-astro-prefetch][href="${url}"]`);
-            selectedLink?.click();
-          }
+          document.getElementById(`search-result-${selectedIndex}`)?.click();
         }
         break;
       case 'Escape':
@@ -115,10 +114,20 @@ export default function BlogSearch({ posts }: Props) {
     setSearchQuery('');
   };
 
+  const isEmpty = isOpen && searchQuery.trim() !== '' && filteredPosts.length === 0;
   const showResults = isOpen && searchQuery.trim() !== '' && filteredPosts.length > 0;
 
   return (
-    <div ref={searchRef} className='relative mb-4'>
+    <div
+      ref={searchRef}
+      className='relative mb-(--gutter)'
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setIsOpen(false);
+          setSelectedIndex(-1);
+        }
+      }}
+    >
       {/* Search Input */}
       <div className='relative'>
         <label htmlFor='blog-search-input' className='sr-only'>
@@ -128,19 +137,21 @@ export default function BlogSearch({ posts }: Props) {
           ref={inputRef}
           id='blog-search-input'
           type='search'
-          placeholder='Search posts by title, content, or tags...'
+          placeholder='Search posts'
           value={searchQuery}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           onFocus={() => searchQuery.trim() && setIsOpen(true)}
           aria-label='Search blog posts by title, content, or tags'
+          role='combobox'
+          aria-expanded={showResults}
           aria-autocomplete='list'
           aria-controls={showResults ? 'search-results' : undefined}
           aria-activedescendant={showResults && selectedIndex >= 0 ? `search-result-${selectedIndex}` : undefined}
-          className='w-full px-4 py-3 pl-12 text-gray-900 placeholder-gray-500'
+          className='w-full px-4 py-3 pl-12 text-ink placeholder-ink-soft'
         />
         <svg
-          className='absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-gray-600'
+          className='absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-ink-soft'
           fill='none'
           stroke='currentColor'
           viewBox='0 0 24 24'
@@ -155,8 +166,11 @@ export default function BlogSearch({ posts }: Props) {
       </div>
 
       {/* Dropdown Results */}
+      <p role='status' className='sr-only'>
+        {isEmpty && NO_MATCH}
+      </p>
       {isOpen && searchQuery.trim() && (
-        <div className='absolute z-50 mt-2 w-full border-2 border-black bg-white shadow-brutal-md'>
+        <div className='absolute z-50 mt-2 w-full border-3 border-ink bg-white'>
           {filteredPosts.length > 0 ? (
             <div id='search-results' role='listbox' aria-label='Search results' className='max-h-96 overflow-y-auto'>
               {filteredPosts.map((post, index) => {
@@ -169,8 +183,13 @@ export default function BlogSearch({ posts }: Props) {
                 return (
                   <div
                     key={post.id}
-                    className='border-b-2 border-gray-200 last:border-b-0'
-                    onMouseEnter={() => setSelectedIndex(index)}
+                    className='border-b-2 border-ink last:border-b-0'
+                    // The list can also scroll under a pointer that rests, and that is no choice.
+                    onMouseMove={(event) => {
+                      if (event.movementX || event.movementY) {
+                        setSelectedIndex(index);
+                      }
+                    }}
                   >
                     <a
                       href={url}
@@ -178,24 +197,20 @@ export default function BlogSearch({ posts }: Props) {
                       id={`search-result-${index}`}
                       role='option'
                       aria-selected={index === selectedIndex}
-                      className={`block cursor-pointer p-4 no-underline transition-all duration-100 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-slate-800 ${
-                        index === selectedIndex ? 'bg-orange-100' : 'hover:bg-orange-50'
+                      className={`block cursor-pointer p-4 no-underline transition-all duration-100 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-brand-teal ${
+                        index === selectedIndex ? 'bg-brand-peach' : 'hover:bg-caption'
                       }`}
                       onClick={handleResultClick}
                     >
                       <div className='mb-1 flex items-center gap-2'>
-                        <span className='font-bold text-gray-900'>{post.data.title}</span>
-                        {isExternal && (
-                          <span className='flex-shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-medium text-emerald-800'>
-                            freeCodeCamp
-                          </span>
-                        )}
+                        <span className='font-bold text-ink'>{post.data.title}</span>
+                        {isExternal && <span className='chip shrink-0 bg-brand-mint'>freeCodeCamp</span>}
                       </div>
-                      <p className='mb-2 line-clamp-2 text-sm text-gray-600'>{post.data.brief}</p>
+                      <p className='mb-2 line-clamp-2 text-sm text-ink-soft'>{post.data.brief}</p>
                       <div className='flex flex-wrap gap-2'>
                         {post.data.tags.slice(0, 3).map((tag) => (
-                          <span key={tag.slug} className='rounded bg-gray-200 px-2 py-1 text-xs text-gray-700'>
-                            {tag.name}
+                          <span key={tag.slug} className='chip bg-caption'>
+                            {`#${tag.slug}`}
                           </span>
                         ))}
                       </div>
@@ -205,7 +220,9 @@ export default function BlogSearch({ posts }: Props) {
               })}
             </div>
           ) : (
-            <div className='p-6 text-center text-gray-600'>No posts match your search</div>
+            <div aria-hidden='true' className='p-6 text-center text-ink-soft'>
+              {NO_MATCH}
+            </div>
           )}
         </div>
       )}

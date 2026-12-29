@@ -6,10 +6,18 @@ interface WorkerOverrides {
   unsafe?: { metadata: { keep_bindings: Array<string> } };
 }
 
+interface CronSecrets {
+  METRICS_GITHUB_TOKEN?: ReturnType<typeof bindings.secret>;
+}
+
 const productionWorkerOverrides: WorkerOverrides = {
   domains: ['mrugesh.dev'],
-  // EmDash publishes scheduled posts and runs maintenance from this trigger.
-  triggers: [triggers.scheduled({ schedule: '* * * * *' })],
+  triggers: [
+    // EmDash publishes scheduled posts and runs maintenance from this trigger.
+    triggers.scheduled({ schedule: '* * * * *' }),
+    // Refreshes the GitHub numbers on Home and Story. `METRICS_CRON` in src/lib/github-metrics.ts has the same text.
+    triggers.scheduled({ schedule: '17 3 * * *' })
+  ],
   unsafe: { metadata: { keep_bindings: ['secret_text', 'secret_key'] } }
 };
 
@@ -33,6 +41,8 @@ const preview = {
 
 export default defineConfig(({ isPreview }) => {
   const data = isPreview ? preview : production;
+  // A preview has no cron, so it needs no token.
+  const cronSecrets: CronSecrets = isPreview ? {} : { METRICS_GITHUB_TOKEN: bindings.secret() };
   return {
     accountId: 'dee584c21793767c25eee4cebc062726',
     worker: {
@@ -53,7 +63,8 @@ export default defineConfig(({ isPreview }) => {
         DB: bindings.d1({ ...data.db, dev: { remote: false } }),
         SESSION: bindings.kv({ id: data.sessionId, dev: { remote: false } }),
         MEDIA: bindings.r2({ name: data.mediaBucket, dev: { remote: false } }),
-        ASSETS: bindings.assets()
+        ASSETS: bindings.assets(),
+        ...cronSecrets
       },
       ...data.workerOverrides,
       observability: {

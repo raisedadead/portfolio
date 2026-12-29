@@ -1,0 +1,18 @@
+---
+import { SoundBurst } from './burst';
+---
+
+<button
+  type='button'
+  hidden
+  data-scroll-top
+  aria-label='Whoosh! Scroll to top'
+  class='sound-button comic-focus scroll-top fixed right-3 bottom-3 z-20 h-16 w-24 [--sound:var(--color-paper)]'
+>
+  <SoundBurst />
+  <b class='text-lg'>Whoosh!</b>
+</button>
+<script>
+  import { installScrollTop } from '@/lib/scroll-top';
+  installScrollTop();
+</script>
